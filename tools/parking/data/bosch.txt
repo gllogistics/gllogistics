@@ -358,7 +358,6 @@ CVS Yorkshire Ltd. - Depot Parking|53.40683|-1.06668
 Campa Automoción Lucia Future SLU|40.1099|-3.77817
 Transports Meslet - (Depot Parking & Wash)|48.97777|1.80187
 DH Armitage Transport Ltd. - Depot Parking|53.49584|-1.46453
-Tuttodiesel SRL|45.24517|11.75725
 TruckPoint Cornaredo|45.47868|9.03628
 Binnenhafen Sachsen|51.06336|13.71353
 Morawa-Berchtold Transport & Logistic Italia|46.34664|11.2641
@@ -373,7 +372,6 @@ Parking TIR Żywiec|49.68129|19.20977
 Zambon Gmbh|46.44458|11.33988
 Mark Taylor Ltd. - Depot Parking|53.12161|-1.30325
 Hyper Volume 49 - (Depot Parking)|47.43305|-0.69271
-The Lazy Kettle Cafe|52.91858|-3.04218
 mowiz TRUCK Repsol Fontioso|41.91572|-3.75054
 GRAND BMS SP.Z O.O.|52.4993|16.27828
 TSECURITY - Melegnano|45.35611|9.31126

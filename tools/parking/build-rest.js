@@ -1,4 +1,4 @@
-// Builds rest-areas.json for the site from Autobahn GmbH open data (Germany) and OpenStreetMap (other countries).
+// Builds rest-areas.json for the site from Autobahn GmbH (Germany), Bison Futé (France), OpenStreetMap and the other sources below.
 // usage: node tools/parking/build-rest.js <out rest-areas.json> <curated truck-parking.json>
 // Inputs come from tools/parking/cache (filled by fetch.js) and tools/parking/data/bosch.txt.
 const fs = require('fs');
@@ -122,6 +122,26 @@ if (fs.existsSync(path.join(CACHE, 'de_lorry.json'))) for (const p of JSON.parse
     f: 'Площадка отдыха на автобане.' + (feats.length ? ' Есть: ' + feats.join(', ') + '.' : ''), src: 0 });
   addGrid(a, o);
 }
+
+// ——— France: Bison Futé static data on truck rest areas of the toll motorways (Licence Ouverte Etalab) ———
+const inFR = (a, o) => a > 41 && a < 51.2 && o > -5.3 && o < 9.7;
+let frN = 0;
+if (fs.existsSync(path.join(CACHE, 'fr_pl.json'))) for (const x of JSON.parse(fs.readFileSync(path.join(CACHE, 'fr_pl.json'), 'utf8'))) {
+  let a = +x.lat, o = +x.lon;
+  if (!inFR(a, o) && inFR(o, a)) [a, o] = [o, a];   // a few rows have latitude and longitude swapped
+  if (!isFinite(a) || !isFinite(o) || !inFR(a, o) || a === o) continue;
+  if (near(a, o, 0.15)) { skipped++; continue; }
+  const [nm, , city] = String(x.name).split('::').map(s => s.replace(/\s+/g, ' ').trim());
+  const road = String(x.road || '').replace(/\s+/g, ' ').trim();
+  const free = parseInt(x.free) || 0, paid = parseInt(x.paid) || 0, secure = x.secure === 'Y' && paid > 0;
+  const pm = String(x.price || '').match(/^(\d+(?:[.,]\d+)?) € HT : Forfait Nuit Semaine \((\d+)h – (\d+)h\)$/);
+  const p = pm ? pm[1] + ' € без НДС за ночь в будни (' + pm[2] + ':00–' + pm[3] + ':00), охраняемая зона' : secure ? 'Охраняемая зона платная, тарифы у оператора трассы' : '';
+  items.push({ n: nm, c: 'Франция', w: 'Франция, ' + road + (city ? ', ' + city : ''), a: r5(a), o: r5(o), s: free + paid,
+    f: 'Площадка отдыха для грузовиков на платной автотрассе.' + (secure ? ' Есть охраняемая зона, платных мест: ' + paid + (free ? ', бесплатных: ' + free : '') + '.' : ''),
+    src: 6, ...(p ? { p } : {}) });
+  addGrid(a, o); frN++;
+}
+console.log('FR (Bison Futé)', frN);
 
 // ——— other countries: OpenStreetMap ———
 const osmCount = {};

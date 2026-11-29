@@ -1,5 +1,5 @@
 // GL Logistics — refresh of truck-parking sources for the «TIR парковки» map layers.
-// usage: node tools/parking/fetch.js [de] [osm] [dkv] [travis] [lkw] [countries]   (no args = all)
+// usage: node tools/parking/fetch.js [de] [osm] [dkv] [travis] [lkw] [fr] [countries]   (no args = all)
 // OSM_CC=RU,BY node tools/parking/fetch.js osm   — only these countries
 // Writes raw source files into tools/parking/cache/. Each source is independent: a failure is logged and the
 // previous cache file is kept, so build-rest.js always has something to build from.
@@ -117,6 +117,50 @@ async function lkw() {
   save('lkw_rows.json', rows); return rows.length;
 }
 
+// France: Bison Futé (Ministère des Transports) static data on truck rest areas of the toll motorways
+// (réseau concédé), xlsx, Licence Ouverte Etalab. Page: https://www.bison-fute.gouv.fr/action-e.html
+function unzip(buf) { // minimal zip reader (stored/deflate), enough for xlsx
+  const zlib = require('zlib'), out = {};
+  let e = buf.length - 22; while (e >= 0 && buf.readUInt32LE(e) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('not a zip');
+  let p = buf.readUInt32LE(e + 16);
+  for (let i = buf.readUInt16LE(e + 10); i--;) {
+    const method = buf.readUInt16LE(p + 10), size = buf.readUInt32LE(p + 20), nl = buf.readUInt16LE(p + 28), xl = buf.readUInt16LE(p + 30), cl = buf.readUInt16LE(p + 32);
+    const name = buf.toString('utf8', p + 46, p + 46 + nl), lh = buf.readUInt32LE(p + 42);
+    const start = lh + 30 + buf.readUInt16LE(lh + 26) + buf.readUInt16LE(lh + 28), data = buf.subarray(start, start + size);
+    out[name] = method === 8 ? zlib.inflateRawSync(data) : data;
+    p += 46 + nl + xl + cl;
+  }
+  return out;
+}
+function xlsxRows(buf) {
+  const z = unzip(buf), dec = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  const ss = [...String(z['xl/sharedStrings.xml'] || '').matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m => dec([...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(t => t[1]).join('')));
+  const rows = [];
+  for (const r of String(z['xl/worksheets/sheet1.xml']).matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)) {
+    const row = {};
+    for (const c of r[1].matchAll(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const v = (c[3] || '').match(/<v>([\s\S]*?)<\/v>/), t = (c[3] || '').match(/<t[^>]*>([\s\S]*?)<\/t>/);
+      const val = / t="s"/.test(c[2]) && v ? ss[+v[1]] : v ? dec(v[1]) : t ? dec(t[1]) : '';
+      if (String(val).trim() !== '') row[c[1]] = String(val).trim();
+    }
+    if (Object.keys(row).length) rows.push(row);
+  }
+  return rows;
+}
+async function fr() {
+  const r = await fetch('https://www.bison-fute.gouv.fr/IMG/xlsx/Donnees_statiques_aire_PL_2025_SCA.xlsx', { headers: UA });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const list = [];
+  for (const x of xlsxRows(Buffer.from(await r.arrayBuffer()))) {
+    const m = String(x.B || '').match(/^\s*(-?\d+(?:\.\d+)?)\s*[,;]\s*(-?\d+(?:\.\d+)?)\s*$/);
+    if (!m || !x.A) continue;
+    list.push({ name: x.A, lat: +m[1], lon: +m[2], road: x.C || '', free: x.D || '', secure: x.E || '', paid: x.F || '', price: x.G || '', operator: x.H || '' });
+  }
+  if (list.length < 200) throw new Error('only ' + list.length + ' rest areas, keeping old file');
+  save('fr_pl.json', list); return list.length;
+}
+
 // country borders for locating Bosch points
 async function countries() {
   const r = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json');
@@ -125,7 +169,7 @@ async function countries() {
 }
 
 (async () => {
-  const steps = { countries, de, osm, dkv, travis, lkw };
+  const steps = { countries, de, osm, dkv, travis, lkw, fr };
   const want = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(steps);
   const report = {};
   for (const k of want) {

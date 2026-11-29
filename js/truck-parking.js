@@ -5,7 +5,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const KIND = { price: 'цена известна', none: 'платная, цена не найдена', free: 'бесплатная', rest: 'площадка на трассе (открытые данные)', dkv: 'стоянка, где принимают DKV', safe: 'безопасная стоянка (список LKW WALTER)', travis: 'стоянка TRAVIS с бронированием', bosch: 'охраняемая стоянка Bosch с бронированием' };
   // площадки на трассах из открытых данных (/rest-areas.json): Autobahn GmbH (Германия) и OpenStreetMap
-  const REST_SRC = [['Autobahn GmbH, открытые данные', 'https://verkehr.autobahn.de/'], ['© участники OpenStreetMap (ODbL)', 'https://www.openstreetmap.org/copyright'], ['DKV Maps', 'https://my.dkv-mobility.com/maps/'], ['LKW WALTER, список безопасных стоянок', 'https://secure.lkw-walter.com/ru/loads/useful-info/secure-parking'], ['TRAVIS', 'https://www.yourtravis.com/map/en/'], ['Bosch Secure Truck Parking', 'https://portal.bosch-secure-truck-parking.com/en/']];
+  const REST_SRC = [['Autobahn GmbH, открытые данные', 'https://verkehr.autobahn.de/'], ['© участники OpenStreetMap (ODbL)', 'https://www.openstreetmap.org/copyright'], ['DKV Maps', 'https://my.dkv-mobility.com/maps/'], ['LKW WALTER, список безопасных стоянок', 'https://secure.lkw-walter.com/ru/loads/useful-info/secure-parking'], ['TRAVIS', 'https://www.yourtravis.com/map/en/'], ['Bosch Secure Truck Parking', 'https://portal.bosch-secure-truck-parking.com/en/'], ['Bison Futé, открытые данные (Licence Ouverte)', 'https://www.bison-fute.gouv.fr/action-e.html']];
   const restStop = x => ({ name: x.n, country: x.c, where: x.w, lat: x.a, lon: x.o, kind: x.k || 'rest', spaces: x.s || 0,
     price: x.p ? x.p : x.fee === 'no' ? 'бесплатно' : x.fee === 'yes' ? 'платная (цена неизвестна)' : '', note: x.f || '',
     src: [x.u2 ? [REST_SRC[x.src][0], x.u2] : x.u ? [REST_SRC[x.src][0], 'https://www.openstreetmap.org/' + ({ n: 'node', w: 'way', r: 'relation' }[x.u[0]]) + '/' + x.u.slice(1)] : REST_SRC[x.src]].concat(x.u2t ? [['TRAVIS', x.u2t]] : []) });
@@ -314,7 +314,7 @@
       if (!data) {
         const [main, rest] = await Promise.all([
           fetch('/truck-parking.json?v=5').then(r => { if (!r.ok) throw new Error('нет данных'); return r.json(); }),
-          fetch('/rest-areas.json?v=7').then(r => r.ok ? r.json() : null).catch(() => null)]);   // без площадок карта всё равно работает
+          fetch('/rest-areas.json?v=8').then(r => r.ok ? r.json() : null).catch(() => null)]);   // без площадок карта всё равно работает
         data = main; data.restCount = 0;
         if (rest && rest.items) { data.stops = data.stops.concat(rest.items.map(restStop)); data.restCount = rest.items.length; }
       }
