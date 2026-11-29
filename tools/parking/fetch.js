@@ -161,6 +161,28 @@ async function fr() {
   save('fr_pl.json', list); return list.length;
 }
 
+// SISTRANS: a public Google My Maps map of truck parks shared with GL by a fellow carrier (free, paid, guarded, near Amazon sites)
+async function sistrans() {
+  const r = await fetch('https://www.google.com/maps/d/kml?mid=1X8xQSUjwXwng9zO7HrtPXiOa8pAmTGU&forcekml=1', { headers: { 'User-Agent': 'Mozilla/5.0' } });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const xml = await r.text();
+  const un = s => String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const KEEP = { 'niestrzeżone - bezpłatne': 'free', 'niestrzeżone - płatne': 'paid', 'strzeżone - płatne': 'guarded', 'Alternative Parking List Amazon': 'amazon' };
+  const out = [];
+  for (const f of xml.split('<Folder>').slice(1)) {
+    const fname = un((f.match(/<name>([\s\S]*?)<\/name>/) || [])[1]).replace(/[^\p{L}\p{N} -]/gu, '').trim();
+    const kind = Object.entries(KEEP).find(([k]) => fname.includes(k)); if (!kind) continue;
+    for (const pm of f.split('<Placemark>').slice(1)) {
+      const c = (pm.match(/<coordinates>\s*([-\d.]+),([-\d.]+)/) || []); if (!c[1]) continue;
+      const data = {}; for (const m of pm.matchAll(/<Data name="([^"]*)">\s*<value>([\s\S]*?)<\/value>/g)) data[un(m[1])] = un(m[2]).replace(/ /g, ' ').trim();
+      out.push({ k: kind[1], name: un((pm.match(/<name>([\s\S]*?)<\/name>/) || [])[1]).trim(), lat: +c[2], lon: +c[1],
+        desc: un((pm.match(/<description>([\s\S]*?)<\/description>/) || [])[1]).replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '').trim(), data });
+    }
+  }
+  if (out.length < 500) throw new Error('only ' + out.length + ' points, keeping old file');
+  save('sistrans.json', out); return out.length;
+}
+
 // country borders for locating Bosch points
 async function countries() {
   const r = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json');
@@ -169,7 +191,7 @@ async function countries() {
 }
 
 (async () => {
-  const steps = { countries, de, osm, dkv, travis, lkw, fr };
+  const steps = { countries, de, osm, dkv, travis, lkw, fr, sistrans };
   const want = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(steps);
   const report = {};
   for (const k of want) {

@@ -44,7 +44,7 @@ console.log('LKW WALTER', safeN);
 // ——— country lookup by coordinates (world-atlas 50m) ———
 const ISO_NUM = { '040': 'Австрия', '056': 'Бельгия', '100': 'Болгария', '191': 'Хорватия', '203': 'Чехия', '208': 'Дания', '233': 'Эстония', '246': 'Финляндия', '250': 'Франция', '276': 'Германия',
   '300': 'Греция', '348': 'Венгрия', '380': 'Италия', '428': 'Латвия', '440': 'Литва', '442': 'Люксембург', '528': 'Нидерланды', '616': 'Польша', '620': 'Португалия', '642': 'Румыния',
-  '703': 'Словакия', '705': 'Словения', '724': 'Испания', '752': 'Швеция', '756': 'Швейцария', '826': 'Великобритания', '792': 'Турция', '688': 'Сербия' };
+  '703': 'Словакия', '705': 'Словения', '724': 'Испания', '752': 'Швеция', '756': 'Швейцария', '826': 'Великобритания', '792': 'Турция', '688': 'Сербия', '372': 'Ирландия', '578': 'Норвегия' };
 const topo = JSON.parse(fs.readFileSync(path.join(CACHE, 'countries-50m.json'), 'utf8'));
 const tarcs = topo.arcs.map(a => { let x = 0, y = 0; return a.map(([dx, dy]) => { x += dx; y += dy; return [x * topo.transform.scale[0] + topo.transform.translate[0], y * topo.transform.scale[1] + topo.transform.translate[1]]; }); });
 const tring = r => { const out = []; r.forEach((i, k) => { const a = i < 0 ? tarcs[~i].slice().reverse() : tarcs[i]; out.push(...(k ? a.slice(1) : a)); }); return out; };
@@ -70,6 +70,37 @@ if (fs.existsSync(BOSCH)) for (const line of fs.readFileSync(BOSCH, 'utf8').spli
   addGrid(a, o); boschN++;
 }
 console.log('Bosch', boschN);
+
+// ——— SISTRANS: public Google My Maps map of truck parks shared by a fellow carrier (notes translated in data/sistrans_ru.json) ———
+let sisN = 0;
+const SIS = path.join(CACHE, 'sistrans.json'), SISRU = path.join(DIR, 'data', 'sistrans_ru.json');
+if (fs.existsSync(SIS)) {
+  const tr = fs.existsSync(SISRU) ? JSON.parse(fs.readFileSync(SISRU, 'utf8')) : {};
+  const amz = d => Object.fromEntries(Object.entries(d).map(([k, v]) => [Buffer.from(k.replace(/^str:/, ''), 'base64').toString('utf8'), v]));
+  const yes = v => /^yes$/i.test(String(v || '').trim());
+  for (const x of JSON.parse(fs.readFileSync(SIS, 'utf8'))) {
+    const a = x.lat, o = x.lon, c = countryOf(a, o); if (!c || !isFinite(a) || !isFinite(o)) continue;
+    if (near(a, o, 0.1)) { skipped++; continue; }
+    let n = x.name, w = c, f = '', p = '', k = 'none', s = 0;
+    if (x.k === 'amazon') {
+      const d = amz(x.data); n = d.Name || n; s = parseInt(d['No. of spots']) || 0;
+      if (d.Adress) w = c + ', ' + d.Adress;
+      const feats = [yes(d.Guards) && 'охрана', yes(d.CCTV) && 'видеонаблюдение', yes(d.Lights) && 'освещение'].filter(Boolean);
+      f = 'Стоянка рядом с логистическими центрами Amazon' + (d['Site clostest to'] && d['Km away'] && !/undefined/i.test(d['Km away']) ? ' (' + d['Site clostest to'] + ', ' + d['Km away'] + ' км)' : '') + '.' + (feats.length ? ' Есть: ' + feats.join(', ') + '.' : '');
+      k = yes(d.Guards) ? 'none' : 'rest';
+    } else {
+      const opis = String(x.data['str:b3Bpcw=='] || '').trim(), t = tr[opis];
+      // personal mailboxes (gmail, wp.pl …) are dropped; company addresses of the parks stay
+      const note = String(t ? t.note : opis).replace(/[\w.+-]+@(gmail|googlemail|wp|o2|onet|interia|op|web|gmx|hotmail|outlook|yahoo|icloud|mail|yandex|seznam|t-online)\.[a-z.]+/gi, '').replace(/[,;]\s*(?=[,;.]|$)/g, '').trim(); p = t ? t.price : '';
+      if (x.k === 'free') { k = 'free'; if (!p) p = 'бесплатно'; }
+      else k = p && p !== 'бесплатно' ? 'price' : 'none';
+      f = (x.k === 'guarded' ? 'Охраняемая платная стоянка. ' : x.k === 'paid' ? 'Платная стоянка без охраны. ' : 'Бесплатная стоянка без охраны. ') + (note ? note.replace(/\s*$/, '') + (/[.!?]$/.test(note.trim()) ? '' : '.') : '');
+    }
+    items.push({ n, c, w, a: r5(a), o: r5(o), s, f: (f + ' По карте водителей SISTRANS.').trim(), src: 7, k, ...(p ? { p } : {}) });
+    addGrid(a, o); sisN++;
+  }
+}
+console.log('SISTRANS', sisN);
 
 // ——— TRAVIS: parkings from the public map on yourtravis.com (bookable via TRAVIS) ———
 let travisN = 0;
