@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#146C72">
+<title>GLL drivers assistant</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GLL drivers">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="https://gllogistics.org/images/gl_logo_icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <h1 id="title">GLL drivers assistant</h1>
+  <button type="button" class="lang-cur" id="langBtn" aria-haspopup="true" aria-expanded="false"></button>
+  <div class="lang-pop" id="langPop" role="dialog" hidden></div>
+</header>
+
+<main>
+  <section class="tab" data-tab="park">
+    <div class="bar">
+      <input type="search" id="q" autocomplete="off">
+      <button type="button" id="locBtn" class="btn small"></button>
+    </div>
+    <div class="chips" id="kindChips"></div>
+    <div class="chips" id="countryChips"></div>
+    <div class="seg" id="viewSeg"><button type="button" data-view="list" class="on"></button><button type="button" data-view="map"></button></div>
+    <p class="status" id="status"></p>
+    <div id="map" hidden></div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <section class="tab" data-tab="trip" hidden>
+    <h2 data-t="tripTitle"></h2><p data-t="tripText"></p>
+    <iframe id="tripFrame" title="Trip" loading="lazy"></iframe>
+  </section>
+
+  <section class="tab" data-tab="driver" hidden>
+    <div id="drvIdle">
+      <p class="w" data-td="dIntro"></p>
+      <div class="opts">
+        <label><span data-td="dMode"></span><select id="drvMode"><option value="opt"></option><option value="std"></option></select></label>
+        <label><span data-td="dCrewL"></span><select id="drvCrew"><option value="1"></option><option value="2"></option></select></label>
+        <label><span data-td="dWeekBefore"></span><input type="number" id="drvWeek" min="0" max="56" step="0.5" value="0"></label>
+        <label><span data-td="dRedBefore"></span><select id="drvRed"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+        <label><span data-td="dExtBefore"></span><select id="drvExt"><option>0</option><option>1</option><option>2</option></select></label>
+      </div>
+      <button type="button" class="bigbtn" id="drvStart" data-td="dStart"></button>
+      <button type="button" class="btn ghost" id="drvResume" hidden data-td="dResume"></button>
+    </div>
+    <div id="drvOn" hidden>
+      <div class="row"><span class="pill" id="drvState"></span><button type="button" class="btn ghost small" id="drvShowAhead" data-td="dAheadBtn"></button></div>
+      <p class="alert" id="drvAlert" hidden></p>
+      <p class="next" id="drvNext"></p>
+      <p class="drv-ban" id="drvBan" hidden></p>
+      <div class="counters" id="drvCounters"></div>
+      <div class="stopkind" id="drvStopKind" hidden><span class="w" data-td="dWhatStop"></span>
+        <button type="button" class="chip" data-kind="break" data-td="dKBreak"></button><button type="button" class="chip" data-kind="jam" data-td="dKJam"></button><button type="button" class="chip" data-kind="work" data-td="dKWork"></button></div>
+      <div id="drvAhead"></div>
+      <button type="button" class="btn ghost" id="drvEnd" data-td="dEnd"></button>
+      <p class="w" data-td="dNote"></p>
+    </div>
+    <details class="rules"><summary data-td="dRules"></summary><div id="drvRules"></div></details>
+  </section>
+  <section class="tab" data-tab="border" hidden>
+    <p class="w" id="bdIntro"></p>
+    <div class="row"><div class="chips" id="bdChips" style="padding:0"></div></div>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn small" id="bdNear"></button>
+      <div class="seg" id="bdViewSeg" style="margin:0;flex:1"><button type="button" data-view="list" class="on"></button><button type="button" data-view="map"></button></div></div>
+    <div id="bdMap" hidden style="height:60vh;margin-top:10px;border-radius:14px;border:1px solid var(--line)"></div>
+    <ul class="list" id="bdList" style="margin-top:10px"></ul>
+  </section>
+  <section class="tab" data-tab="order" hidden><div id="ordForm"></div></section>
+</main>
+
+<nav class="nav" id="nav">
+  <button type="button" data-go="park" class="on"><span class="ic">P</span><span data-t="tabPark"></span></button>
+  <button type="button" data-go="trip"><span class="ic">€</span><span data-t="tabTrip"></span></button>
+  <button type="button" data-go="driver"><span class="ic">4:30</span><span data-t="tabDriver"></span></button>
+  <button type="button" data-go="border"><span class="ic">⇄</span><span data-t="tabBorder"></span></button>
+  <button type="button" data-go="order"><span class="ic">✓</span><span data-t="tabOrder"></span></button>
+</nav>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="i18n.js"></script>
+<script src="countries.js"></script>
+<script src="tacho.js"></script>
+<script src="bans.js"></script>
+<script src="tacho-i18n.js"></script>
+<script src="app.js"></script>
+<script src="driver.js"></script>
+<script src="borders-data.js"></script>
+<script src="borders.js"></script>
+<script src="order.js"></script>
+<script src="appbans.js"></script>
+</body>
+</html>

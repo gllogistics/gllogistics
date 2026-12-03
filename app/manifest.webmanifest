@@ -1,0 +1,18 @@
+{
+ "name": "GLL drivers assistant",
+ "short_name": "GLL drivers",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#F3F5F4",
+ "theme_color": "#146C72",
+ "icons": [
+  {
+   "src": "https://gllogistics.org/images/gl_logo_icon.png",
+   "sizes": "any",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ],
+ "scope": "./",
+ "lang": "ru"
+}
