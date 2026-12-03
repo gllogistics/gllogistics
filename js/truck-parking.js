@@ -171,13 +171,15 @@
       else if (euOnly) msg += '. Весь путь после Турции — по ЕС.';
       $('tpRouteMsg').textContent = msg;
       render(true);
+      // план рейса: тахограф + запреты движения, лучшее время выезда
+      if (window.TPBANS) { $('tpPlan').textContent = 'Считаю план рейса с запретами…'; setTimeout(() => TPBANS.plan(route, data.stops, $('tpDepart').value, map, $('tpPlan')), 30); }
     } catch (e) { $('tpRouteMsg').textContent = 'Не получилось: ' + e.message + '. Проверьте названия городов.'; }
     $('tpBuild').disabled = false;
   }
   function drawRoute() {
     if (!map) return;
     if (routeLayer) routeLayer.remove();
-    if (!route || f.mode !== 'route') { routeLayer = null; return; }
+    if (!route || f.mode !== 'route') { routeLayer = null; if (window.TPBANS) TPBANS.clearPlan(); return; }
     routeLayer = L.layerGroup([L.polyline(route.line, { color: '#146C72', weight: 5, opacity: .8 }),
       L.circleMarker(route.line[0], { radius: 7, color: '#fff', weight: 2, fillColor: '#146C72', fillOpacity: 1 }).bindTooltip(route.names[0]),
       L.circleMarker(route.line[route.line.length - 1], { radius: 7, color: '#fff', weight: 2, fillColor: '#14202B', fillOpacity: 1 }).bindTooltip(route.names[route.names.length - 1]),
@@ -331,6 +333,7 @@
         ? L.circleMarker([s.lat, s.lon], { renderer: canvas, radius: s.kind === 'safe' || s.kind === 'bosch' ? 6 : 4, color: '#fff', weight: 1, fillColor: s.kind === 'safe' ? '#6A3FA0' : s.kind === 'bosch' ? '#C0392B' : s.kind === 'travis' ? '#0E8C8C' : s.kind === 'dkv' ? '#D4561C' : '#4F6D8A', fillOpacity: .9 }).bindPopup(() => popup(s), { maxWidth: 300 })
         : L.marker([s.lat, s.lon], { title: s.name, zIndexOffset: 500, icon: L.divIcon({ className: '', html: `<div class="tp-pin ${s.kind}"></div>`, iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -9] }) }).bindPopup(popup(s), { maxWidth: 300 }));
       truckLayer = L.layerGroup().addTo(map);
+      if (window.TPBANS) TPBANS.attach(map, $('tpBansBox'));
       render(true);
     } else setTimeout(() => map.invalidateSize(), 50);
     startTrucks();
@@ -345,18 +348,22 @@
         <div class="tp-bar"><button type="button" class="tp-btn ghost" id="tpAddPt">+ Точка по пути</button>
           <label class="tp-check"><input type="checkbox" id="tpEU" checked> После Турции — только через Евросоюз</label>
           <label class="tp-check">Показывать до <select id="tpCorr"><option>5</option><option>10</option><option selected>15</option><option>25</option><option>50</option></select> км от дороги</label>
+          <label class="tp-check">Выезд <input type="datetime-local" id="tpDepart" style="height:30px;border:1px solid #D5DADF;border-radius:6px;font:inherit"></label>
           <button type="button" class="tp-btn" id="tpBuild">Построить</button></div>
-        <div class="tp-sub" id="tpRouteMsg">Напишите города, например: Ереван → Тбилиси → Стамбул → Варшава.</div></div>
+        <div class="tp-sub" id="tpRouteMsg">Напишите города, например: Ереван → Тбилиси → Стамбул → Варшава.</div>
+        <div class="tp-sub" id="tpPlan"></div></div>
       <div class="tp-bar"><div class="tp-chips" id="tpCountries"></div></div>
       <div class="tp-bar"><div class="tp-chips" id="tpKinds"></div>
         <input type="search" id="tpSearch" class="tp-search" placeholder="Поиск: город, трасса, название" aria-label="Поиск TIR парковки">
-        <button type="button" class="tp-btn" id="tpNear">Ближайшие ко мне</button></div>
+        <button type="button" class="tp-btn" id="tpNear">Ближайшие ко мне</button>
+        <button type="button" class="tp-btn ghost" id="tpBansBtn">⛔ Запреты и перекрытия</button></div>
+      <div id="tpBansBox" hidden></div>
       <div class="tp-trucks" id="tpTrucks"><span class="tp-sub">Мои машины: загружаю…</span></div>
       <div id="tpMap"></div>
       <div class="tp-sub" id="tpCount">Загружаю TIR парковки…</div>
       <div class="tp-list" id="tpList"></div>
       <div class="tp-sub" id="tpUpdated"></div>
-      <div class="tp-sub">Карта и поиск городов: © участники OpenStreetMap. Площадки на трассах: Autobahn GmbH (открытые данные, Германия) и © участники OpenStreetMap (ODbL). Стоянки DKV: DKV Maps. Безопасные стоянки: список LKW WALTER для перевозчиков. Стоянки TRAVIS: карта yourtravis.com. Охраняемые стоянки Bosch: портал Bosch Secure Truck Parking. Путь строится автоматически для грузовика (Valhalla, при сбое — OSRM для легковой), это не замена грузовому навигатору: ограничения по весу и высоте проверяйте отдельно.</div></section>`;
+      <div class="tp-sub">Карта и поиск городов: © участники OpenStreetMap. Площадки на трассах: Autobahn GmbH (открытые данные, Германия) и © участники OpenStreetMap (ODbL). Стоянки DKV: DKV Maps. Безопасные стоянки: список LKW WALTER для перевозчиков. Стоянки TRAVIS: карта yourtravis.com. Охраняемые стоянки Bosch: портал Bosch Secure Truck Parking. Запреты движения: правила стран (js/bans.js); перекрытия автобанов Германии — Autobahn GmbH, в реальном времени. Путь строится автоматически для грузовика (Valhalla, при сбое — OSRM для легковой), это не замена грузовому навигатору: ограничения по весу и высоте проверяйте отдельно.</div></section>`;
     const st = document.createElement('style');
     st.textContent = `
       #tpCard { background: #fff; border: 1px solid #E4E7EA; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
@@ -416,6 +423,8 @@
     $('tpList').addEventListener('keydown', e => { const r = e.target.closest('.tp-row'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); focus(+r.dataset.i); } });
     let t = null; $('tpSearch').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { f.q = e.target.value; render(true); }, 200); });
     $('tpNear').addEventListener('click', locate);
+    $('tpBansBtn').addEventListener('click', e => { if (map && window.TPBANS) TPBANS.toggle(e.currentTarget); });
+    { const d = new Date(Date.now() + 3600e3); d.setMinutes(0, 0, 0); $('tpDepart').value = new Date(d - d.getTimezoneOffset() * 60e3).toISOString().slice(0, 16); }
     window.addEventListener('gl-tab', e => { if (e.detail === 'tp') show(); else truckActive = false; });
     if (!mount.hidden) show();
   }

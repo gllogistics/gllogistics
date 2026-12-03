@@ -345,6 +345,7 @@ html.embed button, html.embed select, html.embed input, html.embed textarea { bo
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="js/tacho.js?v=1"></script>
+<script src="js/bans.js?v=2"></script>
 <script>
 "use strict";
 /* ================= Справочники ================= */
@@ -876,47 +877,9 @@ function sumRows(rows){const s={};SUM_KEYS.forEach(k=>s[k]=0);rows.forEach(r=>SU
 // Стоянка в точке (погрузка, выгрузка) — работа, а не отдых; стоянка от 11 ч засчитывается как ежедневный отдых.
 /* Запреты движения грузовиков в выходные и праздники (основные общенациональные правила; местное время).
    Для дня d функция страны возвращает окна запрета [с, по] в часах. sun — воскресенье или праздник, eve — завтра воскресенье/праздник. */
-function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
-  h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31);
-  return new Date(y,mo-1,(h+l-7*m+114)%31+1)}
-const HOLI={ // фиксированные даты ММ-ДД и смещения от Пасхи
-  DE:{f:["01-01","05-01","10-03","12-25","12-26"],e:[-2,1,39,50]},
-  AT:{f:["01-01","01-06","05-01","08-15","10-26","11-01","12-08","12-25","12-26"],e:[1,39,50,60]},
-  FR:{f:["01-01","05-01","05-08","07-14","08-15","11-01","11-11","12-25"],e:[1,39,50]},
-  IT:{f:["01-01","01-06","04-25","05-01","06-02","08-15","11-01","12-08","12-25","12-26"],e:[1]},
-  CH:{f:["01-01","08-01","12-25","12-26"],e:[-2,1,39,50]},
-  CZ:{f:["01-01","05-01","05-08","07-05","07-06","09-28","10-28","11-17","12-24","12-25","12-26"],e:[-2,1]},
-  SK:{f:["01-01","01-06","05-01","05-08","07-05","08-29","11-01","11-17","12-24","12-25","12-26"],e:[-2,1]},
-  HU:{f:["01-01","03-15","05-01","08-20","10-23","11-01","12-25","12-26"],e:[-2,1,50]},
-  SI:{f:["01-01","01-02","02-08","04-27","05-01","05-02","06-25","08-15","10-31","11-01","12-25","12-26"],e:[1]},
-  PL:{f:["01-01","01-06","05-01","05-03","08-15","11-01","11-11","12-25","12-26"],e:[0,1,60]}};
-const holiCache={};
-function isHoliday(c,d){const H=HOLI[c];if(!H)return false;const y=d.getFullYear(),k=c+y;
-  if(!holiCache[k]){const s=new Set(H.f),E=easter(y);H.e.forEach(o=>{const x=new Date(E);x.setDate(x.getDate()+o);
-    s.add(String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"))});holiCache[k]=s}
-  return holiCache[k].has(String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"))}
-const BANS={ // min — минимальная масса, т, с которой действует запрет
-  DE:{min:7.5,f:(d,s)=>[...(s.sun?[[0,22]]:[]),...(s.dow===6&&(s.m===7||s.m===8)?[[7,20]]:[])]},
-  AT:{min:7.5,f:(d,s)=>[...(s.sun?[[0,22]]:[]),...(s.dow===6?[[15,24]]:[])]},
-  FR:{min:7.5,f:(d,s)=>[...(s.sun?[[0,22]]:[]),...(s.eve?[[22,24]]:[])]},
-  IT:{min:7.5,f:(d,s)=>s.sun?[s.m>=6&&s.m<=9?[7,22]:[9,22]]:[]},
-  CH:{min:3.5,f:(d,s)=>s.sun?[[0,24]]:[[0,5],[22,24]]},
-  CZ:{min:7.5,f:(d,s)=>[...(s.sun?[[13,22]]:[]),...(s.m===7||s.m===8?s.dow===5?[[17,21]]:s.dow===6?[[7,13]]:[]:[])]},
-  SK:{min:7.5,f:(d,s)=>[...(s.sun?[[0,22]]:[]),...(s.dow===6&&(s.m===7||s.m===8)?[[7,19]]:[])]},
-  HU:{min:7.5,f:(d,s)=>[...(s.sun?[[0,22]]:[]),...(s.eve?[[22,24]]:[]),...(s.dow===6&&(s.m===7||s.m===8||(s.m===6&&s.day>=15))?[[15,24]]:[])]},
-  SI:{min:7.5,f:(d,s)=>[...(s.sun?[[8,21]]:[]),...(s.dow===6&&s.m>=7&&s.m<=8?[[8,13]]:[])]},
-  PL:{min:12,f:(d,s)=>{const summer=(s.m===6&&s.day>=26)||s.m===7||s.m===8;
-    if(s.hol)return [[8,22]];if(summer)return s.dow===5?[[18,22]]:s.dow===6?[[8,14]]:s.dow===0?[[8,22]]:[];
-    return s.eveHol?[[18,22]]:[]}}};
-const BAN_NOTE="Учтены общенациональные запреты для грузовиков (DE, AT, FR, IT, CH, CZ, SK, HU, SI, PL) по местному времени выезда; региональные и разовые запреты, исключения для отдельных грузов не учтены.";
-// если в момент t грузовик в стране c попадает под запрет — время окончания запрета (мс), иначе 0
-function banEnd(c,t,p){const B=BANS[c];if(!B||p.truck<=B.min)return 0;let end=0;
-  for(let k=0;k<4;k++){const d=new Date(t),h=d.getHours()+d.getMinutes()/60,nx=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);
-    const hol=isHoliday(c,d),s={dow:d.getDay(),m:d.getMonth()+1,day:d.getDate(),hol,sun:d.getDay()===0||hol,
-      eve:nx.getDay()===0||isHoliday(c,nx),eveHol:isHoliday(c,nx)};
-    const w=B.f(d,s).find(x=>h>=x[0]&&h<x[1]);if(!w)break;
-    end=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()+w[1]*3600e3;if(w[1]<24)break;t=end}  // окно до 24:00 — проверяем следующий день
-  return end}
+// запреты движения — общий модуль js/bans.js (местное время страны; те же правила на карте TIR парковок и в приложении)
+const BAN_NOTE=TRUCKBANS.NOTE;
+function banEnd(c,t,p){return TRUCKBANS.banEnd(c,t,p.truck)}
 function schedule(legs,points,p){
   // режим труда и отдыха — общий модуль js/tacho.js (те же правила, что в приложении для водителей)
   const P=new TACHO.Planner({mode:p.restMode,crew:p.crew,start:p.depart,drivenBefore:p.drivenBefore,weekDriven:p.weekDriven,lastWeekDriven:p.lastWeekDriven,
