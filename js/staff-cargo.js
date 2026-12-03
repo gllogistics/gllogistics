@@ -449,7 +449,7 @@ function renderAll() {
       <td data-label="Статус"><button type="button" class="status-badge status-btn ${sc[c.status]||''}" data-st="${c.id}" title="Нажмите, чтобы сменить статус">${sl[c.status]||c.status}</button></td>
       <td data-label="Клиент / перевоз" class="r">${currencySymbol(clientCur)}${parseFloat(c.client_price||0).toLocaleString('ru')}<div class="dl-s">${currencySymbol(carrierCur)}${parseFloat(c.carrier_price||0).toLocaleString('ru')}</div>${agentLine}</td>
       <td data-label="Прибыль" class="r"><span class="dl-profit ${profitAMD < 0 ? 'neg' : 'pos'}">֏${Math.round(profitAMD).toLocaleString('ru')}</span></td>
-      <td data-label="Оплата"><div class="dl-pays">${pc(c.client_paid, 'клиент', 'client_paid')}${pc(c.carrier_paid, 'перевоз', 'carrier_paid')}${(isAdmin && /Վալան/i.test(c.client_name||'') && (c.load_date||'') >= '2026-10-01') ? `<span class="my-check ${c.my_check?'on':''}" onclick="togglePaid(${c.id},'my_check')" title="Моя отметка"></span>` : ''}</div></td>
+      <td data-label="Оплата"><div class="dl-pays">${pc(c.client_paid, 'клиент', 'client_paid')}${pc(c.carrier_paid, 'перевоз', 'carrier_paid')}${(isAdmin && /Վալան|Պրոմ\s*Գրուպ|prom\s*group/i.test(c.client_name||'') && (c.load_date||'') >= '2026-10-01') ? `<span class="my-check ${c.my_check?'on':''}" onclick="togglePaid(${c.id},'my_check')" title="Моя отметка"></span>` : ''}</div></td>
       <td class="dl-acts"><button class="btn-edit" onclick="editCargo(${c.id})" title="Изменить" aria-label="Изменить сделку">✎</button>${isAdmin ? `<button class="btn-del" onclick="deleteCargo(${c.id})" title="Удалить" aria-label="Удалить сделку">✕</button>` : ''}</td>
     </tr>`;
   }).join('');
@@ -758,7 +758,7 @@ async function exportToExcel() {
   a.click();
 }
 
-// Маленькая личная отметка (только админ, только Վալան Գրուպ с 01.10.2026)
+// Маленькая личная отметка (только админ, только Վալան Գրուպ и Պրոմ Գրուպ, с 01.10.2026)
 (function(){
   const st = document.createElement('style');
   st.textContent = '.my-check{display:inline-block;width:13px;height:13px;border:1.5px solid #55B7BD;border-radius:3px;margin-left:6px;vertical-align:middle;cursor:pointer;background:#fff}' +
