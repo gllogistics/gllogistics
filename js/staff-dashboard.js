@@ -282,12 +282,14 @@ async function loadData() {
       const carrierCur = c.carrier_currency || c.currency || 'USD';
       const clientUSD = convertToUSD(parseFloat(c.client_price || 0), clientCur);
       const carrierUSD = convertToUSD(parseFloat(c.carrier_price || 0), carrierCur);
-      const profitAMD = usdToAMD(clientUSD - carrierUSD);
+      const agentUSD = convertToUSD(parseFloat(c.agent_commission || 0), c.agent_currency || carrierCur);   // комиссия агента
+      const profitAMD = usdToAMD(clientUSD - carrierUSD - agentUSD);
       totalProfitAMD += profitAMD;
-      if (!c.client_paid) waitingClientsAMD += usdToAMD(clientUSD);
-      else receivedAMD += usdToAMD(clientUSD);
-      if (!c.carrier_paid) waitingCarriersAMD += usdToAMD(carrierUSD);
-      else paidAMD += usdToAMD(carrierUSD);
+      // частичная оплата: внесённая часть — получено/оплачено, остаток — ждём/должны
+      const gotUSD = c.client_paid ? clientUSD : Math.min(clientUSD, convertToUSD(parseFloat(c.client_paid_amount || 0), clientCur));
+      const sentUSD = c.carrier_paid ? carrierUSD : Math.min(carrierUSD, convertToUSD(parseFloat(c.carrier_paid_amount || 0), carrierCur));
+      receivedAMD += usdToAMD(gotUSD); waitingClientsAMD += usdToAMD(clientUSD - gotUSD);
+      paidAMD += usdToAMD(sentUSD); waitingCarriersAMD += usdToAMD(carrierUSD - sentUSD);
     });
 
     const cashGapAMD = paidAMD - receivedAMD;
@@ -325,7 +327,8 @@ async function loadData() {
       const cU = convertToUSD(parseFloat(c.client_price || 0), c.client_currency || c.currency || 'USD');
       const rU = convertToUSD(parseFloat(c.carrier_price || 0), c.carrier_currency || c.currency || 'USD');
       lm[l].turnoverAMD += usdToAMD(cU);
-      lm[l].profitAMD += usdToAMD(cU - rU);
+      const aU = convertToUSD(parseFloat(c.agent_commission || 0), c.agent_currency || c.carrier_currency || c.currency || 'USD');
+      lm[l].profitAMD += usdToAMD(cU - rU - aU);
     });
     document.getElementById('logistTable').innerHTML = Object.entries(lm)
       .sort((a, b) => b[1].profitAMD - a[1].profitAMD)

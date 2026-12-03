@@ -218,6 +218,7 @@ body.gl-shell th.r, body.gl-shell td.r { text-align: right; white-space: nowrap;
 body.gl-shell .status-badge { font-size: 12px; padding: 3px 10px; border-radius: 12px; font-weight: 600; }
 .pay-chip { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 12px; font-weight: 600; border: none; white-space: nowrap; background: #FFF3DC; color: #8A4B00; cursor: default; }
 button.pay-chip { cursor: pointer; } button.pay-chip:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.dl-agent { color: #8A4B00 !important; }
 .pay-chip.paid { background: #E7F4EC; color: #1B6B3F; } .pay-chip.part { background: #E8F1F2; color: #0F5A60; }
 .pay-menu { position: absolute; z-index: 2000; background: #fff; border: 1px solid #E4E7EA; border-radius: 8px; box-shadow: 0 8px 24px rgba(16,38,42,.16); padding: 10px; width: 250px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
 .pay-menu .pm-t { font-weight: 600; color: #14202B; margin-bottom: 2px; }
@@ -325,6 +326,20 @@ button.pay-chip { cursor: pointer; } button.pay-chip:hover { box-shadow: inset 0
       <div><label>Прибыль (AMD)</label><input type="text" id="fCommission" readonly class="commission-auto"></div>
       <div><label>Логист</label><input type="text" id="fLogist"></div>
     </div>
+    <div class="form-row">
+      <div><label>Агент (посредник)</label><input type="text" id="fAgent" placeholder="кому платим комиссию"></div>
+      <div>
+        <label>Комиссия агенту</label>
+        <div class="price-group">
+          <input type="number" id="fAgentPrice" min="0" step="0.01" placeholder="0">
+          <select id="fAgentCurrency">
+            <option value="USD">$</option>
+            <option value="EUR">€</option>
+            <option value="AMD">֏</option>
+          </select>
+        </div>
+      </div>
+    </div>
     <div id="paymentCheckboxes" style="display:none;">
       <div><div class="checkbox-row"><input type="checkbox" id="fClientPaid"> <label>✅ Клиент оплатил</label></div>
         <label style="font-size:12px;color:#5B6670">или частично (в валюте клиента)</label><input type="number" id="fClientPaidAmt" min="0" step="0.01" placeholder="0"></div>
@@ -357,7 +372,7 @@ button.pay-chip { cursor: pointer; } button.pay-chip:hover { box-shadow: inset 0
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="js/staff-cargo.js?v=3"></script>
+<script src="js/staff-cargo.js?v=4"></script>
 <script src="js/dropzone.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
