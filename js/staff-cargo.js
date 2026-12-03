@@ -92,7 +92,31 @@ function usdToAMD(usd) { return usd * (exchangeRates?.AMD || 400); }
 function currencySymbol(cur) { if (cur === 'EUR') return '€'; if (cur === 'AMD') return '֏'; return '$'; }
 
 // Комиссия агента (посредника) в долларах — вычитается из прибыли сделки
-function agentUSD(c) { return convertToUSD(parseFloat(c.agent_commission || 0), c.agent_currency || c.carrier_currency || c.currency || 'USD'); }
+// Дополнительные агенты: JSON [{name, amount, currency}] в agents_extra
+function agentsExtra(c) { try { const v = JSON.parse(c.agents_extra || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+function agentUSD(c) {
+  const defCur = c.agent_currency || c.carrier_currency || c.currency || 'USD';
+  return convertToUSD(parseFloat(c.agent_commission || 0), defCur)
+    + agentsExtra(c).reduce((t, a) => t + convertToUSD(parseFloat(a.amount || 0), a.currency || defCur), 0);
+}
+function addAgentRow(a) {
+  a = a || {};
+  const row = document.createElement('div'); row.className = 'form-row agent-row';
+  row.innerHTML = `<div><input type="text" class="ag-name" placeholder="Ещё агент" value="${esc(a.name || '')}"></div>
+    <div><div class="price-group"><input type="number" class="ag-amt" min="0" step="0.01" placeholder="0" value="${a.amount || ''}">
+      <select class="ag-cur"><option value="USD">$</option><option value="EUR">€</option><option value="AMD">֏</option></select>
+      <button type="button" class="ag-del" title="Убрать агента" aria-label="Убрать агента">✕</button></div></div>`;
+  row.querySelector('.ag-cur').value = a.currency || document.getElementById('fAgentCurrency').value || 'USD';
+  row.querySelector('.ag-del').addEventListener('click', () => { row.remove(); calcCommission(); });
+  row.querySelector('.ag-amt').addEventListener('input', calcCommission);
+  row.querySelector('.ag-cur').addEventListener('change', calcCommission);
+  document.getElementById('fAgentsExtra').appendChild(row);
+  return row;
+}
+function readAgentRows() {
+  return [...document.querySelectorAll('#fAgentsExtra .agent-row')].map(r => ({ name: r.querySelector('.ag-name').value.trim(),
+    amount: parseFloat(r.querySelector('.ag-amt').value) || 0, currency: r.querySelector('.ag-cur').value })).filter(a => a.amount > 0 || a.name);
+}
 function calcCommission() {
   const cp = parseFloat(document.getElementById('fClientPrice').value) || 0;
   const crp = parseFloat(document.getElementById('fCarrierPrice').value) || 0;
@@ -101,7 +125,8 @@ function calcCommission() {
   if (!exchangeRates) return;
   const clientUSD = convertToUSD(cp, ccur);
   const carrierUSD = convertToUSD(crp, rcur);
-  const agUSD = convertToUSD(parseFloat(document.getElementById('fAgentPrice').value) || 0, document.getElementById('fAgentCurrency').value);
+  const agUSD = convertToUSD(parseFloat(document.getElementById('fAgentPrice').value) || 0, document.getElementById('fAgentCurrency').value)
+    + readAgentRows().reduce((t, a) => t + convertToUSD(a.amount, a.currency), 0);
   const profitAMD = usdToAMD(clientUSD - carrierUSD - agUSD);
   document.getElementById('fCommission').value = '֏ ' + Math.round(profitAMD).toLocaleString();
 }
@@ -134,6 +159,7 @@ function toggleForm(show = true, reset = true) {
       document.getElementById('paymentCheckboxes').style.display = isAdmin ? 'flex' : 'none';
       ['fClient','fCarrier','fProduct','fCityLoad','fCountryLoad','fCityUnload','fCountryUnload','fLoadDate','fUnloadDate','fClientPrice','fCarrierPrice','fCommission','fAgent','fAgentPrice'].forEach(id => document.getElementById(id).value = '');
       document.getElementById('fAgentCurrency').value = 'USD';
+      document.getElementById('fAgentsExtra').innerHTML = '';
       document.getElementById('fStatus').value = 'loading';
       document.getElementById('fClientPaid').checked = false;
       document.getElementById('fCarrierPaid').checked = false;
@@ -200,7 +226,8 @@ async function saveCargo() {
     const clientUSD = convertToUSD(clientPrice, clientCur);
     const carrierUSD = convertToUSD(carrierPrice, carrierCur);
     const agentPrice = parseFloat(f('fAgentPrice')) || 0, agentCur = document.getElementById('fAgentCurrency').value;
-    const commissionUSD = clientUSD - carrierUSD - convertToUSD(agentPrice, agentCur);
+    const extraAgents = readAgentRows();
+    const commissionUSD = clientUSD - carrierUSD - convertToUSD(agentPrice, agentCur) - extraAgents.reduce((t, a) => t + convertToUSD(a.amount, a.currency), 0);
     const cargo = {
       product: f('fProduct'), city_load: f('fCityLoad'), country_load: f('fCountryLoad'),
       city_unload: f('fCityUnload'), country_unload: f('fCountryUnload'),
@@ -214,7 +241,8 @@ async function saveCargo() {
       client_paid_amount: isAdmin ? (document.getElementById('fClientPaid').checked ? clientPrice : (parseFloat(document.getElementById('fClientPaidAmt').value) || 0)) : undefined,
       carrier_paid_amount: isAdmin ? (document.getElementById('fCarrierPaid').checked ? carrierPrice : (parseFloat(document.getElementById('fCarrierPaidAmt').value) || 0)) : undefined,
       carrier_type: document.getElementById('fCarrierType').value || 'AM',
-      agent_name: f('fAgent'), agent_commission: agentPrice, agent_currency: agentCur
+      agent_name: f('fAgent'), agent_commission: agentPrice, agent_currency: agentCur,
+      agents_extra: JSON.stringify(extraAgents)
     };
     if (!cargo.product) return alert('Введите товар');
     let savedId = null;
@@ -257,6 +285,8 @@ async function editCargo(id) {
   document.getElementById('fAgent').value = c.agent_name || '';
   document.getElementById('fAgentPrice').value = parseFloat(c.agent_commission || 0) > 0 ? c.agent_commission : '';
   document.getElementById('fAgentCurrency').value = c.agent_currency || c.carrier_currency || c.currency || 'USD';
+  document.getElementById('fAgentsExtra').innerHTML = '';
+  agentsExtra(c).forEach(addAgentRow);
   calcCommission();
   document.getElementById('fLogist').value = c.logist || user;
   if (isAdmin) {
@@ -391,8 +421,9 @@ function renderAll() {
     const clientUSD = convertToUSD(parseFloat(c.client_price||0), clientCur);
     const carrierUSD = convertToUSD(parseFloat(c.carrier_price||0), carrierCur) + (c.segments_carrier_usd||0);
     const profitAMD = usdToAMD(clientUSD - carrierUSD - agentUSD(c));
-    const agAmt = parseFloat(c.agent_commission || 0);
-    const agentLine = agAmt > 0 ? `<div class="dl-s dl-agent">агент${c.agent_name ? ' ' + esc(c.agent_name) : ''}: ${currencySymbol(c.agent_currency || carrierCur)}${agAmt.toLocaleString('ru')}</div>` : '';
+    const agCur0 = c.agent_currency || carrierCur;
+    const agList = [{ name: c.agent_name, amount: parseFloat(c.agent_commission || 0), currency: agCur0 }].concat(agentsExtra(c).map(a => ({ name: a.name, amount: parseFloat(a.amount || 0), currency: a.currency || agCur0 }))).filter(a => a.amount > 0);
+    const agentLine = agList.map(a => `<div class="dl-s dl-agent">агент${a.name ? ' ' + esc(a.name) : ''}: ${currencySymbol(a.currency)}${a.amount.toLocaleString('ru')}</div>`).join('');
     const load = [c.city_load, c.country_load].filter(Boolean).join(', ') || '-';
     const unload = [c.city_unload, c.country_unload].filter(Boolean).join(', ') || '-';
     const pc = (paid, who, field) => {
@@ -540,6 +571,7 @@ function init() {
   document.getElementById('fCarrierCurrency').addEventListener('change', calcCommission);
   document.getElementById('fAgentPrice').addEventListener('input', calcCommission);
   document.getElementById('fAgentCurrency').addEventListener('change', calcCommission);
+  document.getElementById('fAgentAdd').addEventListener('click', () => addAgentRow({}).querySelector('.ag-name').focus());
 
   fetchExchangeRates().then(refreshData);
 }

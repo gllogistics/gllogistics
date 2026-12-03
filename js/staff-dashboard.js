@@ -165,6 +165,12 @@ function updateRateDisplay() {
   document.getElementById('rateRUB').textContent = f2(exchangeRates.RUB);
 }
 
+// Комиссия всех агентов сделки в долларах (первый агент + agents_extra)
+function agentsUSD(c) {
+  const cur = c.agent_currency || c.carrier_currency || c.currency || 'USD';
+  let extra = []; try { extra = JSON.parse(c.agents_extra || '[]') || []; } catch (e) {}
+  return convertToUSD(parseFloat(c.agent_commission || 0), cur) + (Array.isArray(extra) ? extra : []).reduce((t, a) => t + convertToUSD(parseFloat(a.amount || 0), a.currency || cur), 0);
+}
 function convertToUSD(amount, currency) {
   if (!exchangeRates || !amount) return 0;
   if (currency === 'USD') return amount;
@@ -282,7 +288,7 @@ async function loadData() {
       const carrierCur = c.carrier_currency || c.currency || 'USD';
       const clientUSD = convertToUSD(parseFloat(c.client_price || 0), clientCur);
       const carrierUSD = convertToUSD(parseFloat(c.carrier_price || 0), carrierCur);
-      const agentUSD = convertToUSD(parseFloat(c.agent_commission || 0), c.agent_currency || carrierCur);   // комиссия агента
+      const agentUSD = agentsUSD(c);   // комиссия агентов
       const profitAMD = usdToAMD(clientUSD - carrierUSD - agentUSD);
       totalProfitAMD += profitAMD;
       // частичная оплата: внесённая часть — получено/оплачено, остаток — ждём/должны
@@ -327,7 +333,7 @@ async function loadData() {
       const cU = convertToUSD(parseFloat(c.client_price || 0), c.client_currency || c.currency || 'USD');
       const rU = convertToUSD(parseFloat(c.carrier_price || 0), c.carrier_currency || c.currency || 'USD');
       lm[l].turnoverAMD += usdToAMD(cU);
-      const aU = convertToUSD(parseFloat(c.agent_commission || 0), c.agent_currency || c.carrier_currency || c.currency || 'USD');
+      const aU = agentsUSD(c);
       lm[l].profitAMD += usdToAMD(cU - rU - aU);
     });
     document.getElementById('logistTable').innerHTML = Object.entries(lm)
