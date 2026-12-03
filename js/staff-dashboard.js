@@ -167,6 +167,7 @@ function updateRateDisplay() {
 
 // Комиссия всех агентов сделки в долларах (первый агент + agents_extra)
 function agentsUSD(c) {
+  if (!('agent_commission' in c)) return parseFloat(c.agents_usd || 0);   // логисту — только итог
   const cur = c.agent_currency || c.carrier_currency || c.currency || 'USD';
   let extra = []; try { extra = JSON.parse(c.agents_extra || '[]') || []; } catch (e) {}
   return convertToUSD(parseFloat(c.agent_commission || 0), cur) + (Array.isArray(extra) ? extra : []).reduce((t, a) => t + convertToUSD(parseFloat(a.amount || 0), a.currency || cur), 0);

@@ -328,6 +328,7 @@ button.pay-chip { cursor: pointer; } button.pay-chip:hover { box-shadow: inset 0
       <div><label>Прибыль (AMD)</label><input type="text" id="fCommission" readonly class="commission-auto"></div>
       <div><label>Логист</label><input type="text" id="fLogist"></div>
     </div>
+    <div id="agentBlock">
     <div class="form-row">
       <div><label>Агент (посредник)</label><input type="text" id="fAgent" placeholder="кому платим комиссию"></div>
       <div>
@@ -344,6 +345,7 @@ button.pay-chip { cursor: pointer; } button.pay-chip:hover { box-shadow: inset 0
     </div>
     <div id="fAgentsExtra"></div>
     <div class="form-row"><div><button type="button" class="ag-add" id="fAgentAdd">+ ещё агент</button></div></div>
+    </div>
     <div id="paymentCheckboxes" style="display:none;">
       <div><div class="checkbox-row"><input type="checkbox" id="fClientPaid"> <label>✅ Клиент оплатил</label></div>
         <label style="font-size:12px;color:#5B6670">или частично (в валюте клиента)</label><input type="number" id="fClientPaidAmt" min="0" step="0.01" placeholder="0"></div>
@@ -376,7 +378,7 @@ button.pay-chip { cursor: pointer; } button.pay-chip:hover { box-shadow: inset 0
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="js/staff-cargo.js?v=5"></script>
+<script src="js/staff-cargo.js?v=6"></script>
 <script src="js/dropzone.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
