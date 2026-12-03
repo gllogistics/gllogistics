@@ -218,7 +218,15 @@ body.gl-shell th.r, body.gl-shell td.r { text-align: right; white-space: nowrap;
 body.gl-shell .status-badge { font-size: 12px; padding: 3px 10px; border-radius: 12px; font-weight: 600; }
 .pay-chip { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 12px; font-weight: 600; border: none; white-space: nowrap; background: #FFF3DC; color: #8A4B00; cursor: default; }
 button.pay-chip { cursor: pointer; } button.pay-chip:hover { box-shadow: inset 0 0 0 1px currentColor; }
-.pay-chip.paid { background: #E7F4EC; color: #1B6B3F; } .pay-chip + .pay-chip { margin-top: 4px; }
+.pay-chip.paid { background: #E7F4EC; color: #1B6B3F; } .pay-chip.part { background: #E8F1F2; color: #0F5A60; }
+.pay-menu { position: absolute; z-index: 2000; background: #fff; border: 1px solid #E4E7EA; border-radius: 8px; box-shadow: 0 8px 24px rgba(16,38,42,.16); padding: 10px; width: 250px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.pay-menu .pm-t { font-weight: 600; color: #14202B; margin-bottom: 2px; }
+.pay-menu button { border: 1px solid #D5DADF; background: #fff; border-radius: 6px; padding: 7px 10px; font: inherit; font-weight: 600; cursor: pointer; text-align: left; color: #14202B; }
+.pay-menu button:hover, .pay-menu button.on { border-color: #146C72; background: #E8F1F2; }
+.pay-menu .pm-part { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: end; border-top: 1px solid #EEF0F2; border-bottom: 1px solid #EEF0F2; padding: 6px 0; }
+.pay-menu .pm-part label { grid-column: 1 / -1; font-size: 12px; color: #5B6670; font-weight: 600; }
+.pay-menu .pm-part input { height: 34px; border: 1px solid #D5DADF; border-radius: 6px; padding: 0 8px; font: inherit; min-width: 0; }
+.pay-menu .pm-part button { background: #146C72; border-color: #146C72; color: #fff; text-align: center; } .pay-chip + .pay-chip { margin-top: 4px; }
 .dl-pays { display: flex; flex-direction: column; align-items: flex-start; }
 @media (hover: hover) and (min-width: 769px) { .dl-acts { opacity: 0; transition: opacity .12s; } tr:hover .dl-acts, .dl-acts:focus-within { opacity: 1; } }
 .dl-acts { white-space: nowrap; text-align: right; }
@@ -255,7 +263,7 @@ button.pay-chip { cursor: pointer; } button.pay-chip:hover { box-shadow: inset 0
     <select id="filterPayment">
       <option value="all">Все</option>
       <option value="client_pending">Ждём от клиента</option>
-      <option value="client_paid">Клиент оплатил</option>
+      <option value="client_paid">Клиент оплатил</option><option value="partial">Частично оплаченные</option>
       <option value="carrier_pending">Ждём перевозчику</option>
       <option value="carrier_paid">Перевозчику оплачено</option>
       <option value="gap">Кассовый разрыв</option>
@@ -318,8 +326,10 @@ button.pay-chip { cursor: pointer; } button.pay-chip:hover { box-shadow: inset 0
       <div><label>Логист</label><input type="text" id="fLogist"></div>
     </div>
     <div id="paymentCheckboxes" style="display:none;">
-      <div><div class="checkbox-row"><input type="checkbox" id="fClientPaid"> <label>✅ Клиент оплатил</label></div></div>
-      <div><div class="checkbox-row"><input type="checkbox" id="fCarrierPaid"> <label>✅ Перевозчику оплачено</label></div></div>
+      <div><div class="checkbox-row"><input type="checkbox" id="fClientPaid"> <label>✅ Клиент оплатил</label></div>
+        <label style="font-size:12px;color:#5B6670">или частично (в валюте клиента)</label><input type="number" id="fClientPaidAmt" min="0" step="0.01" placeholder="0"></div>
+      <div><div class="checkbox-row"><input type="checkbox" id="fCarrierPaid"> <label>✅ Перевозчику оплачено</label></div>
+        <label style="font-size:12px;color:#5B6670">или частично (в валюте перевозчика)</label><input type="number" id="fCarrierPaidAmt" min="0" step="0.01" placeholder="0"></div>
     </div>
 
     <!-- Дополнительные перевозчики (сегменты) -->
@@ -347,7 +357,7 @@ button.pay-chip { cursor: pointer; } button.pay-chip:hover { box-shadow: inset 0
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="js/staff-cargo.js?v=2"></script>
+<script src="js/staff-cargo.js?v=3"></script>
 <script src="js/dropzone.js"></script>
   <script>
     if ('serviceWorker' in navigator) {

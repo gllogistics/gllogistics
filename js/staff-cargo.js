@@ -139,6 +139,38 @@ function toggleForm(show = true, reset = true) {
   }
 }
 
+const fmtN = n => (Math.round((parseFloat(n) || 0) * 100) / 100).toLocaleString('ru');
+// Меню оплаты: полностью / частично (сумма) / не оплачено. Отправляем не больше 2 полей — так понимает и старый сервер
+function openPayMenu(ev, cargoId, field) {
+  ev.stopPropagation();
+  const c = allCargoData.find(x => x.id == cargoId); if (!c) return;
+  document.getElementById('payMenu')?.remove();
+  const isClient = field === 'client_paid', cur = isClient ? (c.client_currency || c.currency || 'USD') : (c.carrier_currency || c.currency || 'USD');
+  const total = parseFloat((isClient ? c.client_price : c.carrier_price) || 0), amt = parseFloat(c[field + '_amount'] || 0);
+  const m = document.createElement('div'); m.id = 'payMenu'; m.className = 'pay-menu';
+  m.innerHTML = `<div class="pm-t">${isClient ? 'Оплата от клиента' : 'Оплата перевозчику'} · ${currencySymbol(cur)}${fmtN(total)}</div>
+    <button type="button" data-a="full" class="${c[field] ? 'on' : ''}">Оплачено полностью</button>
+    <div class="pm-part"><label>Частично, ${currencySymbol(cur)}</label><input type="number" min="0" step="0.01" value="${!c[field] && amt > 0 ? amt : ''}" placeholder="сумма"><button type="button" data-a="part">Сохранить</button></div>
+    <button type="button" data-a="none" class="${!c[field] && !amt ? 'on' : ''}">Не оплачено</button>`;
+  document.body.appendChild(m);
+  const r = ev.currentTarget.getBoundingClientRect();
+  m.style.top = (window.scrollY + r.bottom + 6) + 'px';
+  m.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - m.offsetWidth - 8)) + 'px';
+  const inp = m.querySelector('input');
+  const save = async (paid, sum) => { m.remove(); await updateCargo(cargoId, { [field]: paid, [field + '_amount']: sum }); await refreshData(); };
+  m.addEventListener('click', async e => {
+    e.stopPropagation();
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    if (b.dataset.a === 'full') return save(true, total);
+    if (b.dataset.a === 'none') return save(false, 0);
+    const v = parseFloat(inp.value) || 0;
+    if (v <= 0) { inp.focus(); return; }
+    if (v >= total && total > 0) return save(true, total);   // внесли всю сумму — значит оплачено
+    return save(false, Math.round(v * 100) / 100);
+  });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') m.querySelector('[data-a="part"]').click(); if (e.key === 'Escape') m.remove(); });
+  setTimeout(() => document.addEventListener('click', function close(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('click', close); } }), 0);
+}
 async function togglePaid(cargoId, field) {
   if (!isAdmin) return;
   const cargo = allCargoData.find(c => c.id == cargoId);
@@ -174,6 +206,8 @@ async function saveCargo() {
       currency: 'MIX', client_currency: clientCur, carrier_currency: carrierCur,
       client_paid: isAdmin ? document.getElementById('fClientPaid').checked : false,
       carrier_paid: isAdmin ? document.getElementById('fCarrierPaid').checked : false,
+      client_paid_amount: isAdmin ? (document.getElementById('fClientPaid').checked ? clientPrice : (parseFloat(document.getElementById('fClientPaidAmt').value) || 0)) : undefined,
+      carrier_paid_amount: isAdmin ? (document.getElementById('fCarrierPaid').checked ? carrierPrice : (parseFloat(document.getElementById('fCarrierPaidAmt').value) || 0)) : undefined,
       carrier_type: document.getElementById('fCarrierType').value || 'AM'
     };
     if (!cargo.product) return alert('Введите товар');
@@ -220,6 +254,8 @@ async function editCargo(id) {
     document.getElementById('paymentCheckboxes').style.display = 'flex';
     document.getElementById('fClientPaid').checked = c.client_paid || false;
     document.getElementById('fCarrierPaid').checked = c.carrier_paid || false;
+    document.getElementById('fClientPaidAmt').value = !c.client_paid && parseFloat(c.client_paid_amount || 0) > 0 ? c.client_paid_amount : '';
+    document.getElementById('fCarrierPaidAmt').value = !c.carrier_paid && parseFloat(c.carrier_paid_amount || 0) > 0 ? c.carrier_paid_amount : '';
   }
   // Тип перевозчика
   if (window.setCarrierType) window.setCarrierType(c.carrier_type || 'AM');
@@ -286,6 +322,7 @@ function renderAll() {
   if (isAdmin && fl !== 'all') list = list.filter(c => c.logist === fl);
   if (fp === 'client_pending') list = list.filter(c => !c.client_paid);
   if (fp === 'client_paid') list = list.filter(c => c.client_paid);
+  if (fp === 'partial') list = list.filter(c => (!c.client_paid && parseFloat(c.client_paid_amount || 0) > 0) || (!c.carrier_paid && parseFloat(c.carrier_paid_amount || 0) > 0));
   if (fp === 'carrier_pending') list = list.filter(c => !c.carrier_paid);
   if (fp === 'carrier_paid') list = list.filter(c => c.carrier_paid);
   if (fp === 'gap') list = list.filter(c => c.carrier_paid && !c.client_paid);
@@ -308,10 +345,11 @@ function renderAll() {
     const carrierUSDwSeg = carrierUSD + (c.segments_carrier_usd||0);
     const profitAMD = usdToAMD(clientUSD - carrierUSDwSeg);
     totalProfitAMD += profitAMD;
-    if (!c.client_paid) waitingClientsAMD += usdToAMD(clientUSD);
-    else receivedAMD += usdToAMD(clientUSD);
-    if (!c.carrier_paid) waitingCarriersAMD += usdToAMD(carrierUSD);
-    else paidAMD += usdToAMD(carrierUSD);
+    // частичная оплата: учитываем внесённую сумму, остаток — в «ждём» / «должны»
+    const gotUSD = c.client_paid ? clientUSD : Math.min(clientUSD, convertToUSD(parseFloat(c.client_paid_amount || 0), clientCur));
+    const sentUSD = c.carrier_paid ? carrierUSD : Math.min(carrierUSD, convertToUSD(parseFloat(c.carrier_paid_amount || 0), carrierCur));
+    receivedAMD += usdToAMD(gotUSD); waitingClientsAMD += usdToAMD(clientUSD - gotUSD);
+    paidAMD += usdToAMD(sentUSD); waitingCarriersAMD += usdToAMD(carrierUSD - sentUSD);
   });
   const cashGapAMD = paidAMD - receivedAMD;
 
@@ -346,9 +384,16 @@ function renderAll() {
     const profitAMD = usdToAMD(clientUSD - carrierUSD);
     const load = [c.city_load, c.country_load].filter(Boolean).join(', ') || '-';
     const unload = [c.city_unload, c.country_unload].filter(Boolean).join(', ') || '-';
-    const pc = (paid, who, field) => isAdmin
-      ? `<button type="button" class="pay-chip btn-pay ${paid ? 'paid' : ''}" onclick="togglePaid(${c.id},'${field}')" title="Нажмите, чтобы отметить">${who} ${paid ? '✓' : '✗'}</button>`
-      : `<span class="pay-chip ${paid ? 'paid' : ''}">${who} ${paid ? '✓' : '✗'}</span>`;
+    const pc = (paid, who, field) => {
+      const amt = parseFloat(c[field + '_amount'] || 0), cur = field === 'client_paid' ? clientCur : carrierCur;
+      const total = parseFloat((field === 'client_paid' ? c.client_price : c.carrier_price) || 0);
+      const part = !paid && amt > 0;
+      const txt = paid ? who + ' ✓' : part ? `${who} ${currencySymbol(cur)}${fmtN(amt)} из ${fmtN(total)}` : who + ' ✗';
+      const cls = paid ? 'paid' : part ? 'part' : '';
+      return isAdmin
+        ? `<button type="button" class="pay-chip btn-pay ${cls}" onclick="openPayMenu(event,${c.id},'${field}')" title="Отметить оплату: полностью, частично или не оплачено">${txt}</button>`
+        : `<span class="pay-chip ${cls}">${txt}</span>`;
+    };
     const dd = c.load_date ? c.load_date.slice(8, 10) + '.' + c.load_date.slice(5, 7) : '';
     return `<tr>
       <td data-label="Клиент"><div class="dl-name">${esc(c.client_name)}</div><div class="dl-s">${esc(c.carrier_name)}${c.product ? ' · ' + esc(c.product) : ''}</div></td>
@@ -690,3 +735,5 @@ async function exportToExcel() {
     } catch (err) { alert('Не удалось сменить статус: ' + err.message); b.disabled = false; }
   });
 })();
+
+window.openPayMenu = openPayMenu;
