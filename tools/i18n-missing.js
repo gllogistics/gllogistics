@@ -8,7 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
-const LANGS = ['hy', 'en', 'de', 'tr', 'kk'];
+const LANGS = ['hy', 'en', 'de', 'tr', 'kk', 'pl', 'be', 'uz', 'lt', 'lv', 'bg', 'ky', 'tg'];
 const cyr = s => typeof s === 'string' && /[А-Яа-яЁё]/.test(s);
 function sourceTexts() {
   const t = JSON.parse(fs.readFileSync(path.join(ROOT, 'truck-parking.json'), 'utf8'));
