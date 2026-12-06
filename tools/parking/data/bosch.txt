@@ -4,7 +4,6 @@ Nection Latisana Truck Parking|45.8075|13.01815
 Truck Arena 31|43.76476|1.36733
 VASYTRANS Secure Truck Parking|41.76333|-1.16022
 Truck Etape Beziers|43.29585|3.21434
-Parking Nowa Wieś Wrocławska|51.0415|16.90225
 IOS PALAFOLLS|41.68418|2.72386
 Red Lion Truck Stop|52.23197|-1.00473
 Graglia SRL|45.15326|7.75331
@@ -58,7 +57,6 @@ Motorpark Lohne|52.65886|8.16701
 Euro Rastpark Crailsheim/Satteldorf|49.18195|10.06941
 Euro Rastpark Guxhagen|51.20189|9.4699
 Euro Rastpark Eichenzell|50.48846|9.7082
-Euro Rastpark Jettingen-Scheppach P1|48.41233|10.43957
 Euro Rastpark Himmelkron|50.05691|11.6104
 Euro Rastpark Schweitenkirchen|48.5105|11.5819
 Euro Rastpark Werneck|50.00308|10.11804
@@ -144,7 +142,6 @@ VEA 2022 Truck Parking|51.11682|1.30246
 EU Truckstop Ltd.|51.45384|0.3039
 Ashford International Truckstop|51.12535|0.90243
 Polley Secured Lorry Park|50.94133|1.94636
-Route 74 Truckstop|55.64894|-3.89269
 Glen Transport Services Ltd. - Depot Parking|51.90944|-0.62048
 King‐Park Toulouse|43.6648|1.35067
 Lensen BV|50.97878|3.13799
@@ -245,7 +242,6 @@ Ilter Automobile|51.54938|7.23803
 Mobilitätszentrum Dasing|48.39446|11.06864
 Sekar Jarosław Siedlecki Adam Karkowski|52.24992|15.5622
 The Fox Inn Truck Stop|52.765|-0.61069
-Secland Group - Oban Road - Site 1|52.45371|-1.48638
 Newport Lorry Park|51.60283|-2.99173
 NC Truck Parking|51.4568|7.41271
 VECART TRUCK PARKING|44.83749|10.22416
@@ -335,7 +331,6 @@ DEPOT - Cicolella Automotive Service - A.S.I.S.|41.3599|16.07645
 Vespucci Truck Village - INTERPORTO TOSCANO AMERIGO VESPU...|43.60125|10.37648
 SIFTAS Parking Poids Lourds Sécurisé|46.2636|5.16787
 ARABA LOGÍSTICA, S.A.|42.70152|-2.91919
-Citronex Parking Słowiańska|51.16667|15.02624
 Transsio, S.L.|41.32035|2.12188
 F&S Gibbs Transport Services Ltd. - Depot Parking|51.21454|-2.19049
 Parcheggio Porta di Taranto S.R.L.S.|40.48501|17.2185
@@ -394,7 +389,6 @@ Park My Truck Lyon|45.76367|4.98447
 M Service FC Truck Parking|47.23097|5.88712
 Carlisle Truckstop - Stobart Truckstops Ltd.|54.92832|-2.95078
 Drivers First Security Parking Boras|57.68245|12.80114
-mowiz TRUCK Repsol ZARAGOZA PLAZA|41.6354|-0.99105
 Weber Transports - (Depot Parking)|48.54404|7.78519
 Trasporti DP S.R.L.|42.54388|12.52692
 Autuori Group Logistic Srl - Corteolona|45.1669|9.37308
@@ -430,7 +424,6 @@ U.T. JUREWICZ|54.066|22.90936
 Deigas Brück|52.16966|12.76919
 Andres Zamora E Hijos - Quart De Poblet|39.47829|-0.44376
 Wrings Transport Ltd. - Depot Parking|51.54555|-2.66488
-Pęski Tadeusz PHU Auto-Części|52.77889|23.17913
 Autoparco Albergo di Albergo Vito & c S.A.S (iPark24h)|41.12166|16.83922
 HT Trucks & Parts (Hegelmann Hub)|51.20484|15.12558
 SOCOLO TRUCKS, S.L.|41.56148|2.23518
@@ -482,7 +475,6 @@ DBT Nieuwmoer Parking|51.44162|4.50565
 Perrenot Pithiviers (Depot Parking)|48.12514|2.19801
 Parking TIR Mszana|49.95704|18.54647
 Campeys of Selby (Selby) - Depot Parking|53.77692|-1.11914
-NFS 360 Connect - Depot Parking|54.77365|-1.3645
 Bördewaschhalle GmbH|52.23893|11.5263
 Parcheggio Camion Novara Ovest|45.47724|8.58291
 Avonline Logistics Limited - Depot Parking|52.36756|-2.24552
@@ -523,7 +515,6 @@ Citronex Parking Żarska Wieś High Secure|51.20556|15.12128
 NoRisk Parking B.V.|52.02644|4.44465
 Bonnor Truck Parking|48.65376|4.93351
 Hager Transportgesellschaft m.b.H.|47.48604|12.04261
-ANPOL Parking|53.11829|18.0786
 Bakowicz Depot Parking|52.895|15.50729
 Transports Cathelineau du Maine|48.08537|0.15937
 Perrenot Rennes - (Depot Parking)|48.12638|-2.22882
@@ -588,7 +579,6 @@ Autohof Hoppe GmbH & Co. KG|51.00527|9.48047
 Parking TIR Jędrzychowice|51.17566|15.03151
 XXL Wash M. Yalli e.K. Transporte & Logistik|51.51122|7.19267
 Pol Mack Poland sp zoo|50.81664|16.57753
-HASD|43.28176|13.6825
 Groh Service-Station GmbH|49.04509|11.34146
 Drysdale Freight - Depot Parking|55.921|-2.34994
 Truck Parking Barrault - (Depot Parking)|46.73765|1.62334
@@ -634,7 +624,6 @@ OTD OIL TRADING Deutschland GmbH|50.5486|12.28246
 Wolfgang Matthiessen GmbH & Co. KG|54.19364|9.22769
 TNC. Express GmbH|51.45284|7.39914
 Olaf Jehn SBV|50.4447|9.77048
-Citronex Parking Żarska Wieś 2|51.20555|15.12084
 Lavaggio Naliato Srl|45.05712|9.13625
 Myjnia MAKO|51.88874|16.07744
 TruckStop - Albergo Ristorante Baffo S.r.l.|46.16523|9.99166
@@ -659,3 +648,37 @@ TWS Spedition Wolfgang Schrader|52.13128|11.68253
 Truck Parking Wolfsburg|52.37302|10.74857
 Parking TIR Krzywa|51.30823|15.72977
 GERAUTOBOX LUX SAS|49.47167|5.85153
+TRUCK VILLAGE MOEVE LA CARLOTA|37.66103|-4.94878
+ParkingBrindisi - Truck Parking|40.62344|17.95782
+Parking Nowa Wieś Wrocławska|51.0415|16.90225
+Calsina Carré San Roque|36.21658|-5.47844
+AESP Via Nova|42.20343|-7.79405
+Euro Rastpark Jettingen-Scheppach P2|48.41233|10.43957
+Volquetes Rueda, S.L. - Parking Ruta 62|41.54198|-4.89769
+Cetramesa, S.A.|40.95953|-5.72342
+Centro Logístico Meseta Norte S.L.|42.03107|-4.52293
+Pembroke Port|51.69547|-4.95195
+Parking El Cuervo - Jumanova Inversiones S.L|36.88153|-6.03304
+Logytrans Cetile|42.52993|-5.73725
+Citronex Parking Słowiańska|51.16667|15.02624
+Palmeña De Transportes S.C.A Paltransco|37.70365|-5.25205
+Secland Group - Oban Road - Site 1|52.45371|-1.48638
+ASOCIACIÓN DE EMPRESARIOS POLÍGONO SAN CIBRAO|42.28137|-7.82024
+Norpetrol Júndiz Truck Parking|42.8457|-2.75345
+Transportes Gar&Cia, S.A.|37.31143|-5.89062
+CENTRO BENAVENTANO DE TRANSPORTES, S.A.U.|42.00115|-5.66154
+Penrhos Truck Stop|53.3006|-4.61498
+mowiz TRUCK Repsol Zaragoza Plaza|41.6354|-0.99105
+Interporto Bologna S.p.A.|44.6281|11.38035
+Pęski Myjnia/Parking/Naprawy TIR|52.77889|23.17913
+mowiz TRUCK Huelva|37.23828|-6.94498
+mowiz TRUCK Repsol Valdecarpinteros|40.66414|-6.43694
+NFS 360 Connect - Depot Parking|54.77365|-1.3645
+ANPOL Parking Bydgoszcz|53.11829|18.0786
+Perrenot Denain - (Depot Parking)|50.33603|3.38967
+Truck Park Brescia - MondialTrans|45.43332|10.60201
+HASD|43.28176|13.6825
+Frenni Transport Ltd. - Depot Parking|51.9791|-4.6408
+Citronex Parking Żarska Wieś 2|51.20555|15.12084
+Celaenor, S.L.|42.57017|-6.60003
+Truck Parking Hohen Tannen|54.02965|12.216
