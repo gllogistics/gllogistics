@@ -94,7 +94,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmt = n => Number(n || 0).toLocaleString('ru');
   const ago = iso => { if (!iso) return '—'; const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 1 ? 'только что' : m < 60 ? m + ' мин назад' : Math.round(m / 60) + ' ч назад'; };
-  let map = null, layer = null, data = null;
+  let map = null, layer = null, data = null; const markers = [];
   const fmtDay = iso => { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '.' + m[2] : ''; };
 
   function loadLeaflet() {
@@ -220,13 +220,21 @@
 
   function render() {
     const L = window.L;
-    if (layer) layer.remove();
-    layer = L.layerGroup().addTo(map);
+    // Пины создаём один раз, при обновлении данных только меняем значок и окно: без удаления и пересоздания слоя
+    // (раньше слой удалялся целиком, и иногда Leaflet падал с «_leaflet_events» — пины пропадали)
+    const canDraw = map && map._loaded;   // у карты уже есть масштаб и центр
+    if (canDraw && !layer) layer = L.layerGroup().addTo(map);
     const rows = [];
-    POINTS.forEach(p => {
+    POINTS.forEach((p, i) => {
       const st = stateOf(p);
-      const icon = L.divIcon({ className: '', html: `<div class="bd-pin ${st.cls}"><span>${st.label}</span></div>`, iconSize: [44, 30], iconAnchor: [22, 30], popupAnchor: [0, -28] });
-      L.marker([p.lat, p.lng], { icon, title: p.title }).bindPopup(popup(p, st), { maxWidth: 300 }).addTo(layer);
+      if (canDraw) {
+        const icon = L.divIcon({ className: '', html: `<div class="bd-pin ${st.cls}"><span>${st.label}</span></div>`, iconSize: [44, 30], iconAnchor: [22, 30], popupAnchor: [0, -28] });
+        try {
+          const m = markers[i];
+          if (m) { m.setIcon(icon); m.setPopupContent(popup(p, st)); }
+          else markers[i] = L.marker([p.lat, p.lng], { icon, title: p.title }).bindPopup(popup(p, st), { maxWidth: 300 }).addTo(layer);
+        } catch (e) { console.warn('Очереди: пин', p.key, e); }
+      }
       rows.push(`<tr><td><b>${esc(p.title)}</b><div class="bd-muted">${esc(p.border)}</div></td><td>${st.text}</td><td><span class="bd-dot ${st.cls}"></span></td></tr>`);
     });
     document.getElementById('bdList').innerHTML = rows.join('');
@@ -295,8 +303,9 @@
         const ok = data[k] && data[k].data && !e;
         return `<span class="${ok ? 'ok' : 'bad'}" title="${esc(e || '')}">${n} ${ok ? '✓' : '✕'}</span>`;
       }).join(' · ') + (errs.length ? '<div class="bd-errs">' + errs.map(esc).join('<br>') + '</div>' : '');
-      if (map) render();
-    } catch (e) { document.getElementById('bdTime').textContent = 'Не удалось загрузить: ' + e.message; }
+    } catch (e) { document.getElementById('bdTime').textContent = 'Не удалось загрузить: ' + e.message; btn.disabled = false; btn.textContent = 'Обновить'; return; }
+    // ошибка рисования карты не должна выглядеть как ошибка загрузки данных
+    if (map) { try { render(); } catch (e) { console.warn('Очереди: карта', e); } }
     btn.disabled = false; btn.textContent = 'Обновить';
   }
 
