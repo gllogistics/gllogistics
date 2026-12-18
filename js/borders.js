@@ -11,7 +11,7 @@
   const RGS_LINK = 'https://www.rosgranstroy.ru/checkpoints';
   const EE_LINK = ['https://www.eestipiir.ee/yphis/borderQueueInfo.action', 'Эстонская очередь (eestipiir.ee)'];
   const LT_LINK = ['https://www.ltsiena.lt/', 'Литовская очередь (ltsiena.lt)'];
-  const LV_LINK = ['https://lvborder.lv/en/', 'Латвийская очередь (lvborder.lv)'];
+  const LV_LINK = ['https://lvrobeza.lv/en/border-queues/', 'Очереди Латвии (lvrobeza.lv)'];
   const GTI_LINK = p => 'https://tirparklari.com.tr/bekleme?park=' + p + '&lang=en';
   // Координаты примерные (у пунктов пропуска)
   const POINTS = [
@@ -56,7 +56,7 @@
     { key: 'gol', title: 'Голдап / Гусев', border: 'Польша — Россия', lat: 54.3150, lng: 22.2890, src: 'eu', pl: 'Gołdap' },
     // Только ссылкой: сайты не разрешают автоматическое чтение или недоступны
     { key: 'kib', title: 'Кибартай / Чернышевское', border: 'Литва — Россия', lat: 54.6450, lng: 22.7600, src: 'link', link2: LT_LINK },
-    { key: 'ter2', title: 'Терехова / Убылинка', border: 'Латвия — Россия', lat: 56.1700, lng: 28.1210, src: 'link', link2: LV_LINK },
+    { key: 'ter2', title: 'Терехова / Бурачки', border: 'Латвия — Россия', lat: 56.1700, lng: 28.1210, src: 'link', link2: LV_LINK },
     { key: 'gre', title: 'Гребнева / Убылинка', border: 'Латвия — Россия', lat: 56.9030, lng: 28.0870, src: 'link', link2: LV_LINK },
     { key: 'nar', title: 'Нарва / Ивангород', border: 'Эстония — Россия', lat: 59.3770, lng: 28.2080, src: 'link', link2: EE_LINK },
     { key: 'koi', title: 'Койдула / Куничина Гора', border: 'Эстония — Россия', lat: 57.8360, lng: 27.6420, src: 'link', link2: EE_LINK },
