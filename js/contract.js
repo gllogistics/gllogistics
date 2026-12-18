@@ -367,7 +367,7 @@ const contracts = {
 };
 
 // ── UI labels ─────────────────────────────────────────────────────────────────
-const uiLabels={am:{contract_number_label:"ՊԱՅՄԱՆԱԳՐԻ ՀԱՄԱՐ (ԹԻՎ)",brand_title:"Ջի Էլ Լոգիստիկս • ՊԱՅՄԱՆԱԳՐԻ ՍՏՈՐԱԳՐՈՒՄ",btn_customer:"👤 ՊԱՏՎԻՐԱՏՈՒ → ՋԻ ԷԼ",btn_carrier:"🚛 ՋԻ ԷԼ → ՓՈԽԱԴՐՈՂ",form_title:"📄 ՍՏՈՐԱԳՐԵԼ ՊԱՅՄԱՆԱԳԻՐԸ",company_label:"ԸՆԿԵՐՈՒԹՅԱՆ ԱՆՎԱՆՈՒՄ *",tax_label:"ՀՎՀՀ",address_label:"ՀԱՍՑԵ",signatory_label:"ՍՏՈՐԱԳՐՈՂԻ ԱՆՈՒՆ *",position_label:"ՊԱՇՏՈՆ",date_label:"ԱՄՍԱԹԻՎ *",email_label:"ԷԼ. ՓՈՍՏ *",phone_label:"ՀԵՌԱԽՈՍ",upload_stamp:"ԿՆԻՔ",upload_signature:"ՍՏՈՐԱԳՐՈՒԹՅՈՒՆ",clear_sig:"Մաքրել",upload_sig_file:"📁 Ֆայլ",agree_text:"Ես կարդացել և ընդունում եմ պայմանագրի բոլոր պայմանները:",submit_btn:"✍️ ՍՏՈՐԱԳՐԵԼ ԵՎ ՈՒՂԱՐԿԵԼ",success_title:"Պայմանագիրը հաջողությամբ ստորագրված է:",success_msg:"PDF հղումը ուղարկվել է Ձեր էլ. փոստին:"},ru:{contract_number_label:"НОМЕР ДОГОВОРА",brand_title:"Джи Эл Логистикс • Подписание контракта",btn_customer:"👤 ЗАКАЗЧИК → ДЖИ ЭЛ",btn_carrier:"🚛 ДЖИ ЭЛ → ПЕРЕВОЗЧИК",form_title:"📄 ПОДПИСАТЬ ДОГОВОР",company_label:"КОМПАНИЯ *",tax_label:"ИНН",address_label:"АДРЕС",signatory_label:"ФИО ПОДПИСАНТА *",position_label:"ДОЛЖНОСТЬ",date_label:"ДАТА *",email_label:"EMAIL *",phone_label:"ТЕЛЕФОН",upload_stamp:"ПЕЧАТЬ",upload_signature:"ПОДПИСЬ",clear_sig:"Очистить",upload_sig_file:"📁 Файл",agree_text:"Принимаю условия договора.",submit_btn:"✍️ ПОДПИСАТЬ И ОТПРАВИТЬ",success_title:"Договор подписан!",success_msg:"Ссылка на PDF отправлена на ваш email."},en:{contract_number_label:"CONTRACT NUMBER",brand_title:"GL Logistics • Contract Signing",btn_customer:"👤 CUSTOMER → GL",btn_carrier:"🚛 GL → CARRIER",form_title:"📄 SIGN CONTRACT",company_label:"COMPANY NAME *",tax_label:"TAX ID / VAT",address_label:"LEGAL ADDRESS",signatory_label:"SIGNATORY FULL NAME *",position_label:"POSITION",date_label:"DATE *",email_label:"EMAIL *",phone_label:"PHONE",upload_stamp:"COMPANY STAMP",upload_signature:"DRAW SIGNATURE",clear_sig:"Clear",upload_sig_file:"📁 File",agree_text:"I accept all terms of this Agreement.",submit_btn:"✍️ SIGN & SUBMIT",success_title:"Contract Signed!",success_msg:"PDF link sent to your email."}};
+const uiLabels={am:{contract_number_label:"ՊԱՅՄԱՆԱԳՐԻ ՀԱՄԱՐ (ԹԻՎ)",brand_title:"Ջի Էլ Լոգիստիկս • ՊԱՅՄԱՆԱԳՐԻ ՍՏՈՐԱԳՐՈՒՄ",btn_customer:"👤 ՊԱՏՎԻՐԱՏՈՒ → ՋԻ ԷԼ",btn_carrier:"🚛 ՋԻ ԷԼ → ՓՈԽԱԴՐՈՂ",form_title:"📄 ՍՏՈՐԱԳՐԵԼ ՊԱՅՄԱՆԱԳԻՐԸ",company_label:"ԸՆԿԵՐՈՒԹՅԱՆ ԱՆՎԱՆՈՒՄ *",tax_label:"ՀՎՀՀ",address_label:"ՀԱՍՑԵ",signatory_label:"ՍՏՈՐԱԳՐՈՂԻ ԱՆՈՒՆ *",position_label:"ՊԱՇՏՈՆ",date_label:"ԱՄՍԱԹԻՎ *",email_label:"ԷԼ. ՓՈՍՏ *",phone_label:"ՀԵՌԱԽՈՍ",upload_stamp:"ԿՆԻՔ",upload_signature:"ՍՏՈՐԱԳՐՈՒԹՅՈՒՆ",clear_sig:"Մաքրել",upload_sig_file:"📁 Ֆայլ",agree_text:"Ես կարդացել և ընդունում եմ պայմանագրի բոլոր պայմանները:",submit_btn:"✍️ ՍՏՈՐԱԳՐԵԼ ԵՎ ՈՒՂԱՐԿԵԼ",success_title:"Պայմանագիրը հաջողությամբ ստորագրված է:",success_msg:"PDF հղումը ուղարկվել է Ձեր էլ. փոստին:",reset_pos:"↺ Ստորագրությունը և կնիքը տեղում"},ru:{contract_number_label:"НОМЕР ДОГОВОРА",brand_title:"Джи Эл Логистикс • Подписание контракта",btn_customer:"👤 ЗАКАЗЧИК → ДЖИ ЭЛ",btn_carrier:"🚛 ДЖИ ЭЛ → ПЕРЕВОЗЧИК",form_title:"📄 ПОДПИСАТЬ ДОГОВОР",company_label:"КОМПАНИЯ *",tax_label:"ИНН",address_label:"АДРЕС",signatory_label:"ФИО ПОДПИСАНТА *",position_label:"ДОЛЖНОСТЬ",date_label:"ДАТА *",email_label:"EMAIL *",phone_label:"ТЕЛЕФОН",upload_stamp:"ПЕЧАТЬ",upload_signature:"ПОДПИСЬ",clear_sig:"Очистить",upload_sig_file:"📁 Файл",agree_text:"Принимаю условия договора.",submit_btn:"✍️ ПОДПИСАТЬ И ОТПРАВИТЬ",success_title:"Договор подписан!",success_msg:"Ссылка на PDF отправлена на ваш email.",reset_pos:"↺ Вернуть подпись и печать на место"},en:{contract_number_label:"CONTRACT NUMBER",brand_title:"GL Logistics • Contract Signing",btn_customer:"👤 CUSTOMER → GL",btn_carrier:"🚛 GL → CARRIER",form_title:"📄 SIGN CONTRACT",company_label:"COMPANY NAME *",tax_label:"TAX ID / VAT",address_label:"LEGAL ADDRESS",signatory_label:"SIGNATORY FULL NAME *",position_label:"POSITION",date_label:"DATE *",email_label:"EMAIL *",phone_label:"PHONE",upload_stamp:"COMPANY STAMP",upload_signature:"DRAW SIGNATURE",clear_sig:"Clear",upload_sig_file:"📁 File",agree_text:"I accept all terms of this Agreement.",submit_btn:"✍️ SIGN & SUBMIT",success_title:"Contract Signed!",success_msg:"PDF link sent to your email.",reset_pos:"↺ Put signature & stamp back in place"}};
 
 // ── State & core logic ────────────────────────────────────────────────────────
 let currentLang='am', currentType='customer', stampDataUrl=null, signatureDataUrl=null, signaturePad;
@@ -375,18 +375,47 @@ let currentLang='am', currentType='customer', stampDataUrl=null, signatureDataUr
 let stampX = 60, stampY = 1900, stampSize = 130;
 let sigX = 320, sigY = 1900, sigW = 200, sigH = 60;
 
-function adjustOverlayPositions() {
+// Подпись и печать автоматически ставятся на линию подписи Заказчика/Перевозчика
+// (элемент .sig-anchor). Если пользователь сдвинул их вручную — запоминаем
+// смещение относительно линии, чтобы при изменении текста они «ехали» вместе с ней.
+let sigOff = null, stampOff = null;
+function sigAnchor() {
   const preview = document.getElementById('contractPreview');
-  const h = preview?.offsetHeight || 2000;
-  const signatureZone = Math.round(h * 0.87);
-  // Печать — внизу где подписи
-  stampY = signatureZone;
-  // Подпись — в текущей видимой области чтобы сразу была видна
-  const scrollTop = window.scrollY;
-  const previewTop = preview?.getBoundingClientRect().top + scrollTop || 0;
-  const visibleTop = Math.max(0, scrollTop - previewTop + 100);
-  sigY = Math.min(visibleTop, signatureZone);
-  sigX = 320;
+  const ls = preview ? preview.querySelectorAll('.sig-anchor') : [];
+  const el = ls[ls.length - 1];
+  if (!el) return null;
+  const pr = preview.getBoundingClientRect(), r = el.getBoundingClientRect();
+  return { x: r.left - pr.left, y: r.top - pr.top, w: r.width, pw: pr.width };
+}
+function overlayBases() {
+  const a = sigAnchor();
+  if (!a) return null;
+  // Подпись — по центру линии, низ подписи немного заходит за линию
+  const sx = a.x + (a.w - sigW) / 2;
+  const sy = a.y - sigH + Math.round(sigH * 0.25);
+  // Печать — справа, центр печати на линии, слегка перекрывает конец подписи
+  let tx = a.x + a.w - stampSize * 0.45;
+  tx = Math.min(tx, a.pw - stampSize - 4);
+  const ty = a.y - stampSize / 2;
+  return { sx, sy, tx, ty };
+}
+function adjustOverlayPositions() {
+  const b = overlayBases();
+  if (!b) return;
+  sigX   = Math.max(0, Math.round(b.sx + (sigOff   ? sigOff.x   : 0)));
+  sigY   = Math.max(0, Math.round(b.sy + (sigOff   ? sigOff.y   : 0)));
+  stampX = Math.max(0, Math.round(b.tx + (stampOff ? stampOff.x : 0)));
+  stampY = Math.max(0, Math.round(b.ty + (stampOff ? stampOff.y : 0)));
+}
+function rememberOffsets() {
+  const b = overlayBases();
+  if (!b) return;
+  sigOff   = { x: sigX - b.sx,   y: sigY - b.sy };
+  stampOff = { x: stampX - b.tx, y: stampY - b.ty };
+}
+function resetOverlayPositions() {
+  sigOff = null; stampOff = null;
+  adjustOverlayPositions(); showStampOverlay(); showSigOverlay();
 }
 
 const previewDiv=document.getElementById('contractPreview'), canvas=document.getElementById('signatureCanvas');
@@ -414,7 +443,7 @@ function initStampOverlay() {
     overlay.style.left = stampX + 'px';
     overlay.style.top  = stampY + 'px';
   });
-  overlay.addEventListener('pointerup', () => { dragging = false; });
+  overlay.addEventListener('pointerup', () => { if (dragging) rememberOffsets(); dragging = false; });
 
   // Resize
   let resizing = false, startRX, startRY, startSize;
@@ -431,7 +460,7 @@ function initStampOverlay() {
     overlay.style.width  = stampSize + 'px';
     overlay.style.height = stampSize + 'px';
   });
-  handle.addEventListener('pointerup', () => { resizing = false; });
+  handle.addEventListener('pointerup', () => { if (resizing) rememberOffsets(); resizing = false; });
 }
 
 function showStampOverlay() {
@@ -466,7 +495,7 @@ function initSigOverlay() {
     sigY = Math.max(0, startTop  + e.clientY - startY);
     overlay.style.left = sigX + 'px'; overlay.style.top = sigY + 'px';
   });
-  overlay.addEventListener('pointerup', () => { dragging = false; });
+  overlay.addEventListener('pointerup', () => { if (dragging) rememberOffsets(); dragging = false; });
   let resizing = false, startRX, startRY, startRW, startRH;
   handle.addEventListener('pointerdown', (e) => {
     resizing = true; startRX = e.clientX; startRY = e.clientY;
@@ -479,7 +508,7 @@ function initSigOverlay() {
     sigH = Math.max(30, startRH + e.clientY - startRY);
     overlay.style.width = sigW + 'px'; overlay.style.height = sigH + 'px';
   });
-  handle.addEventListener('pointerup', () => { resizing = false; });
+  handle.addEventListener('pointerup', () => { if (resizing) rememberOffsets(); resizing = false; });
 }
 
 function showSigOverlay() {
@@ -494,11 +523,13 @@ function showSigOverlay() {
 }
 
 initSigOverlay();
+document.getElementById('resetSigPos')?.addEventListener('click', resetOverlayPositions);
 
 function captureSignature(){
   if (!signaturePad) return;
   const dataUrl = signaturePad.toDataURL('image/png');
   if (!dataUrl) return;
+  const firstSig = !signatureDataUrl;
   signatureDataUrl = dataUrl;
   document.getElementById('signaturePreview').src = signatureDataUrl;
   document.getElementById('signaturePreview').style.display = 'block';
@@ -513,7 +544,7 @@ function captureSignature(){
     initSigOverlay();
   }
   showSigOverlay();
-  window.scrollTo({top: previewDiv.getBoundingClientRect().top + window.scrollY + sigY - 150, behavior:'smooth'});
+  if (firstSig) previewDiv.querySelector('.sig-anchor')?.scrollIntoView({behavior:'smooth', block:'center'});
 }
 function initSignaturePad(){
   const ratio = window.devicePixelRatio || 1;
@@ -547,7 +578,7 @@ document.getElementById('sigInput').addEventListener('change',(e)=>{
     adjustOverlayPositions();
     showSigOverlay();
     renderContract();
-    setTimeout(()=>{ window.scrollTo({top: sigY - 150, behavior:'smooth'}); }, 150);
+    setTimeout(()=>{ previewDiv.querySelector('.sig-anchor')?.scrollIntoView({behavior:'smooth', block:'center'}); }, 150);
   };
   r.readAsDataURL(f);
 });
@@ -584,11 +615,7 @@ document.getElementById('stampInput').addEventListener('change',(e)=>{const f=e.
   document.getElementById('stampPreview').src=stampDataUrl;
   document.getElementById('stampPreview').style.display='block';
   adjustOverlayPositions();showStampOverlay();renderContract();
-  setTimeout(()=>{
-    const scroll = document.querySelector('.contract-scroll');
-    if (scroll) scroll.scrollTop = Math.max(0, stampY - 150);
-    else window.scrollTo(0, stampY);
-  }, 100);
+  setTimeout(()=>{ previewDiv.querySelector('.sig-anchor')?.scrollIntoView({behavior:'smooth', block:'center'}); }, 100);
 };r.readAsDataURL(f);}});
 
 function renderContract(){
@@ -625,6 +652,7 @@ function renderContract(){
     previewDiv.appendChild(sigOv);
     initSigOverlay();
   }
+  adjustOverlayPositions();
   showStampOverlay();
   showSigOverlay();
 }
@@ -710,8 +738,11 @@ document.getElementById('contractForm').addEventListener('submit', async functio
     });
     toHide.forEach(el => { el.dataset.oldDisplay = el.style.display; el.style.display = 'none'; });
 
+    // Фиксированная ширина для PDF: подпись и печать переезжают вместе с линией
+    previewDiv.classList.add('pdf-capture');
+    adjustOverlayPositions(); showStampOverlay(); showSigOverlay();
     const canvasEl = await html2canvas(previewDiv, {
-      scale: 2, useCORS: true, backgroundColor: '#FFFFFF', logging: false,
+      scale: 2, useCORS: true, backgroundColor: '#FFFFFF', logging: false, windowWidth: 1400,
       ignoreElements: el => el.id === 'stampResizeHandle' || el.id === 'sigResizeHandle'
                          || el.id === 'stampHint'         || el.id === 'sigHint',
     });
@@ -735,18 +766,38 @@ document.getElementById('contractForm').addEventListener('submit', async functio
     } else {
       let yOffset = 0;
       const sliceH = Math.floor(canvasEl.width * (pageH - margin * 2) / usableW);
+      // Где можно резать страницу: только между абзацами, и никогда — через
+      // блок реквизитов, подпись или печать.
+      const k = canvasEl.height / previewDiv.offsetHeight;
+      const pr = previewDiv.getBoundingClientRect();
+      const rel = el => { const r = el.getBoundingClientRect(); return [ (r.top - pr.top) * k, (r.bottom - pr.top) * k ]; };
+      const forbidden = [...previewDiv.querySelectorAll('.parties-row')].map(rel);
+      [stampOv, sigOv].forEach(el => { if (el && el.style.display !== 'none') forbidden.push(rel(el)); });
+      const cuts = [...previewDiv.querySelectorAll('h2, h3, p, .parties-row')]
+        .map(el => Math.ceil(rel(el)[1]) + 2)
+        .filter(y => !forbidden.some(([t, b]) => y > t - 4 && y < b + 4))
+        .sort((x, y) => x - y);
+      const nextCut = (from) => {
+        const limit = from + sliceH;
+        if (limit >= canvasEl.height) return canvasEl.height;
+        let best = 0;
+        for (const y of cuts) { if (y > from + sliceH * 0.4 && y <= limit) best = y; }
+        return best || limit;
+      };
       while (yOffset < canvasEl.height) {
         const slice = document.createElement('canvas');
         slice.width  = canvasEl.width;
-        slice.height = Math.min(sliceH, canvasEl.height - yOffset);
+        slice.height = nextCut(yOffset) - yOffset;
         slice.getContext('2d').drawImage(canvasEl, 0, yOffset, canvasEl.width, slice.height, 0, 0, canvasEl.width, slice.height);
         if (yOffset > 0) pdf.addPage();
         const sliceImgH = slice.height * usableW / canvasEl.width;
         pdf.addImage(slice.toDataURL('image/jpeg', 0.92), 'JPEG', margin, margin, usableW, sliceImgH);
-        yOffset += sliceH;
+        yOffset += slice.height;
       }
     }
 
+    previewDiv.classList.remove('pdf-capture');
+    adjustOverlayPositions(); showStampOverlay(); showSigOverlay();
     const pdfBlob = pdf.output('blob');
 
     // Local download
@@ -842,6 +893,7 @@ document.getElementById('contractForm').addEventListener('submit', async functio
     console.error('Submit error:', err);
     alert('Սխալ: ' + (err.message || err));
   } finally {
+    if (previewDiv.classList.contains('pdf-capture')) { previewDiv.classList.remove('pdf-capture'); adjustOverlayPositions(); showStampOverlay(); showSigOverlay(); }
     btn.disabled = false;
     btn.innerHTML = uiLabels[currentLang]?.submit_btn || '✍️ SUBMIT';
   }

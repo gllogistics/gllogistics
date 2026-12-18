@@ -54,7 +54,9 @@
     .contract-preview p { margin-bottom: 0.2rem; text-align: justify; }
     .contract-preview .center { text-align: center; }
     .contract-preview .right { text-align: right; }
-    .contract-preview .parties-row { display: flex; justify-content: space-between; gap: 1rem; margin: 0.8rem 0; }
+    .contract-preview .parties-row { display: flex; justify-content: space-between; gap: 1rem; margin: 0.8rem 0; padding-bottom: 110px; }
+    /* В PDF договор всегда рендерится одной ширины — и с телефона, и с компьютера */
+    .contract-preview.pdf-capture { width: 760px !important; max-width: none !important; }
     .contract-preview .party-col { width: 48%; }
     .contract-preview .party-col p { margin-bottom: 0.15rem; }
     .party-col .line { border-bottom: 1px solid #2A5E66; margin-top: 1.8rem; margin-bottom: 0.2rem; }
@@ -140,6 +142,7 @@
               <input type="file" id="sigInput" accept="image/*" style="display:none">
             <img id="signaturePreview" class="sig-preview-img" alt="signature"></div>
         </div>
+        <div style="text-align:center;margin:-0.2rem 0 0.6rem;"><button type="button" id="resetSigPos" data-i18n="reset_pos" style="background:none;border:1px solid #336D76;color:#B9DFE4;padding:4px 14px;border-radius:20px;cursor:pointer;font-size:0.7rem;">↺ Ստորագրությունը և կնիքը տեղում</button></div>
         <div class="checkbox-group"><input type="checkbox" id="agree" required><label for="agree" data-i18n="agree_text">Ես կարդացել և ընդունում եմ պայմանագրի բոլոր պայմանները:</label></div>
         <button type="submit" class="btn-submit" data-i18n="submit_btn">✍️ ՍՏՈՐԱԳՐԵԼ ԵՎ ՈՒՂԱՐԿԵԼ</button>
       </form>
@@ -154,7 +157,7 @@
   </div>
 </div>
 
-<script src="js/contract-shared.js"></script>
-<script src="js/contract.js?v=2"></script>
+<script src="js/contract-shared.js?v=2"></script>
+<script src="js/contract.js?v=3"></script>
 </body>
 </html>

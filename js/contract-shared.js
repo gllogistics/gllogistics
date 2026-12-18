@@ -7,7 +7,7 @@ function sigStamp(sig, st) {
   // Здесь оставляем только линию подписи как визуальный ориентир.
   return '<div style="display:table;width:100%;margin-top:8px;">'
        + '<div style="display:table-cell;vertical-align:bottom;width:60%;">'
-       + '<div style="height:1px;background:#2A5E66;width:100%;margin-top:70px;"></div>'
+       + '<div class="sig-anchor" style="height:1px;background:#2A5E66;width:100%;margin-top:70px;"></div>'
        + '</div></div>';
 }
 
