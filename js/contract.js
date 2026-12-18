@@ -14,7 +14,7 @@ const FORMSPREE_CLIENT = 'https://formspree.io/f/mlgqowjp';
 // sigStamp / watermark / docFooter теперь приходят из js/contract-shared.js
 
 // ── shared body sections ──────────────────────────────────────────────────────
-function bodyAM() {
+function bodyAM(type) {
   return `
 <h3>1. ՊԱՅՄԱՆԱԳՐԻ ԱՌԱՐԿԱՆ</h3>
 <p>1.1. Սույն Պայմանագիրը կարգավորում է Կողմերի հարաբերությունները Տրանսպորտային առաքողի կողմից Պատվիրատուի բեռների փոխադրումների և տրանսպորտային առաքման ծառայության (ՏԱԾ) հետ կապված Պատվիրատուի հանձնարարությունները կատարելիս:</p>
@@ -47,7 +47,7 @@ function bodyAM() {
 <p>4.2. Կողմերից յուրաքանչյուրը պետք է պատշաճ ձևով կատարի իր պարտականությունները, հնարավորինս աջակցելով մյուս Կողմին:</p>
 <p>4.3. Պատվիրատուի կողմից առաքման գումարը 2.9 կետով նախատեսված ժամկետում չվճարելու դեպքում Տրանսպորտային առաքողն իրավունք ունի պահանջելու տույժի վճարում յուրաքանչյուր կետանցված օրվա համար վճարման ենթակա գումարի 0.1%-ի չափով:</p>
 <p>4.4. Տրանսպորտային առաքողի կողմից բեռը հանձնման վայր չհասցնելու դեպքում Պատվիրատուն իրավունք ունի պահանջելու տույժի վճարում 0.05%-ի (0.05%) չափով յուրաքանչյուր կետանցված օրի համար, բայց ոչ ավելի, քան ընդհանուր փոխադրավարձի 5%-ը:</p>
-<p>4.5–4.6. Բեռի վնասման, ոչնչացման և/կամ ժամկետների խախտման դեպքում Տրանսպորտային առաքողը պարտավորվում է հատուցել Պատվիրատուի կրած վնասները, ներառյալ՝ բաց թողնված օգուտը:</p>
+<p>4.5–4.6. ${type === 'customer' ? 'Բեռի վնասման, ոչնչացման դեպքում Տրանսպորտային առաքողը պարտավորվում է հատուցել Պատվիրատուի կրած վնասները, առանց՝ բաց թողնված օգուտի:' : 'Բեռի վնասման, ոչնչացման և/կամ ժամկետների խախտման դեպքում Տրանսպորտային առաքողը պարտավորվում է հատուցել Պատվիրատուի կրած վնասները, ներառյալ՝ բաց թողնված օգուտը:'}</p>
 <p>4.7. Կողմերը ազատվում են պատասխանատվությունից, եթե չկատարումն անհաղթահարելի ուժի ազդեցության արդյունք է:</p>
 <p>4.8.1–4.8.4. Տրանսպորտային առաքողը պատասխանատու է Պատվիրատուին հասցված վնասների համար ՀՀ ՕԳ 873-րդ հոդվածով սահմանված հիմքերով։ Բեռների փոխադրումն իրականացվում է CMR կոնվենցիայի պայմաններով։ Բեռի վնասման/կորստի դեպքում Տրանսպորտային առաքողը հատուցում է բեռի ձեռքբերման արժեքը, բայց ոչ ավելի, քան CMR-ով սահմանված սահմանաչափը:</p>
 <p>4.9.1. Պատվիրատուն պատասխանատվություն է կրում Տրանսպորտային առաքողին հասցված վնասների համար&#96; Պայմանագրի պայմանների ոչ պատշաճ կատարման դեպքում, ինչպես նաև Տրանսպորտային առաքողի հաշիվների հիման վրա վճարումից անհիմն հրաժարվելու կամ ուշացնելու դեպքում:</p>
@@ -72,7 +72,7 @@ function bodyAM() {
 <p>7.11. Սույն Պայմանագիրը բաղկացած է 6 (վեց) էջից և կազմված է 2 օրինակից, որոնք ունեն հավասար իրավաբանական ուժ:</p>`;
 }
 
-function bodyRU() {
+function bodyRU(type) {
   return `
 <h3>1. ПРЕДМЕТ ДОГОВОРА</h3>
 <p>1.1. Настоящий Договор регулирует отношения Сторон при выполнении Экспедитором поручений Заказчика, связанных с перевозкой грузов и оказанием транспортно-экспедиционных услуг (ТЭУ) по поручению Заказчика.</p>
@@ -105,7 +105,7 @@ function bodyRU() {
 <p>4.2. Каждая из Сторон должна надлежащим образом исполнять свои обязанности, оказывая другой Стороне максимальное содействие.</p>
 <p>4.3. В случае неоплаты Заказчиком суммы фрахта в срок, предусмотренный п. 2.9, Экспедитор вправе потребовать уплаты неустойки в размере 0,1% от подлежащей оплате суммы за каждый день просрочки.</p>
 <p>4.4. В случае непоставки Экспедитором груза в место сдачи в установленный срок, Заказчик вправе потребовать неустойки в размере 0,05% от подлежащей оплате суммы за каждый день просрочки, но не более 5% от общей суммы фрахта.</p>
-<p>4.5–4.6. В случае повреждения, уничтожения груза и/или нарушения сроков ТЭО Экспедитор обязуется возместить Заказчику понесённые убытки, включая упущенную выгоду.</p>
+<p>4.5–4.6. ${type === 'customer' ? 'В случае повреждения, уничтожения груза Экспедитор обязуется возместить Заказчику понесённые убытки, без учёта упущенной выгоды.' : 'В случае повреждения, уничтожения груза и/или нарушения сроков ТЭО Экспедитор обязуется возместить Заказчику понесённые убытки, включая упущенную выгоду.'}</p>
 <p>4.7. Стороны освобождаются от ответственности за неисполнение обязательств, если такое неисполнение является следствием обстоятельств непреодолимой силы.</p>
 <p>4.8.1–4.8.4. Экспедитор несёт ответственность за убытки, причинённые Заказчику, по основаниям и в размере, установленных ст. 873 ГК РА. Перевозка осуществляется согласно Конвенции CMR. В случае повреждения/утраты груза Экспедитор возмещает его фактическую стоимость, но не выше предела, установленного Конвенцией CMR.</p>
 <p>4.9.1. Заказчик несёт ответственность за убытки, причинённые Экспедитору, при ненадлежащем исполнении условий Договора либо необоснованном отказе или задержке в оплате счетов Экспедитора.</p>
@@ -130,7 +130,7 @@ function bodyRU() {
 <p>7.11. Настоящий Договор состоит из 6 (шести) страниц и составлен в 2 экземплярах, имеющих равную юридическую силу.</p>`;
 }
 
-function bodyEN() {
+function bodyEN(type) {
   return `
 <h3>1. SUBJECT OF THE AGREEMENT</h3>
 <p>1.1. This Agreement governs the relationship between the Parties regarding the performance by the Freight Forwarder of the Customer's instructions related to the transportation of cargo and transport forwarding services (TFS) on behalf of the Customer.</p>
@@ -163,7 +163,7 @@ function bodyEN() {
 <p>4.2. Each Party shall properly perform its duties, assisting the other Party as much as possible.</p>
 <p>4.3. In case of failure by the Customer to pay the freight amount within the period stipulated in clause 2.9, the Freight Forwarder has the right to demand a penalty of 0.1% of the outstanding amount for each day of delay.</p>
 <p>4.4. In case of failure by the Freight Forwarder to deliver the cargo to the place of delivery within the stipulated period, the Customer has the right to demand a penalty of 0.05% of the outstanding amount for each day of delay, but not more than 5% of the total freight charge.</p>
-<p>4.5–4.6. In case of damage, destruction, and/or violation of deadlines for TFS, the Freight Forwarder undertakes to compensate the Customer for damages incurred, including lost profits.</p>
+<p>4.5–4.6. ${type === 'customer' ? 'In case of damage or destruction of the cargo, the Freight Forwarder undertakes to compensate the Customer for damages incurred, excluding lost profits.' : 'In case of damage, destruction, and/or violation of deadlines for TFS, the Freight Forwarder undertakes to compensate the Customer for damages incurred, including lost profits.'}</p>
 <p>4.7. The Parties are released from liability for non-performance of obligations if such non-performance is the result of force majeure.</p>
 <p>4.8.1–4.8.4. The Freight Forwarder shall be liable for damages caused to the Customer on the grounds established by Article 873 of the Civil Code of the Republic of Armenia. The Freight Forwarder performs cargo transportation in accordance with the CMR Convention. In case of damage or loss of cargo, the Freight Forwarder shall compensate the Customer for the actual value at acquisition cost, but not exceeding the CMR limit.</p>
 <p>4.9.1. The Customer shall be liable for damages caused to the Freight Forwarder in cases of improper performance of this Agreement or unjustified refusal or delay in payment of the Freight Forwarder's invoices.</p>
@@ -200,7 +200,7 @@ const contracts = {
       <br>
       <p>«${c}» ՍՊ Ընկերությունը / ԱՁ ՀՎՀՀ ${t} գրանցման հասցե՝ ${a}, ի դեմս ${p} ${s}, որը գործում է Կանոնադրության հիման վրա, այսուհետ՝ <strong>«Պատվիրատու»</strong>, մի կողմից, և</p>
       <p>«Ջի Էլ Լոգիստիկս» ՍՊԸ-ն ՀՎՀՀ 00521217 Գրանցման հասցե՝ ք. Երևան Նոր-Արեշ 12փ. 99/1 18, որը գործում է իրավաբանական անձանց պետական ռեգիստրի հիման վրա, այսուհետ՝ <strong>«Տրանսպորտային առաքող»</strong>, մյուս կողմից (այսուհետ՝ «Կողմեր»), կնքեցին սույն Պայմանագիրը հետևյալի մասին՝</p>
-      ${bodyAM()}
+      ${bodyAM('customer')}
       <h3>8. ԿՈՂՄԵՐԻ ՀԱՍՑԵՆԵՐԸ ՈՒ ՎԱՎԵՐԱՊԱՅՄԱՆՆԵՐԸ</h3>
       <div class="parties-row">
         <div class="party-col">
@@ -228,7 +228,7 @@ const contracts = {
       <br>
       <p>ООО / ИП «${c}», ИНН ${t}, юридический адрес: ${a}, в лице ${p} ${s}, действующего на основании Устава, именуемое в дальнейшем <strong>«Заказчик»</strong>, с одной стороны, и</p>
       <p>ООО «Джи Эл Логистикс», ИНН 00521217, юридический адрес: г. Ереван, Нор-Ареш, 12-й пер., 99/1, кв. 18, действующее на основании государственного реестра юридических лиц, именуемое в дальнейшем <strong>«Экспедитор»</strong>, с другой стороны (далее — «Стороны»), заключили настоящий Договор о нижеследующем:</p>
-      ${bodyRU()}
+      ${bodyRU('customer')}
       <h3>8. АДРЕСА И РЕКВИЗИТЫ СТОРОН</h3>
       <div class="parties-row">
         <div class="party-col">
@@ -256,7 +256,7 @@ const contracts = {
       <br>
       <p>"${c}" LLC / IE, TIN ${t}, registered address: ${a}, represented by ${p} ${s}, acting on the basis of the Charter, hereinafter referred to as the <strong>"Customer"</strong>, on the one hand, and</p>
       <p>"GL Logistics" LLC, TIN 00521217, registered address: Yerevan, Nor-Aresh 12 lane 99/1 18, acting on the basis of the State Register of Legal Entities, hereinafter referred to as the <strong>"Freight Forwarder"</strong>, on the other hand (hereinafter the "Parties"), have concluded this Agreement as follows:</p>
-      ${bodyEN()}
+      ${bodyEN('customer')}
       <h3>8. ADDRESSES AND DETAILS OF THE PARTIES</h3>
       <div class="parties-row">
         <div class="party-col">
@@ -287,7 +287,7 @@ const contracts = {
       <br>
       <p>«Ջի Էլ Լոգիստիկս» ՍՊԸ-ն ՀՎՀՀ 00521217 Գրանցման հասցե՝ ք. Երևան Նոր-Արեշ 12փ. 99/1 18, որը գործում է իրավաբանական անձանց պետական ռեգիստրի հիման վրա, այսուհետ՝ <strong>«Պատվիրատու»</strong>, մի կողմից, և</p>
       <p>«${c}» ՍՊ Ընկերությունը / ԱՁ ՀՎՀՀ ${t} գրանցման հասցե՝ ${a}, ի դեմս ${p} ${s}, որը գործում է Կանոնադրության հիման վրա, այսուհետ՝ <strong>«Տրանսպորտային առաքող»</strong>, մյուս կողմից (այսուհետ՝ «Կողմեր»), կնքեցին սույն Պայմանագիրը հետևյալի մասին՝</p>
-      ${bodyAM()}
+      ${bodyAM('carrier')}
       <h3>8. ԿՈՂՄԵՐԻ ՀԱՍՑԵՆԵՐԸ ՈՒ ՎԱՎԵՐԱՊԱՅՄԱՆՆԵՐԸ</h3>
       <div class="parties-row">
         <div class="party-col">
@@ -315,7 +315,7 @@ const contracts = {
       <br>
       <p>ООО «Джи Эл Логистикс», ИНН 00521217, юридический адрес: г. Ереван, Нор-Ареш, 12-й пер., 99/1, кв. 18, действующее на основании государственного реестра юридических лиц, именуемое в дальнейшем <strong>«Заказчик»</strong>, с одной стороны, и</p>
       <p>ООО / ИП «${c}», ИНН ${t}, юридический адрес: ${a}, в лице ${p} ${s}, действующего на основании Устава, именуемое в дальнейшем <strong>«Экспедитор»</strong>, с другой стороны (далее — «Стороны»), заключили настоящий Договор о нижеследующем:</p>
-      ${bodyRU()}
+      ${bodyRU('carrier')}
       <h3>8. АДРЕСА И РЕКВИЗИТЫ СТОРОН</h3>
       <div class="parties-row">
         <div class="party-col">
@@ -343,7 +343,7 @@ const contracts = {
       <br>
       <p>"GL Logistics" LLC, TIN 00521217, registered address: Yerevan, Nor-Aresh 12 lane 99/1 18, acting on the basis of the State Register of Legal Entities, hereinafter referred to as the <strong>"Customer"</strong>, on the one hand, and</p>
       <p>"${c}" LLC / IE, TIN ${t}, registered address: ${a}, represented by ${p} ${s}, acting on the basis of the Charter, hereinafter referred to as the <strong>"Freight Forwarder"</strong>, on the other hand (hereinafter the "Parties"), have concluded this Agreement as follows:</p>
-      ${bodyEN()}
+      ${bodyEN('carrier')}
       <h3>8. ADDRESSES AND DETAILS OF THE PARTIES</h3>
       <div class="parties-row">
         <div class="party-col">
