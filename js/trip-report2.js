@@ -230,6 +230,7 @@ function renderTripStats(trip, segs) {
   const partsExpAMD   = expenses.filter(e=>e.category==='parts').reduce((s,e)=>s+(e.amount_amd||0),0);
   const insurExpAMD   = expenses.filter(e=>e.category==='insurance').reduce((s,e)=>s+(e.amount_amd||0),0);
   const realExp = expenses.filter(e=>!['advance','salary','bank'].includes(e.category));
+  const receiptsN = realExp.filter(e => e.category !== 'food').length;
   const cashExpAMD = realExp.filter(e=>e.paid_by==='cash').reduce((s,e)=>s+(e.amount_amd||0),0);
   const cardExpAMD = realExp.filter(e=>e.paid_by!=='cash').reduce((s,e)=>s+(e.amount_amd||0),0);
   const otherExpAMD   = expenses.filter(e=>!['advance','salary','bank','fuel','toll','parking','ferry','transit','adblue','parts','insurance','food'].includes(e.category)).reduce((s,e)=>s+(e.amount_amd||0),0);
@@ -262,8 +263,8 @@ function renderTripStats(trip, segs) {
   const fuelSub = trip.wialon_fuel_rate ? `расход ${fmt(trip.wialon_fuel_rate)} л/100${trip.fuel_rate_plan ? ' (план ' + fmt(trip.fuel_rate_plan) + ')' : ''}${diffFuel > 5 ? ' · перерасход ' + fmt(diffFuel) + ' л' : ''}` : '';
   document.getElementById('tripStats').innerHTML =
     kpi('Доход', revParts.join(' + '), (segments.length ? 'все плечи · ֏' + fmt(revenueAMD) : '֏' + fmt(revenueAMD)) + (incomeExtraAMD ? ' · в т.ч. простои и доплаты ֏' + fmt(incomeExtraAMD) : ''))
-    + kpi('Расходы', '֏' + fmt(expensesOnlyAMD), realExp.length + ' ' + (realExp.length % 10 === 1 && realExp.length % 100 !== 11 ? 'чек' : realExp.length % 10 >= 2 && realExp.length % 10 <= 4 && (realExp.length % 100 < 10 || realExp.length % 100 >= 20) ? 'чека' : 'чеков'))
-    + kpi('Аванс и зарплата', '֏' + fmt(advanceAMD + salaryAMD + foodAMD), 'аванс ֏' + fmt(advanceAMD) + (topupAMD ? ' (в т.ч. доплаты ֏' + fmt(topupAMD) + ')' : '') + ' · зарплата ֏' + fmt(salaryAMD) + (salaryExtra.length ? ' (основная ֏' + fmt(salaryMainAMD) + salaryExtra.map(x => ' + ' + (x.label || 'доп.') + ' ֏' + fmt((parseFloat(x.amount) || 0) * getRate(x.currency || 'AMD'))).join('') + ')' : '') + (foodAMD ? ' + продукты ֏' + fmt(foodAMD) + ' = ֏' + fmt(salaryAMD + foodAMD) : ''))
+    + kpi('Расходы', '֏' + fmt(expensesOnlyAMD), receiptsN + ' ' + (receiptsN % 10 === 1 && receiptsN % 100 !== 11 ? 'чек' : receiptsN % 10 >= 2 && receiptsN % 10 <= 4 && (receiptsN % 100 < 10 || receiptsN % 100 >= 20) ? 'чека' : 'чеков'))
+    + kpi('Аванс и зарплата', '֏' + fmt(Math.max(advanceLeftAMD, 0) + salaryAMD + foodAMD), 'аванс ֏' + fmt(advanceAMD) + (topupAMD ? ' (в т.ч. доплаты ֏' + fmt(topupAMD) + ')' : '') + (cashExpAMD ? ' − наличные чеки ֏' + fmt(cashExpAMD) + ' (они уже в расходах) = ֏' + fmt(Math.max(advanceLeftAMD, 0)) : '') + ' · зарплата ֏' + fmt(salaryAMD) + (salaryExtra.length ? ' (основная ֏' + fmt(salaryMainAMD) + salaryExtra.map(x => ' + ' + (x.label || 'доп.') + ' ֏' + fmt((parseFloat(x.amount) || 0) * getRate(x.currency || 'AMD'))).join('') + ')' : '') + (foodAMD ? ' + продукты ֏' + fmt(foodAMD) + ' = ֏' + fmt(salaryAMD + foodAMD) : ''))
     + kpi(profitAMD >= 0 ? 'Прибыль' : 'Убыток', '֏' + fmt(profitAMD), '', profitAMD >= 0 ? 'green' : 'red')
     + kpi('Пробег GPS', fmt(trip.wialon_mileage) + ' км', fuelSub, diffFuel > 5 ? 'warn' : '');
 
@@ -311,11 +312,11 @@ function renderExpenses(expenses) {
   let totalAMD = 0;
   expenses.forEach(e => {
     bycat[e.category] = (bycat[e.category] || 0) + (e.amount_amd || 0);
-    if (e.category !== 'advance') totalAMD += (e.amount_amd || 0);   // доплаты аванса — не расход
+    if (!['advance', 'food', 'salary', 'bank'].includes(e.category)) totalAMD += (e.amount_amd || 0);   // доплаты аванса — не расход; продукты учтены в зарплате
   });
   totEl.innerHTML = `<div class="exp-tot">
     <span class="exp-cats">${Object.entries(bycat).map(([cat,amt]) => `${catLabel[cat] || cat}: <b>֏${fmt(amt)}</b>`).join(' · ')}</span>
-    <span class="exp-sum">Итого расходов <b>֏${fmt(totalAMD)}</b></span>
+    <span class="exp-sum">Итого расходов <b>֏${fmt(totalAMD)}</b>${bycat.food ? `<br><small style="opacity:.75">без продуктов ֏${fmt(bycat.food)} — они в блоке «Аванс и зарплата»</small>` : ''}</span>
   </div>` + (() => {   // сумма по карте DKV — для сверки со счётом DKV
     const dkv = expenses.filter(e => e.paid_by === 'dkv');
     if (!dkv.length) return '';
