@@ -200,6 +200,25 @@ for (const cc of Object.keys(RU)) {
     osmCount[cc] = (osmCount[cc] || 0) + 1;
   }
 }
+// ——— Fraunhofer ISI / KAMO «European Truck Parking Locations» (Zenodo, CC BY 4.0): only high-confidence truck
+// parking spots in the site's countries, only where no other layer already has a point (they are unnamed) ———
+const KAMO_T = { 'Truck Stop / Rest Area': 'Трак-стоп / площадка отдыха', 'Parking': 'Стоянка для грузовиков', 'Fueling / Truck Stop': 'АЗС / трак-стоп',
+  'Parking / Rest Area': 'Стоянка / площадка отдыха', 'Rest Area': 'Площадка отдыха', 'Fueling': 'АЗС с местами для грузовиков' };
+const KAMO_CC = ['TR', 'BG', 'RO', 'HU', 'SK', 'CZ', 'PL', 'DE', 'SI', 'HR', 'IT', 'FR', 'ES', 'AT'];
+const kamoCount = {};
+const KAMO = path.join(CACHE, 'kamo.json');
+if (fs.existsSync(KAMO)) for (const x of JSON.parse(fs.readFileSync(KAMO, 'utf8'))) {
+  const a = +x.lat, o = +x.lon, c = RU_ALL[x.country];
+  if (!c || !KAMO_CC.includes(x.country) || x.label_TPC !== 'High' || !isFinite(a) || !isFinite(o)) continue;
+  if (near(a, o, 0.3)) { skipped++; continue; }
+  const road = (x.tenT_CoreN_w2km_bool === 'True' ? x.tenT_CoreN_roadName : x.tenT_CompN_w2km_bool === 'True' ? x.tenT_CompN_roadName : '') || '';
+  const roadRu = road && !/E999/.test(road) ? road.split('/').map(r => r.replace(/^E0*(\d+)$/, 'E$1')).join('/') : '';
+  const city = x.tenT_UrbanNode_w5km_bool === 'True' && x.tenT_UrbanNode_w5km_name ? x.tenT_UrbanNode_w5km_name : '';
+  items.push({ n: KAMO_T[x.name] || 'Стоянка для грузовиков', c, w: c + (roadRu ? ', ' + roadRu : '') + (city ? ', рядом с ' + city : ''), a: r5(a), o: r5(o), s: 0,
+    f: (x.label_SSTPA === 'True' ? 'Отмечена как безопасная стоянка (SSTPA). ' : '') + 'Место для грузовиков с высокой уверенностью по данным Fraunhofer ISI (KAMO), без проверки, место приблизительно.', src: 8 });
+  addGrid(a, o); kamoCount[x.country] = (kamoCount[x.country] || 0) + 1;
+}
+console.log('KAMO', JSON.stringify(kamoCount));
 // TIR is always written in Latin letters (owner decision), also inside names coming from OSM
 fs.writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString().slice(0, 10), items }).replace(/ТИР(?![А-ЯЁа-яё])/g, "TIR"));
 console.log('DE', items.filter(x => x.c === 'Германия').length, '| OSM', JSON.stringify(osmCount), '| skipped (near existing)', skipped, '| total', items.length, '|', (fs.statSync(OUT).size / 1024).toFixed(0) + 'KB');

@@ -1,5 +1,5 @@
 // GL Logistics — refresh of truck-parking sources for the «TIR парковки» map layers.
-// usage: node tools/parking/fetch.js [de] [osm] [dkv] [travis] [lkw] [fr] [countries]   (no args = all)
+// usage: node tools/parking/fetch.js [de] [osm] [dkv] [travis] [lkw] [fr] [sistrans] [kamo] [countries]   (no args = all)
 // OSM_CC=RU,BY node tools/parking/fetch.js osm   — only these countries
 // Writes raw source files into tools/parking/cache/. Each source is independent: a failure is logged and the
 // previous cache file is kept, so build-rest.js always has something to build from.
@@ -183,6 +183,18 @@ async function sistrans() {
   save('sistrans.json', out); return out.length;
 }
 
+// Fraunhofer ISI / KAMO «European Truck Parking Locations» (Zenodo record 14643147, CC BY 4.0): CSV of truck parking
+// locations along the TEN-T network in the EU, EFTA and the UK. A versioned dataset, rarely changes.
+async function kamo() {
+  const r = await fetch('https://zenodo.org/api/records/14643147/files/truckParkingLocationsEurope_N13323_v04.csv/content', { headers: UA });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const rows = (await r.text()).trim().split(/\r?\n/), head = rows.shift().split(';');
+  const out = rows.map(l => { const v = l.split(';'), o = {}; head.forEach((h, i) => { if (h) o[h] = v[i]; }); return o; })
+    .filter(x => isFinite(+x.lat) && isFinite(+x.lon) && x.country);
+  if (out.length < 10000) throw new Error('only ' + out.length + ' locations, keeping old file');
+  save('kamo.json', out); return out.length;
+}
+
 // country borders for locating Bosch points
 async function countries() {
   const r = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json');
@@ -191,7 +203,7 @@ async function countries() {
 }
 
 (async () => {
-  const steps = { countries, de, osm, dkv, travis, lkw, fr, sistrans };
+  const steps = { countries, de, osm, dkv, travis, lkw, fr, sistrans, kamo };
   const want = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(steps);
   const report = {};
   for (const k of want) {
