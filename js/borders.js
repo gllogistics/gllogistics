@@ -10,7 +10,7 @@
   const EPD_LINK = 'https://public.epd-portal.ru/';
   const RGS_LINK = 'https://www.rosgranstroy.ru/checkpoints';
   const EE_LINK = ['https://www.eestipiir.ee/yphis/borderQueueInfo.action', 'Эстонская очередь (eestipiir.ee)'];
-  const NK_ATTR = ' <span class="bd-muted">· <a href="https://nakordoni.eu" target="_blank" rel="noopener">Data by nakordoni.eu</a></span>';
+  const NK_ATTR = '';   // источник nakordoni.eu — одной строкой под картой, не в каждом окне (владелец, 2026-12-21)
   const LT_LINK = ['https://www.ltsiena.lt/', 'Литовская очередь (ltsiena.lt)'];
   const LV_LINK = ['https://lvrobeza.lv/en/border-queues/', 'Очереди Латвии (lvrobeza.lv)'];
   const GTI_LINK = p => 'https://tirparklari.com.tr/bekleme?park=' + p + '&lang=en';
@@ -330,7 +330,7 @@
         const e = errs.find(x => x.startsWith(k + ':'));
         const ok = data[k] && data[k].data && !e;
         return `<span class="${ok ? 'ok' : 'bad'}" title="${esc(e || '')}">${n} ${ok ? '✓' : '✕'}</span>`;
-      }).join(' · ') + (errs.length ? '<div class="bd-errs">' + errs.map(esc).join('<br>') + '</div>' : '');
+      }).join(' · ') + (['latvia', 'nk_by', 'nk_lt', 'nk_ee'].some(k => data[k] && data[k].data) ? '<div class="bd-muted" style="margin-top:4px"><a href="https://nakordoni.eu" target="_blank" rel="noopener">Data by nakordoni.eu</a></div>' : '') + (errs.length ? '<div class="bd-errs">' + errs.map(esc).join('<br>') + '</div>' : '');
     } catch (e) { document.getElementById('bdTime').textContent = 'Не удалось загрузить: ' + e.message; btn.disabled = false; btn.textContent = 'Обновить'; return; }
     // ошибка рисования карты не должна выглядеть как ошибка загрузки данных
     if (map) { try { render(); } catch (e) { console.warn('Очереди: карта', e); } }
