@@ -69,7 +69,7 @@ function bodyAM(type) {
 <p>7.7–7.8. Պայմանագրի բոլոր փոփոխությունները, հավելվածներն ու լրացումները վավերական են միայն եթե ձևակերպվել են գրավոր և ստորագրվել Կողմերի լիազոր ներկայացուցիչների կողմից:</p>
 <p>7.9. Մի կողմից ստորագրված և էլ. փոստով փոխանակված փաստաթղթերն ունեն բնօրինակ փաստաթղթերի իրավական ուժ:</p>
 <p>7.10. Պայմանագրով չկարգավորված հարցերը կարգավորվում են ՀՀ օրենսդրությամբ:</p>
-<p>7.11. Սույն Պայմանագիրը բաղկացած է 6 (վեց) էջից և կազմված է 2 օրինակից, որոնք ունեն հավասար իրավաբանական ուժ:</p>`;
+<p>7.11. Սույն Պայմանագիրը բաղկացած է <span class="pg-count" data-lang="am">2 (երկու)</span> էջից և կազմված է 2 օրինակից, որոնք ունեն հավասար իրավաբանական ուժ:</p>`;
 }
 
 function bodyRU(type) {
@@ -127,7 +127,7 @@ function bodyRU(type) {
 <p>7.7–7.8. Все изменения, приложения и дополнения к Договору действительны только в письменной форме, подписанные уполномоченными представителями Сторон.</p>
 <p>7.9. Документы, подписанные одной Стороной и обменянные по электронной почте, имеют юридическую силу оригинальных документов.</p>
 <p>7.10. Вопросы, не урегулированные Договором, регулируются законодательством Республики Армения.</p>
-<p>7.11. Настоящий Договор состоит из 6 (шести) страниц и составлен в 2 экземплярах, имеющих равную юридическую силу.</p>`;
+<p>7.11. Настоящий Договор состоит из <span class="pg-count" data-lang="ru">2 (двух) страниц</span> и составлен в 2 экземплярах, имеющих равную юридическую силу.</p>`;
 }
 
 function bodyEN(type) {
@@ -185,7 +185,7 @@ function bodyEN(type) {
 <p>7.7–7.8. All amendments, annexes, and additions to this Agreement are valid only if made in writing and signed by the authorized representatives of the Parties.</p>
 <p>7.9. Documents signed by one party and exchanged by email have the legal force of original documents upon confirmation of receipt.</p>
 <p>7.10. Matters not regulated by the Agreement shall be governed by the legislation of the Republic of Armenia.</p>
-<p>7.11. This Agreement consists of 6 (six) pages and is drawn up in 2 copies of equal legal force.</p>`;
+<p>7.11. This Agreement consists of <span class="pg-count" data-lang="en">2 (two) pages</span> and is drawn up in 2 copies of equal legal force.</p>`;
 }
 
 // ── CONTRACT GENERATORS ───────────────────────────────────────────────────────
@@ -199,7 +199,7 @@ const contracts = {
       <p class="center">Ք. Երևան &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${d}</p>
       <br>
       <p>«${c}» ՍՊ Ընկերությունը / ԱՁ ՀՎՀՀ ${t} գրանցման հասցե՝ ${a}, ի դեմս ${p} ${s}, որը գործում է Կանոնադրության հիման վրա, այսուհետ՝ <strong>«Պատվիրատու»</strong>, մի կողմից, և</p>
-      <p>«Ջի Էլ Լոգիստիկս» ՍՊԸ-ն ՀՎՀՀ 00521217 Գրանցման հասցե՝ ք. Երևան Նոր-Արեշ 12փ. 99/1 18, որը գործում է իրավաբանական անձանց պետական ռեգիստրի հիման վրա, այսուհետ՝ <strong>«Տրանսպորտային առաքող»</strong>, մյուս կողմից (այսուհետ՝ «Կողմեր»), կնքեցին սույն Պայմանագիրը հետևյալի մասին՝</p>
+      <p>«Ջի Էլ Լոգիստիկս» ՍՊԸ-ն ՀՎՀՀ 00521217 Գրանցման հասցե՝ ք. Երևան Նոր-Արեշ 12փ. 99/1 18, ի դեմս Տնօրեն Տիգրան Մեծպագյանի, որը գործում է իրավաբանական անձանց պետական ռեգիստրի հիման վրա, այսուհետ՝ <strong>«Տրանսպորտային առաքող»</strong>, մյուս կողմից (այսուհետ՝ «Կողմեր»), կնքեցին սույն Պայմանագիրը հետևյալի մասին՝</p>
       ${bodyAM('customer')}
       <h3>8. ԿՈՂՄԵՐԻ ՀԱՍՑԵՆԵՐԸ ՈՒ ՎԱՎԵՐԱՊԱՅՄԱՆՆԵՐԸ</h3>
       <div class="parties-row">
@@ -227,7 +227,7 @@ const contracts = {
       <p class="center">г. Ереван &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${d}</p>
       <br>
       <p>ООО / ИП «${c}», ИНН ${t}, юридический адрес: ${a}, в лице ${p} ${s}, действующего на основании Устава, именуемое в дальнейшем <strong>«Заказчик»</strong>, с одной стороны, и</p>
-      <p>ООО «Джи Эл Логистикс», ИНН 00521217, юридический адрес: г. Ереван, Нор-Ареш, 12-й пер., 99/1, кв. 18, действующее на основании государственного реестра юридических лиц, именуемое в дальнейшем <strong>«Экспедитор»</strong>, с другой стороны (далее — «Стороны»), заключили настоящий Договор о нижеследующем:</p>
+      <p>ООО «Джи Эл Логистикс», ИНН 00521217, юридический адрес: г. Ереван, Нор-Ареш, 12-й пер., 99/1, кв. 18, в лице директора Тиграна Мецпагяна, действующее на основании государственного реестра юридических лиц, именуемое в дальнейшем <strong>«Экспедитор»</strong>, с другой стороны (далее — «Стороны»), заключили настоящий Договор о нижеследующем:</p>
       ${bodyRU('customer')}
       <h3>8. АДРЕСА И РЕКВИЗИТЫ СТОРОН</h3>
       <div class="parties-row">
@@ -255,7 +255,7 @@ const contracts = {
       <p class="center">Yerevan &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${d}</p>
       <br>
       <p>"${c}" LLC / IE, TIN ${t}, registered address: ${a}, represented by ${p} ${s}, acting on the basis of the Charter, hereinafter referred to as the <strong>"Customer"</strong>, on the one hand, and</p>
-      <p>"GL Logistics" LLC, TIN 00521217, registered address: Yerevan, Nor-Aresh 12 lane 99/1 18, acting on the basis of the State Register of Legal Entities, hereinafter referred to as the <strong>"Freight Forwarder"</strong>, on the other hand (hereinafter the "Parties"), have concluded this Agreement as follows:</p>
+      <p>"GL Logistics" LLC, TIN 00521217, registered address: Yerevan, Nor-Aresh 12 lane 99/1 18, represented by Director Tigran Metspaghyan, acting on the basis of the State Register of Legal Entities, hereinafter referred to as the <strong>"Freight Forwarder"</strong>, on the other hand (hereinafter the "Parties"), have concluded this Agreement as follows:</p>
       ${bodyEN('customer')}
       <h3>8. ADDRESSES AND DETAILS OF THE PARTIES</h3>
       <div class="parties-row">
@@ -285,7 +285,7 @@ const contracts = {
       <p class="center">Թիվ ${n}</p>
       <p class="center">Ք. Երևան &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${d}</p>
       <br>
-      <p>«Ջի Էլ Լոգիստիկս» ՍՊԸ-ն ՀՎՀՀ 00521217 Գրանցման հասցե՝ ք. Երևան Նոր-Արեշ 12փ. 99/1 18, որը գործում է իրավաբանական անձանց պետական ռեգիստրի հիման վրա, այսուհետ՝ <strong>«Պատվիրատու»</strong>, մի կողմից, և</p>
+      <p>«Ջի Էլ Լոգիստիկս» ՍՊԸ-ն ՀՎՀՀ 00521217 Գրանցման հասցե՝ ք. Երևան Նոր-Արեշ 12փ. 99/1 18, ի դեմս Տնօրեն Տիգրան Մեծպագյանի, որը գործում է իրավաբանական անձանց պետական ռեգիստրի հիման վրա, այսուհետ՝ <strong>«Պատվիրատու»</strong>, մի կողմից, և</p>
       <p>«${c}» ՍՊ Ընկերությունը / ԱՁ ՀՎՀՀ ${t} գրանցման հասցե՝ ${a}, ի դեմս ${p} ${s}, որը գործում է Կանոնադրության հիման վրա, այսուհետ՝ <strong>«Տրանսպորտային առաքող»</strong>, մյուս կողմից (այսուհետ՝ «Կողմեր»), կնքեցին սույն Պայմանագիրը հետևյալի մասին՝</p>
       ${bodyAM('carrier')}
       <h3>8. ԿՈՂՄԵՐԻ ՀԱՍՑԵՆԵՐԸ ՈՒ ՎԱՎԵՐԱՊԱՅՄԱՆՆԵՐԸ</h3>
@@ -313,7 +313,7 @@ const contracts = {
       <p class="center">№ ${n}</p>
       <p class="center">г. Ереван &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${d}</p>
       <br>
-      <p>ООО «Джи Эл Логистикс», ИНН 00521217, юридический адрес: г. Ереван, Нор-Ареш, 12-й пер., 99/1, кв. 18, действующее на основании государственного реестра юридических лиц, именуемое в дальнейшем <strong>«Заказчик»</strong>, с одной стороны, и</p>
+      <p>ООО «Джи Эл Логистикс», ИНН 00521217, юридический адрес: г. Ереван, Нор-Ареш, 12-й пер., 99/1, кв. 18, в лице директора Тиграна Мецпагяна, действующее на основании государственного реестра юридических лиц, именуемое в дальнейшем <strong>«Заказчик»</strong>, с одной стороны, и</p>
       <p>ООО / ИП «${c}», ИНН ${t}, юридический адрес: ${a}, в лице ${p} ${s}, действующего на основании Устава, именуемое в дальнейшем <strong>«Экспедитор»</strong>, с другой стороны (далее — «Стороны»), заключили настоящий Договор о нижеследующем:</p>
       ${bodyRU('carrier')}
       <h3>8. АДРЕСА И РЕКВИЗИТЫ СТОРОН</h3>
@@ -341,7 +341,7 @@ const contracts = {
       <p class="center">No. ${n}</p>
       <p class="center">Yerevan &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${d}</p>
       <br>
-      <p>"GL Logistics" LLC, TIN 00521217, registered address: Yerevan, Nor-Aresh 12 lane 99/1 18, acting on the basis of the State Register of Legal Entities, hereinafter referred to as the <strong>"Customer"</strong>, on the one hand, and</p>
+      <p>"GL Logistics" LLC, TIN 00521217, registered address: Yerevan, Nor-Aresh 12 lane 99/1 18, represented by Director Tigran Metspaghyan, acting on the basis of the State Register of Legal Entities, hereinafter referred to as the <strong>"Customer"</strong>, on the one hand, and</p>
       <p>"${c}" LLC / IE, TIN ${t}, registered address: ${a}, represented by ${p} ${s}, acting on the basis of the Charter, hereinafter referred to as the <strong>"Freight Forwarder"</strong>, on the other hand (hereinafter the "Parties"), have concluded this Agreement as follows:</p>
       ${bodyEN('carrier')}
       <h3>8. ADDRESSES AND DETAILS OF THE PARTIES</h3>
@@ -741,11 +741,20 @@ document.getElementById('contractForm').addEventListener('submit', async functio
     // Фиксированная ширина для PDF: подпись и печать переезжают вместе с линией
     previewDiv.classList.add('pdf-capture');
     adjustOverlayPositions(); showStampOverlay(); showSigOverlay();
-    const canvasEl = await html2canvas(previewDiv, {
+    const capture = () => html2canvas(previewDiv, {
       scale: 2, useCORS: true, backgroundColor: '#FFFFFF', logging: false, windowWidth: 1400,
       ignoreElements: el => el.id === 'stampResizeHandle' || el.id === 'sigResizeHandle'
                          || el.id === 'stampHint'         || el.id === 'sigHint',
     });
+    let canvasEl = await capture();
+    // П. 7.11: число страниц в тексте = фактическому числу страниц PDF
+    const pgSpans = [...previewDiv.querySelectorAll('.pg-count')];
+    if (pgSpans.length) {
+      const n = countPdfPages(canvasEl);
+      let changed = false;
+      pgSpans.forEach(sp => { const t = pageCountText(n, sp.dataset.lang); if (sp.textContent !== t) { sp.textContent = t; changed = true; } });
+      if (changed) { adjustOverlayPositions(); showStampOverlay(); showSigOverlay(); canvasEl = await capture(); }
+    }
 
     // Восстанавливаем
     [stampOv, sigOv].filter(Boolean).forEach(el => {
@@ -903,3 +912,35 @@ document.getElementById('contractForm').addEventListener('submit', async functio
 updateUILabels();
 generateContractNumber().then(n => { document.getElementById('contractNumberDisplay').textContent = n; });
 renderContract();
+
+// Число страниц PDF при той же разбивке, что в генераторе ниже
+function countPdfPages(canvasEl) {
+  const pageW = 210, pageH = 297, margin = 10, usableW = pageW - margin * 2;
+  const imgH = usableW * canvasEl.height / canvasEl.width;
+  if (imgH <= pageH - margin * 2) return 1;
+  const previewDiv = document.getElementById('contractPreview');
+  const sliceH = Math.floor(canvasEl.width * (pageH - margin * 2) / usableW);
+  const k = canvasEl.height / previewDiv.offsetHeight;
+  const pr = previewDiv.getBoundingClientRect();
+  const rel = el => { const r = el.getBoundingClientRect(); return [(r.top - pr.top) * k, (r.bottom - pr.top) * k]; };
+  const forbidden = [...previewDiv.querySelectorAll('.parties-row')].map(rel);
+  ['stampOverlay', 'sigOverlay'].map(id => document.getElementById(id)).forEach(el => { if (el && el.style.display !== 'none') forbidden.push(rel(el)); });
+  const cuts = [...previewDiv.querySelectorAll('h2, h3, p, .parties-row')].map(el => Math.ceil(rel(el)[1]) + 2)
+    .filter(y => !forbidden.some(([t, b]) => y > t - 4 && y < b + 4)).sort((x, y) => x - y);
+  let y = 0, n = 0;
+  while (y < canvasEl.height) {
+    const limit = y + sliceH;
+    let next = canvasEl.height;
+    if (limit < canvasEl.height) { let best = 0; for (const c of cuts) { if (c > y + sliceH * 0.4 && c <= limit) best = c; } next = best || limit; }
+    y = next; n++;
+  }
+  return n;
+}
+function pageCountText(n, lang) {
+  const am = ['', 'մեկ', 'երկու', 'երեք', 'չորս', 'հինգ', 'վեց', 'յոթ', 'ութ'];
+  const ru = ['', 'одной страницы', 'двух страниц', 'трёх страниц', 'четырёх страниц', 'пяти страниц', 'шести страниц', 'семи страниц', 'восьми страниц'];
+  const en = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+  if (lang === 'ru') return n + ' (' + (ru[n] || n + ' страниц').replace(/ (страниц[ы]?)$/, ') $1');
+  if (lang === 'en') return n + ' (' + (en[n] || n) + ') page' + (n === 1 ? '' : 's');
+  return n + ' (' + (am[n] || n) + ')';
+}
