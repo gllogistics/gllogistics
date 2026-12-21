@@ -13,7 +13,8 @@ const OUT = process.argv[2] || 'workshops.json';
 const RU = { TR: 'Турция', BG: 'Болгария', RO: 'Румыния', HU: 'Венгрия', SK: 'Словакия', CZ: 'Чехия', PL: 'Польша', DE: 'Германия', AT: 'Австрия', SI: 'Словения',
   HR: 'Хорватия', IT: 'Италия', FR: 'Франция', ES: 'Испания', PT: 'Португалия', GR: 'Греция', NL: 'Нидерланды', BE: 'Бельгия', LU: 'Люксембург', DK: 'Дания',
   SE: 'Швеция', LT: 'Литва', LV: 'Латвия', EE: 'Эстония', RU: 'Россия', BY: 'Беларусь', KZ: 'Казахстан', GE: 'Грузия', AM: 'Армения', AZ: 'Азербайджан' };
-const src = JSON.parse(fs.readFileSync(path.join(CACHE, 'osm_workshops.json'), 'utf8'));
+const OSM = path.join(CACHE, 'osm_workshops.json');
+const src = fs.existsSync(OSM) ? JSON.parse(fs.readFileSync(OSM, 'utf8')) : {};   // no OSM list yet: only the seed places
 const r5 = x => +(+x).toFixed(5);
 const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
 const items = [], count = {}, seen = new Map();
