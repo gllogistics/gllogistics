@@ -23,6 +23,9 @@ const BATT = /batter|акумул|аккумул|akü|aku\b|akumul|baterii|batte
 // seed places first: OSM points of the same kind within 60 m of one are the same place
 const SEED = path.join(__dirname, 'data', 'workshops_seed.json');
 const seeds = fs.existsSync(SEED) ? JSON.parse(fs.readFileSync(SEED, 'utf8')).items.filter(x => typeof x.a === 'number' && typeof x.o === 'number') : [];
+// phones / hours found later for OSM places that had none: data/workshops_fill.json {"<OSM id like n123>": {"ph": "...", "h": "...", "s": "<where found>"}}
+const FILL = path.join(__dirname, 'data', 'workshops_fill.json');
+const fill = fs.existsSync(FILL) ? JSON.parse(fs.readFileSync(FILL, 'utf8')).items || {} : {};
 const nearSeed = (a, o, k) => seeds.some(x => x.k === k && Math.abs(x.a - a) < 0.0006 && Math.abs(x.o - o) < 0.0009);
 for (const x of seeds) { const { note, q, added, ...it } = x; items.push(it); count.seed = (count.seed || 0) + 1; }
 const CAR_ONLY = /(^|\W)(легков|pkw|car wash|автомойк|детейлинг|detailing)/i;
@@ -48,11 +51,12 @@ for (const [cc, list] of Object.entries(src)) {
     if (t.shop === 'truck') sv.push('dealer');
     if (t.shop === 'batteries' || t['service:vehicle:batteries'] === 'yes' || BATT.test(name)) sv.push('battery');
     if (help) sv.push('tow');
-    const h = clean(t.opening_hours).slice(0, 80);
+    const h = clean(t.opening_hours || (fill[e.type[0] + e.id] || {}).h).slice(0, 80);
     if (/^24\/7$/.test(h)) sv.push('24');
     const town = clean(t['addr:city'] || t['addr:place'] || t['addr:town'] || t['addr:village'] || '');
     const street = clean([t['addr:street'], t['addr:housenumber']].filter(Boolean).join(' '));
-    const ph = clean(t.phone || t['contact:phone'] || t['contact:mobile'] || '').split(/[;,]/)[0].slice(0, 30);
+    const f = fill[e.type[0] + e.id] || {};
+    const ph = clean(t.phone || t['contact:phone'] || t['contact:mobile'] || t.mobile || t['phone:mobile'] || t['contact:whatsapp'] || f.ph || '').split(/[;,]/)[0].slice(0, 30);
     const b = clean(t.brand || '').slice(0, 40);
     items.push({ n: name.slice(0, 90), c, w: [town, street].filter(Boolean).join(', ').slice(0, 120), a: r5(a), o: r5(o), k,
       ...(sv.length ? { sv } : {}), ...(h && h !== '24/7' ? { h } : {}), ...(ph ? { ph } : {}), ...(b && b !== name ? { b } : {}), u: e.type[0] + e.id });

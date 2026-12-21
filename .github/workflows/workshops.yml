@@ -14,6 +14,7 @@ on:
   push:
     paths:
       - "tools/parking/data/workshops_seed.json"
+      - "tools/parking/data/workshops_fill.json"
       - "tools/parking/build-workshops.js"
       - ".github/workflows/workshops.yml"
 permissions:
@@ -52,5 +53,5 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add workshops.json tools/parking/data/workshops_seed.json
+          git add workshops.json tools/parking/data/workshops_seed.json tools/parking/data/workshops_fill.json
           git diff --cached --quiet || (git commit -m "Мастерские: обновление $(date -u +%F) ($(node -e "console.log(require('./workshops.json').items.length)") мест)" && git pull --rebase && git push)
