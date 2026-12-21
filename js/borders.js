@@ -10,6 +10,7 @@
   const EPD_LINK = 'https://public.epd-portal.ru/';
   const RGS_LINK = 'https://www.rosgranstroy.ru/checkpoints';
   const EE_LINK = ['https://www.eestipiir.ee/yphis/borderQueueInfo.action', 'Эстонская очередь (eestipiir.ee)'];
+  const NK_ATTR = ' <span class="bd-muted">· <a href="https://nakordoni.eu" target="_blank" rel="noopener">Data by nakordoni.eu</a></span>';
   const LT_LINK = ['https://www.ltsiena.lt/', 'Литовская очередь (ltsiena.lt)'];
   const LV_LINK = ['https://lvrobeza.lv/en/border-queues/', 'Очереди Латвии (lvrobeza.lv)'];
   const GTI_LINK = p => 'https://tirparklari.com.tr/bekleme?park=' + p + '&lang=en';
@@ -41,11 +42,11 @@
     { key: 'pol', title: 'Половце / Песчатка', border: 'Польша — Беларусь', lat: 52.3830, lng: 23.4570, src: 'eu', by: 'Песчатка', pl: 'Połowce' },
     { key: 'sla', title: 'Славатыче / Домачево', border: 'Польша — Беларусь', lat: 51.7500, lng: 23.5900, src: 'eu', by: 'Домачево', pl: 'Sławatycze' },
     // Литва — Беларусь
-    { key: 'med', title: 'Мядининкай / Каменный Лог', border: 'Литва — Беларусь', lat: 54.5410, lng: 25.7180, src: 'eu', by: 'Каменный Лог', link2: LT_LINK },
-    { key: 'sal', title: 'Шальчининкай / Бенякони', border: 'Литва — Беларусь', lat: 54.2470, lng: 25.3720, src: 'eu', by: 'Бенякони', link2: LT_LINK },
-    { key: 'kot', title: 'Лаворишкес / Котловка', border: 'Литва — Беларусь', lat: 54.6800, lng: 26.0700, src: 'eu', by: 'Котловка', link2: LT_LINK },
-    { key: 'pri', title: 'Райгардас / Привалка', border: 'Литва — Беларусь', lat: 53.9890, lng: 23.9840, src: 'eu', by: 'Привалка', link2: LT_LINK },
-    { key: 'vid', title: 'Тверечюс / Видзы', border: 'Литва — Беларусь', lat: 55.2600, lng: 26.5200, src: 'eu', by: 'Видзы', link2: LT_LINK },
+    { key: 'med', title: 'Мядининкай / Каменный Лог', border: 'Литва — Беларусь', lat: 54.5410, lng: 25.7180, src: 'eu', by: 'Каменный Лог', nk: 'lt', link2: LT_LINK },
+    { key: 'sal', title: 'Шальчининкай / Бенякони', border: 'Литва — Беларусь', lat: 54.2470, lng: 25.3720, src: 'eu', by: 'Бенякони', nk: 'lt', link2: LT_LINK },
+    { key: 'kot', title: 'Лаворишкес / Котловка', border: 'Литва — Беларусь', lat: 54.6800, lng: 26.0700, src: 'eu', by: 'Котловка', nk: 'lt', link2: LT_LINK },
+    { key: 'pri', title: 'Райгардас / Привалка', border: 'Литва — Беларусь', lat: 53.9890, lng: 23.9840, src: 'eu', by: 'Привалка', nk: 'lt', link2: LT_LINK },
+    { key: 'vid', title: 'Тверечюс / Видзы', border: 'Литва — Беларусь', lat: 55.2600, lng: 26.5200, src: 'eu', by: 'Видзы', nk: 'lt', link2: LT_LINK },
     // Латвия — Беларусь
     { key: 'gri', title: 'Патерниеки / Григоровщина', border: 'Латвия — Беларусь', lat: 55.8700, lng: 26.6200, src: 'eu', by: 'Григоровщина', lv: 'Paternieki', link2: LV_LINK },
     { key: 'urb', title: 'Силене / Урбаны', border: 'Латвия — Беларусь', lat: 55.6780, lng: 26.7850, src: 'eu', by: 'Урбаны', lv: 'Silene', link2: LV_LINK },
@@ -55,12 +56,12 @@
     { key: 'bez', title: 'Безледы / Багратионовск', border: 'Польша — Россия', lat: 54.3550, lng: 20.6030, src: 'eu', pl: 'Bezledy' },
     { key: 'gol', title: 'Голдап / Гусев', border: 'Польша — Россия', lat: 54.3150, lng: 22.2890, src: 'eu', pl: 'Gołdap' },
     // Только ссылкой: сайты не разрешают автоматическое чтение или недоступны
-    { key: 'kib', title: 'Кибартай / Чернышевское', border: 'Литва — Россия', lat: 54.6450, lng: 22.7600, src: 'link', link2: LT_LINK },
+    { key: 'kib', title: 'Кибартай / Чернышевское', border: 'Литва — Россия', lat: 54.6450, lng: 22.7600, src: 'eu', nk: 'lt', link2: LT_LINK },
     { key: 'ter2', title: 'Терехова / Бурачки', border: 'Латвия — Россия', lat: 56.1700, lng: 28.1210, src: 'eu', lv: 'Terehova', link2: LV_LINK },
     { key: 'gre', title: 'Гребнева / Убылинка', border: 'Латвия — Россия', lat: 56.9030, lng: 28.0870, src: 'eu', lv: 'Grebneva', link2: LV_LINK },
-    { key: 'nar', title: 'Нарва / Ивангород', border: 'Эстония — Россия', lat: 59.3770, lng: 28.2080, src: 'link', link2: EE_LINK },
-    { key: 'koi', title: 'Койдула / Куничина Гора', border: 'Эстония — Россия', lat: 57.8360, lng: 27.6420, src: 'link', link2: EE_LINK },
-    { key: 'luh', title: 'Лухамаа / Шумилкино', border: 'Эстония — Россия', lat: 57.6080, lng: 27.3560, src: 'link', link2: EE_LINK },
+    { key: 'nar', title: 'Нарва / Ивангород', border: 'Эстония — Россия', lat: 59.3770, lng: 28.2080, src: 'eu', nk: 'ee', link2: EE_LINK },
+    { key: 'koi', title: 'Койдула / Куничина Гора', border: 'Эстония — Россия', lat: 57.8360, lng: 27.6420, src: 'eu', nk: 'ee', link2: EE_LINK },
+    { key: 'luh', title: 'Лухамаа / Шумилкино', border: 'Эстония — Россия', lat: 57.6080, lng: 27.3560, src: 'eu', nk: 'ee', link2: EE_LINK },
     // ── Центральная Азия: Казахстан (выезд из РК, электронная очередь CarGoRuqsat) ──
     { key: 'kz-dostyk', reg: 'central', title: 'Достык / Алашанькоу', border: 'Казахстан — Китай', lat: 45.256, lng: 82.493, src: 'kz', kz: 'Достык - Алашанькоу' },
     { key: 'kz-khorgos', reg: 'central', title: 'Нур Жолы / Хоргос', border: 'Казахстан — Китай', lat: 44.224, lng: 80.384, src: 'kz', kz: 'Нур Жолы - Хоргос' },
@@ -136,12 +137,14 @@
     if (p.src === 'eu') {
       const rank = { na: -1, ok: 0, mid: 1, bad: 2 };
       let cls = 'na', label = null; const parts = []; let at = null, asOf = null;
-      const b = p.by ? data?.belarus?.data?.points?.[p.by] : null;
+      let b = p.by ? data?.belarus?.data?.points?.[p.by] : null, bNk = false;
+      // сайт ГПК не ответил — берём выезд из Беларуси у nakordoni.eu
+      if (!b && p.by) { const n = data?.nk_by?.data?.points?.[p.by]; if (n && (n.queue != null || n.closed)) { b = { out: n.queue, closed: n.closed, est: n.estimate }; bNk = true; } }
       if (b) {
-        at = data.belarus.at; asOf = data.belarus.data.time;
+        at = bNk ? data.nk_by.at : data.belarus.at; asOf = bNk ? null : data.belarus.data.time;
         if (b.closed) parts.push('Беларусь, выезд грузовиков: <b>пункт не работает</b>');
         else if (b.out != null) {
-          parts.push(`Беларусь, выезд грузовиков: <b>${fmt(b.out)}</b> машин${b.eq ? ' в электронной очереди' : ' в очереди'}`);
+          parts.push(`Беларусь, выезд грузовиков: <b>${b.est ? '~' : ''}${fmt(b.out)}</b> машин${b.eq ? ' в электронной очереди' : ' в очереди'}${b.est ? ' (оценка)' : ''}` + (bNk ? NK_ATTR : ''));
           label = fmt(b.out); const k = b.out >= 300 ? 'bad' : b.out >= 100 ? 'mid' : 'ok'; if (rank[k] > rank[cls]) cls = k;
         }
       }
@@ -152,9 +155,21 @@
         if (v.closed) parts.push('Латвия, выезд грузовиков: <b>пункт не работает</b>');
         else if (v.queue != null) {
           parts.push(`Латвия, выезд грузовиков: <b>${v.estimate ? '~' : ''}${fmt(v.queue)}</b> машин в очереди${v.estimate ? ' (оценка)' : ''}`
-            + ` <span class="bd-muted">· <a href="https://nakordoni.eu" target="_blank" rel="noopener">Data by nakordoni.eu</a></span>`);
+            + NK_ATTR);
           if (!label) label = fmt(v.queue);
           const k = v.queue >= 300 ? 'bad' : v.queue >= 100 ? 'mid' : 'ok'; if (rank[k] > rank[cls]) cls = k;
+        }
+      }
+      // Литва, Эстония: выезд грузовиков из страны (nakordoni.eu)
+      const nk = p.nk ? data?.['nk_' + p.nk]?.data?.points?.[p.key] : null;
+      if (nk) {
+        const cn = p.nk === 'lt' ? 'Литва' : 'Эстония';
+        at = at || data['nk_' + p.nk].at;
+        if (nk.closed) parts.push(cn + ', выезд грузовиков: <b>пункт не работает</b>');
+        else if (nk.queue != null) {
+          parts.push(`${cn}, выезд грузовиков: <b>${nk.estimate ? '~' : ''}${fmt(nk.queue)}</b> машин в очереди${nk.estimate ? ' (оценка)' : ''}` + NK_ATTR);
+          if (!label) label = fmt(nk.queue);
+          const k = nk.queue >= 300 ? 'bad' : nk.queue >= 100 ? 'mid' : 'ok'; if (rank[k] > rank[cls]) cls = k;
         }
       }
       const q = p.pl ? data?.poland?.data?.points?.[p.pl] : null;
@@ -168,7 +183,7 @@
       }
       if (!parts.length) {
         // белорусский источник закрыт для зарубежных серверов — даём ссылку, а не «?»
-        if (p.lv && !p.by) return { label: 'i', cls: 'na', text: 'Цифры очереди на выезд из Латвии смотрите по ссылке ниже.' };
+        if ((p.lv || p.nk) && !p.by) return { label: 'i', cls: 'na', text: 'Цифры очереди смотрите по ссылке ниже.' };
         const byDown = p.by && !(data?.belarus?.data?.points);
         return byDown
           ? { label: 'i', cls: 'na', text: 'Сайт Госпогранкомитета Беларуси не отдаёт данные серверам из-за рубежа. Число фур в очереди на выезд из Беларуси смотрите по ссылке ниже.' }
@@ -224,7 +239,7 @@
   function popup(p, st) {
     const parks = st.g && st.g.parks && st.g.parks.length
       ? '<div class="bd-parks">' + st.g.parks.map(x => `<div><span>${esc(x.name)}</span><span>${fmt(x.busy)} / своб. ${fmt(x.free)}</span></div>`).join('') + '</div>' : '';
-    const src = p.src === 'tp' ? ['https://tpcentral.ge/', 'TPCentral'] : p.src === 'kz' ? [CGR_LINK, 'CarGoRuqsat (КГД Казахстана)'] : p.src === 'link' ? null : p.src === 'eu' ? (p.by ? [BY_LINK, 'Госпогранкомитет Беларуси'] : p.lv ? null : [PL_LINK, 'Налоговая служба Польши']) : p.src === 'ru' ? ['https://zitic.ru/eo/vl/', 'ЗИТ ЦИ, электронная очередь'] : p.src === 'ge' ? [RS_LINK, 'Налоговая служба Грузии'] : p.src === 'tr' ? [GTI_LINK(p.tr), 'GTI, TIR-парки Турции'] : [BG_LINK, 'Гранична полиция Болгарии'];
+    const src = p.src === 'tp' ? ['https://tpcentral.ge/', 'TPCentral'] : p.src === 'kz' ? [CGR_LINK, 'CarGoRuqsat (КГД Казахстана)'] : p.src === 'link' ? null : p.src === 'eu' ? (p.by ? [BY_LINK, 'Госпогранкомитет Беларуси'] : p.lv || p.nk ? null : [PL_LINK, 'Налоговая служба Польши']) : p.src === 'ru' ? ['https://zitic.ru/eo/vl/', 'ЗИТ ЦИ, электронная очередь'] : p.src === 'ge' ? [RS_LINK, 'Налоговая служба Грузии'] : p.src === 'tr' ? [GTI_LINK(p.tr), 'GTI, TIR-парки Турции'] : [BG_LINK, 'Гранична полиция Болгарии'];
     return `<div class="bd-pop"><b>${esc(p.title)}</b><div class="bd-muted">${esc(p.border)}</div>
       <div style="margin:6px 0">${st.text}</div>${parks}
       <div class="bd-muted">Обновлено: ${ago(st.at)}${st.asOf ? ' · сводка на ' + esc(st.asOf) : ''}</div>
@@ -309,7 +324,7 @@
       renderSummary();
       document.getElementById('bdTime').textContent = 'Обновлено ' + ago(data.updated_at) + (data.errors && data.errors.length ? ' · часть источников недоступна, показаны последние данные' : '');
       // состояние каждого источника
-      const SRC = [['georgia', 'Грузия'], ['tpcentral', 'TPCentral'], ['turkey', 'Турция (GTI)'], ['bulgaria', 'Болгария'], ['lars', 'Верхний Ларс'], ['belarus', 'Беларусь'], ['poland', 'Польша'], ['kz', 'Казахстан'], ['latvia', 'Латвия (nakordoni.eu)']];
+      const SRC = [['georgia', 'Грузия'], ['tpcentral', 'TPCentral'], ['turkey', 'Турция (GTI)'], ['bulgaria', 'Болгария'], ['lars', 'Верхний Ларс'], ['belarus', 'Беларусь'], ['poland', 'Польша'], ['kz', 'Казахстан'], ['latvia', 'Латвия (nakordoni.eu)'], ['nk_by', 'Беларусь (nakordoni.eu)'], ['nk_lt', 'Литва (nakordoni.eu)'], ['nk_ee', 'Эстония (nakordoni.eu)']];
       const errs = data.errors || [];
       document.getElementById('bdSources').innerHTML = 'Источники: ' + SRC.map(([k, n]) => {
         const e = errs.find(x => x.startsWith(k + ':'));
