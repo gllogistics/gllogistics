@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "40 2 * * 1"
   workflow_dispatch:
+    inputs:
+      countries:
+        description: 'Only these countries, e.g. RU,SI (empty = all)'
+        required: false
+        default: ''
   push:
     paths:
       - "tools/parking/data/workshops_seed.json"
@@ -34,6 +39,8 @@ jobs:
       - name: Places without coordinates get them from Nominatim
         run: node tools/parking/geocode-seed.js
       - name: OpenStreetMap (weekly, or when the list is not there yet)
+        env:
+          WS_CC: ${{ github.event.inputs.countries }}
         run: |
           if [ "${{ github.event_name }}" != "push" ] || [ ! -s tools/parking/cache/osm_workshops.json ]; then node tools/parking/fetch.js workshops; fi
       - uses: actions/cache/save@v4
