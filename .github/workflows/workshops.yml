@@ -1,0 +1,49 @@
+# Truck workshops, tyre service, parts / battery shops and roadside help for the «TIR парковки» map and the drivers app.
+# OpenStreetMap via Overpass once a week (Sunday night); places found by hand or by the daily web search live in
+# tools/parking/data/workshops_seed.json and are merged in on every run.
+name: Workshops
+on:
+  schedule:
+    - cron: "40 2 * * 1"
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/parking/data/workshops_seed.json"
+      - "tools/parking/build-workshops.js"
+      - ".github/workflows/workshops.yml"
+permissions:
+  contents: write
+concurrency:
+  group: workshops-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      # the OSM answer of the last full run is kept between runs, so a failed country keeps its old list
+      - uses: actions/cache/restore@v4
+        with:
+          path: tools/parking/cache/osm_workshops.json
+          key: osm-workshops-${{ github.run_id }}
+          restore-keys: osm-workshops-
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Places without coordinates get them from Nominatim
+        run: node tools/parking/geocode-seed.js
+      - name: OpenStreetMap (weekly, or when the list is not there yet)
+        run: |
+          if [ "${{ github.event_name }}" != "push" ] || [ ! -s tools/parking/cache/osm_workshops.json ]; then node tools/parking/fetch.js workshops; fi
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: tools/parking/cache/osm_workshops.json
+          key: osm-workshops-${{ github.run_id }}
+      - run: node tools/parking/build-workshops.js workshops.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add workshops.json tools/parking/data/workshops_seed.json
+          git diff --cached --quiet || (git commit -m "Мастерские: обновление $(date -u +%F) ($(node -e "console.log(require('./workshops.json').items.length)") мест)" && git pull --rebase && git push)

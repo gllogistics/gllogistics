@@ -3,7 +3,47 @@
 (function () {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const KIND = { price: 'цена известна', none: 'платная, цена не найдена', free: 'бесплатная', rest: 'площадка на трассе (открытые данные)', dkv: 'стоянка, где принимают DKV', safe: 'безопасная стоянка (список LKW WALTER)', travis: 'стоянка TRAVIS с бронированием', bosch: 'охраняемая стоянка Bosch с бронированием' };
+  const KIND = { price: 'цена известна', none: 'платная, цена не найдена', free: 'бесплатная', rest: 'площадка на трассе (открытые данные)', dkv: 'стоянка, где принимают DKV', safe: 'безопасная стоянка (список LKW WALTER)', travis: 'стоянка TRAVIS с бронированием', bosch: 'охраняемая стоянка Bosch с бронированием',
+    repair: 'грузовая мастерская', tyre: 'шиномонтаж для грузовиков', parts: 'запчасти и аккумуляторы', help: 'помощь на дороге, эвакуатор', user: 'стоянка, добавили люди' };
+  // мастерские для грузовиков (/workshops.json, OpenStreetMap) и места, которые добавили люди (сервер gl-reports, /places) — в том же списке и на той же карте
+  const WS = ['repair', 'tyre', 'parts', 'help'], SMALL = ['rest', 'dkv', 'safe', 'travis', 'bosch', 'repair', 'tyre', 'parts', 'help', 'user'];
+  const WSN = { repair: 'Грузовая мастерская', tyre: 'Шиномонтаж для грузовиков', parts: 'Запчасти для грузовиков', help: 'Помощь на дороге' };
+  const PLACES = 'https://gl-reports.gltransam.workers.dev';
+  const SV = { repair: 'ремонт', tyre: 'шиномонтаж', dealer: 'дилер и сервис', battery: 'аккумуляторы', tow: 'эвакуатор', reefer: 'ремонт рефрижераторов', 24: 'круглосуточно' };
+  // «открыто сейчас» по часам работы OpenStreetMap: «24/7», «Mo-Fr 08:00-18:00; Sa 09:00-13:00; Su off», «08:00-20:00»; иначе null (показываем текст как есть)
+  const DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], DRU = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
+  function openNow(h) {
+    if (!h) return null; h = h.trim(); if (/^24\/7$/.test(h)) return { open: true, label: 'Открыто круглосуточно' };
+    const week = DAYS.map(() => []);
+    for (let rule of h.split(';')) { rule = rule.trim(); if (!rule) continue;
+      const m = rule.match(/^((?:(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?,?)+)?\s*(off|closed|(?:\d\d?:\d\d-\d\d?:\d\d,?\s*)+)$/);
+      if (!m) { if (/^PH\b/.test(rule)) continue; return null; }
+      const days = new Set();
+      if (!m[1]) DAYS.forEach((d, i) => days.add(i));
+      else for (const part of m[1].split(',').filter(Boolean)) { const [a, b] = part.split('-').map(d => DAYS.indexOf(d));
+        if (b == null || b < 0) days.add(a); else for (let i = a; ; i = (i + 1) % 7) { days.add(i); if (i === b) break; } }
+      const spans = /^(off|closed)$/.test(m[2]) ? [] : m[2].split(',').map(x => x.trim()).filter(Boolean).map(x => x.split('-').map(y => { const [hh, mm] = y.split(':').map(Number); return hh * 60 + mm; }));
+      days.forEach(d => { week[d] = spans; }); }
+    const hm = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    const now = new Date(), d = (now.getDay() + 6) % 7, mi = now.getHours() * 60 + now.getMinutes();
+    for (const [a, b] of week[d]) if (b > a ? mi >= a && mi < b : mi >= a) return { open: true, label: 'Открыто до ' + hm(b) };
+    for (const [a, b] of week[(d + 6) % 7]) if (b < a && mi < b) return { open: true, label: 'Открыто до ' + hm(b) };
+    for (let k = 0; k < 7; k++) { const sp = week[(d + k) % 7].map(x => x[0]).filter(a => k || a > mi).sort((x, y) => x - y);
+      if (sp.length) return { open: false, label: 'Закрыто, откроется ' + (k === 1 ? 'завтра ' : k ? DRU[(d + k) % 7] + ' ' : '') + 'в ' + hm(sp[0]) }; }
+    return { open: false, label: 'Закрыто' };
+  }
+  const openLine = s => { const o = s.h ? openNow(s.h) : s.sv && s.sv.includes('24') ? { open: true, label: 'Открыто круглосуточно' } : null;
+    return o ? `<div class="tp-open ${o.open ? 'on' : 'off'}">${o.label}</div>` : s.h ? `<div class="tp-sub">Часы работы: ${esc(s.h)}</div>` : ''; };
+  const wsStop = x => ({ name: x.n || WSN[x.k], country: x.c, where: x.c + (x.w ? ', ' + x.w : ''), lat: x.a, lon: x.o, kind: x.k,
+    price: '', note: '', sv: x.sv || [], h: x.h || '', ph: x.ph || '', b: x.b || '',
+    src: x.u ? [['© участники OpenStreetMap (ODbL)', 'https://www.openstreetmap.org/' + ({ n: 'node', w: 'way', r: 'relation' }[x.u[0]]) + '/' + x.u.slice(1)]] : x.s ? [['найдено в интернете', x.s]] : [] });
+  const userStop = (p, country) => ({ name: p.name, country: country || 'Другие', where: country || '', lat: p.lat, lon: p.lon, kind: p.k === 'park' ? 'user' : p.k,
+    price: p.price || '', note: p.note || '', ph: p.phone || '', user: { id: p.id, yes: p.yes, no: p.no, at: p.at }, src: [] });
+  // случайный номер этого браузера (не связан с человеком): один браузер не подтверждает одно место дважды
+  const devId = () => { let d = localStorage.getItem('gl_tp_dev');
+    if (!d) { d = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 24); localStorage.setItem('gl_tp_dev', d); } return d; };
+  const placePost = async (path, body) => { const r = await fetch(PLACES + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dev: devId(), ...body }) });
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || r.status); return j; };
   // площадки на трассах из открытых данных (/rest-areas.json): Autobahn GmbH (Германия) и OpenStreetMap
   const REST_SRC = [['Autobahn GmbH, открытые данные', 'https://verkehr.autobahn.de/'], ['© участники OpenStreetMap (ODbL)', 'https://www.openstreetmap.org/copyright'], ['DKV Maps', 'https://my.dkv-mobility.com/maps/'], ['LKW WALTER, список безопасных стоянок', 'https://secure.lkw-walter.com/ru/loads/useful-info/secure-parking'], ['TRAVIS', 'https://www.yourtravis.com/map/en/'], ['Bosch Secure Truck Parking', 'https://portal.bosch-secure-truck-parking.com/en/'], ['Bison Futé, открытые данные (Licence Ouverte)', 'https://www.bison-fute.gouv.fr/action-e.html'], ['SISTRANS — карта стоянок водителей (Google My Maps)', 'https://www.google.com/maps/d/viewer?mid=1X8xQSUjwXwng9zO7HrtPXiOa8pAmTGU'], ['Fraunhofer ISI / KAMO, European Truck Parking Locations (CC BY 4.0)', 'https://zenodo.org/records/14643147']];
   const restStop = x => ({ name: x.n, country: x.c, where: x.w, lat: x.a, lon: x.o, kind: x.k || 'rest', spaces: x.s || 0,
@@ -32,10 +72,14 @@
   const nav = s => `<a href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}" target="_blank" rel="noopener">Google Maps</a> · <a href="https://waze.com/ul?ll=${s.lat},${s.lon}&navigate=yes" target="_blank" rel="noopener">Waze</a>`;
   const popup = s => `<div class="tp-pop"><b>${esc(s.name)}</b><div class="tp-sub">${esc(s.where)}</div>
     ${s.kind === 'dkv' ? '<div class="tp-sub">Стоянка из DKV Maps</div>' : ''}${s.kind === 'safe' ? '<div class="tp-sub"><b>Безопасная стоянка</b> из списка LKW WALTER</div>' : ''}${s.kind === 'travis' ? '<div class="tp-sub">Стоянка TRAVIS, бронь в приложении TRAVIS</div>' : ''}${s.kind === 'bosch' ? '<div class="tp-sub"><b>Охраняемая</b>, сеть Bosch Secure Truck Parking</div>' : ''}${s.kind === 'rest' ? `<div class="tp-sub">Площадка на трассе${s.spaces ? ' · мест для грузовиков: <b>' + s.spaces + '</b>' : ''}</div>` : ''}
-    <div class="tp-price ${s.price ? '' : 'none'}">${esc(s.price || (s.kind === 'rest' ? 'Оплата не указана, обычно бесплатно' : s.kind === 'dkv' ? 'Цену смотрите в DKV Maps или на месте' : s.kind === 'safe' ? 'Цена не указана' : s.kind === 'travis' ? 'Цену смотрите в TRAVIS' : s.kind === 'bosch' ? 'Цену смотрите на портале Bosch' : 'Цена в открытых источниках не найдена'))}</div>
+    ${WS.includes(s.kind) ? `<div class="tp-sub"><b>${esc(KIND[s.kind][0].toUpperCase() + KIND[s.kind].slice(1))}</b>${s.sv && s.sv.length ? ' · ' + s.sv.map(x => SV[x]).join(', ') : ''}${s.b ? ' · ' + esc(s.b) : ''}</div>` : ''}
+    ${openLine(s)}${s.ph ? `<div class="tp-sub">Телефон: <a href="tel:${esc(s.ph.replace(/[^\d+]/g, ''))}">${esc(s.ph)}</a></div>` : ''}
+    ${s.user ? `<div class="tp-sub">${s.kind === 'user' ? 'Стоянку' : 'Место'} добавили люди · подтвердили: ${s.user.yes}</div>
+      <div class="tp-vote" data-place="${s.user.id}"><button type="button" class="tp-btn ghost" data-ok="1">Место есть</button><button type="button" class="tp-btn ghost" data-ok="0">Места нет</button></div>` : ''}
+    ${WS.includes(s.kind) && !s.user ? '' : `<div class="tp-price ${s.price ? '' : 'none'}">${esc(s.price || (s.kind === 'user' ? 'Цена не указана' : WS.includes(s.kind) ? '' : s.kind === 'rest' ? 'Оплата не указана, обычно бесплатно' : s.kind === 'dkv' ? 'Цену смотрите в DKV Maps или на месте' : s.kind === 'safe' ? 'Цена не указана' : s.kind === 'travis' ? 'Цену смотрите в TRAVIS' : s.kind === 'bosch' ? 'Цену смотрите на портале Bosch' : 'Цена в открытых источниках не найдена'))}</div>`}
     ${s.note ? `<div>${esc(s.note)}</div>` : ''}
     <div class="tp-sub">Проложить: ${nav(s)}</div>
-    <div class="tp-sub">Источник: ${s.src.map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</div></div>`;
+    ${s.src.length ? '' : '<!--'}<div class="tp-sub">Источник: ${s.src.map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</div>${s.src.length ? '' : '-->'}</div>`;
 
   // ——— свой маршрут: города → координаты (Nominatim) → путь по дорогам (OSRM) ———
   const cache = {};
@@ -196,7 +240,7 @@
   function visible() {
     const q = f.q.trim().toLowerCase();
     let list = data.stops.map((s, i) => ({ s, i })).filter(({ s }) =>
-      (f.country === 'all' || s.country === f.country) && (f.kind === 'all' || s.kind === f.kind) &&
+      (f.country === 'all' || s.country === f.country) && (f.kind === 'all' || (f.kind === 'user' ? !!s.user : s.kind === f.kind)) &&
       (!q || (s.name + ' ' + s.where + ' ' + s.note).toLowerCase().includes(q)));
     if (f.mode === 'route' && route) {
       list = list.filter(r => route.near[r.i].d <= f.corridor);
@@ -218,7 +262,7 @@
         <i class="tp-dot ${s.kind}" title="${KIND[s.kind]}"></i>
         <div class="tp-main">${r ? `<span class="tp-km">${fmtKm(r.km)}</span>` : ''}<b>${esc(s.name)}</b><div class="tp-sub">${esc(s.where)}</div>
           ${r || d != null ? `<div class="tp-sub">${r ? (r.d < 1 ? 'у дороги' : '≈ ' + fmtKm(r.d) + ' от дороги') : ''}${r && d != null ? ' · ' : ''}${d != null ? '<b>' + fmtKm(d) + ' от ' + esc(who.from) + '</b>' : ''}</div>` : ''}</div>
-        <div class="tp-price ${s.price || ['rest', 'dkv', 'safe', 'travis', 'bosch'].includes(s.kind) ? '' : 'none'}">${esc(s.price || (s.kind === 'rest' ? (s.spaces ? s.spaces + ' мест для грузовиков' : 'площадка на трассе') : s.kind === 'dkv' ? 'принимают DKV' : s.kind === 'safe' ? 'безопасная стоянка' : s.kind === 'travis' ? 'бронь через TRAVIS' : s.kind === 'bosch' ? 'охраняемая, бронь Bosch' : 'цена не найдена'))}</div></div>`).join('')
+        <div class="tp-price ${s.price || SMALL.includes(s.kind) ? '' : 'none'}">${esc(s.price || (WS.includes(s.kind) ? ((s.h || (s.sv || []).includes('24') ? (openNow(s.h) || { label: '' }).label || 'круглосуточно' : '') || s.ph || KIND[s.kind]) : s.kind === 'user' ? 'добавили люди' : s.kind === 'rest' ? (s.spaces ? s.spaces + ' мест для грузовиков' : 'площадка на трассе') : s.kind === 'dkv' ? 'принимают DKV' : s.kind === 'safe' ? 'безопасная стоянка' : s.kind === 'travis' ? 'бронь через TRAVIS' : s.kind === 'bosch' ? 'охраняемая, бронь Bosch' : 'цена не найдена'))}</div></div>`).join('')
         + (rows.length > LIMIT ? `<div class="tp-empty">Показаны первые ${LIMIT} из ${rows.length}. На карте видны все — уточните страну, тип или поиск.</div>` : '')
       : f.mode === 'route' && !route ? '' : '<div class="tp-empty">Ничего не найдено. ' + (inRoute ? 'Увеличьте расстояние от дороги или сбросьте фильтры.' : 'Сбросьте фильтры или измените поиск.') + '</div>';
     if (!map) return;
@@ -234,7 +278,7 @@
     const counts = {}; data.stops.forEach(s => counts[s.country] = (counts[s.country] || 0) + 1);
     const c = [['all', 'Все страны', data.stops.length], ...Object.keys(counts).map(k => [k, k, counts[k]])];
     $('tpCountries').innerHTML = c.map(([v, l, n]) => `<button type="button" class="tp-chip${f.country === v ? ' on' : ''}" data-country="${esc(v)}">${esc(l)} <span>${n}</span></button>`).join('');
-    const k = [['all', 'Все'], ['price', 'С ценой'], ['none', 'Без цены'], ['free', 'Бесплатные'], ['rest', 'Площадки на трассах'], ['dkv', 'Стоянки DKV'], ['safe', 'Безопасные (LKW WALTER)'], ['travis', 'TRAVIS (бронь)'], ['bosch', 'Bosch (охраняемые)']];
+    const k = [['all', 'Все'], ['price', 'С ценой'], ['none', 'Без цены'], ['free', 'Бесплатные'], ['rest', 'Площадки на трассах'], ['dkv', 'Стоянки DKV'], ['safe', 'Безопасные (LKW WALTER)'], ['travis', 'TRAVIS (бронь)'], ['bosch', 'Bosch (охраняемые)'], ['repair', 'Мастерские'], ['tyre', 'Шиномонтаж'], ['parts', 'Запчасти и аккумуляторы'], ['help', 'Помощь на дороге'], ['user', 'Добавили люди']];
     $('tpKinds').innerHTML = k.map(([v, l]) => `<button type="button" class="tp-chip${f.kind === v ? ' on' : ''}" data-kind="${v}">${v === 'all' ? '' : `<i class="tp-dot ${v}"></i>`}${l}</button>`).join('');
     document.querySelectorAll('.tp-mode').forEach(b => { const on = b.dataset.mode === f.mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     $('tpRouteBox').hidden = f.mode !== 'route';
@@ -314,11 +358,15 @@
   async function show() {
     try {
       if (!data) {
-        const [main, rest] = await Promise.all([
+        const [main, rest, ws, pl] = await Promise.all([
           fetch('/truck-parking.json?v=5').then(r => { if (!r.ok) throw new Error('нет данных'); return r.json(); }),
-          fetch('/rest-areas.json?v=10').then(r => r.ok ? r.json() : null).catch(() => null)]);   // без площадок карта всё равно работает
+          fetch('/rest-areas.json?v=10').then(r => r.ok ? r.json() : null).catch(() => null),   // без площадок карта всё равно работает
+          fetch('/workshops.json?v=1').then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(PLACES + '/places').then(r => r.ok ? r.json() : null).catch(() => null)]);
         data = main; data.restCount = 0;
         if (rest && rest.items) { data.stops = data.stops.concat(rest.items.map(restStop)); data.restCount = rest.items.length; }
+        if (ws && ws.items) data.stops = data.stops.concat(ws.items.map(wsStop));
+        if (pl && pl.places) data.stops = data.stops.concat(pl.places.map(p => userStop(p, countryNear(p))));
       }
       await loadLeaflet();
     } catch (e) { $('tpCount').textContent = 'Не удалось загрузить TIR парковки: ' + e.message; return; }
@@ -329,14 +377,59 @@
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(map);
       layer = L.layerGroup().addTo(map);
       const canvas = L.canvas({ padding: 0.5 });   // тысячи площадок рисуем на canvas, это быстро
-      markers = data.stops.map(s => ['rest', 'dkv', 'safe', 'travis', 'bosch'].includes(s.kind)
-        ? L.circleMarker([s.lat, s.lon], { renderer: canvas, radius: s.kind === 'safe' || s.kind === 'bosch' ? 6 : 4, color: '#fff', weight: 1, fillColor: s.kind === 'safe' ? '#6A3FA0' : s.kind === 'bosch' ? '#C0392B' : s.kind === 'travis' ? '#0E8C8C' : s.kind === 'dkv' ? '#D4561C' : '#4F6D8A', fillOpacity: .9 }).bindPopup(() => popup(s), { maxWidth: 300 })
-        : L.marker([s.lat, s.lon], { title: s.name, zIndexOffset: 500, icon: L.divIcon({ className: '', html: `<div class="tp-pin ${s.kind}"></div>`, iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -9] }) }).bindPopup(popup(s), { maxWidth: 300 }));
+      canvasR = canvas;
+      markers = data.stops.map(makeMarker);
       truckLayer = L.layerGroup().addTo(map);
       if (window.TPBANS) TPBANS.attach(map, $('tpBansBox'));
+      map.on('click', e => { if (adding) { adding.ll = [e.latlng.lat, e.latlng.lng]; placePin(); } });
       render(true);
     } else setTimeout(() => map.invalidateSize(), 50);
     startTrucks();
+  }
+  let canvasR = null;
+  const COL = { safe: '#6A3FA0', bosch: '#C0392B', travis: '#0E8C8C', dkv: '#D4561C', rest: '#4F6D8A', repair: '#4A5568', tyre: '#8B5E34', parts: '#2F6B3A', help: '#D35400', user: '#C2185B' };
+  function makeMarker(s) {
+    return SMALL.includes(s.kind)
+        ? L.circleMarker([s.lat, s.lon], { renderer: canvasR, radius: ['safe', 'bosch', 'user'].includes(s.kind) ? 6 : WS.includes(s.kind) ? 5 : 4, color: WS.includes(s.kind) ? '#14202B' : '#fff', weight: WS.includes(s.kind) ? 1.5 : 1, fillColor: COL[s.kind], fillOpacity: .9 }).bindPopup(() => popup(s), { maxWidth: 300 })
+        : L.marker([s.lat, s.lon], { title: s.name, zIndexOffset: 500, icon: L.divIcon({ className: '', html: `<div class="tp-pin ${s.kind}"></div>`, iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -9] }) }).bindPopup(popup(s), { maxWidth: 300 });
+  }
+  // страна места от людей: страна ближайшей известной стоянки в пределах ~60 км
+  function countryNear(p) { let c = '', bd = 0.6; for (const s of data.stops) { if (s.user) continue; const d = Math.abs(s.lat - p.lat) + Math.abs(s.lon - p.lon); if (d < bd) { bd = d; c = s.country; } } return c; }
+
+  // ——— «Добавить место»: стоянка, мастерская или шиномонтаж; метку ставят щелчком по карте ———
+  let adding = null, addPin = null;
+  function placePin() {
+    if (!map || !adding || !adding.ll) return;
+    if (addPin) addPin.setLatLng(adding.ll); else addPin = L.marker(adding.ll, { draggable: true, zIndexOffset: 2000 }).addTo(map).on('dragend', e => { const q = e.target.getLatLng(); adding.ll = [q.lat, q.lng]; placePin(); });
+    $('tpAddWhere').textContent = 'Метка: ' + adding.ll.map(x => x.toFixed(5)).join(', ') + ' — можно перетащить.';
+  }
+  function addForm(open) {
+    $('tpAddBox').hidden = !open; $('tpAddBtn').classList.toggle('on', open);
+    if (!open) { adding = null; if (addPin) { addPin.remove(); addPin = null; } return; }
+    adding = { ll: null }; $('tpAddMsg').textContent = ''; $('tpAddWhere').textContent = 'Щёлкните по карте там, где это место (приблизьте карту, чтобы попасть точно).';
+    if (map) $('tpMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  async function addSend() {
+    const k = $('tpAddKind').value, name = $('tpAddName').value.trim(), msg = $('tpAddMsg');
+    if (name.length < 2) { msg.textContent = 'Напишите название.'; $('tpAddName').focus(); return; }
+    if (!adding || !adding.ll) { msg.textContent = 'Поставьте метку: щёлкните по карте.'; return; }
+    if (map.getZoom() < 12) { msg.textContent = 'Приблизьте карту и поставьте метку точнее.'; return; }
+    $('tpAddSend').disabled = true; msg.textContent = 'Отправляю…';
+    try {
+      const j = await placePost('/places', { k, name, lat: +adding.ll[0].toFixed(5), lon: +adding.ll[1].toFixed(5), price: k === 'park' ? $('tpAddPrice').value.trim() : '', phone: k === 'park' ? '' : $('tpAddPhone').value.trim(), note: $('tpAddNote').value.trim() });
+      const p = j.place, i = data.stops.findIndex(s => s.user && s.user.id === p.id), st = userStop(p, countryNear(p));
+      if (i >= 0) { layer.removeLayer(markers[i]); data.stops[i] = st; markers[i] = makeMarker(st); } else { data.stops.push(st); markers.push(makeMarker(st)); }
+      ['tpAddName', 'tpAddPrice', 'tpAddPhone', 'tpAddNote'].forEach(id => $(id).value = '');
+      addForm(false); chips(); render(false); $('tpCount').textContent = 'Спасибо! Место добавлено, его видят все.';
+    } catch (e) { msg.textContent = e.message === 'links' ? 'Без ссылок на сайты, пожалуйста.' : e.message === 'too many' ? 'Сегодня с этого браузера добавлено много мест, попробуйте завтра.' : 'Не получилось отправить, попробуйте ещё раз.'; }
+    $('tpAddSend').disabled = false;
+  }
+  async function vote(box, ok) {
+    const id = +box.dataset.place; box.querySelectorAll('button').forEach(b => b.disabled = true);
+    try { const j = await placePost('/places/' + id + '/vote', { ok }); const p = j.place, i = data.stops.findIndex(s => s.user && s.user.id === id);
+      if (i >= 0 && p) { data.stops[i].user = { id: p.id, yes: p.yes, no: p.no, at: p.at }; if (p.no >= 2 && p.no > p.yes) { layer.removeLayer(markers[i]); data.stops.splice(i, 1); markers.splice(i, 1); } }
+      map.closePopup(); render(false); }
+    catch (e) { box.querySelectorAll('button').forEach(b => b.disabled = false); }
   }
 
   function init() {
@@ -356,14 +449,26 @@
       <div class="tp-bar"><div class="tp-chips" id="tpKinds"></div>
         <input type="search" id="tpSearch" class="tp-search" placeholder="Поиск: город, трасса, название" aria-label="Поиск TIR парковки">
         <button type="button" class="tp-btn" id="tpNear">Ближайшие ко мне</button>
-        <button type="button" class="tp-btn ghost" id="tpBansBtn">⛔ Запреты и перекрытия</button></div>
+        <button type="button" class="tp-btn ghost" id="tpBansBtn">⛔ Запреты и перекрытия</button>
+        <button type="button" class="tp-btn ghost" id="tpAddBtn">+ Добавить место</button></div>
+      <div id="tpAddBox" class="tp-route" hidden>
+        <b>Новое место на карте</b>
+        <div class="tp-sub">Знаете стоянку, мастерскую или шиномонтаж для грузовиков, которых нет на карте? Добавьте — место сразу увидят все, водители подтвердят его или отметят, что его нет.</div>
+        <div class="tp-add-grid">
+          <label class="tp-check">Что это <select id="tpAddKind"><option value="park">TIR стоянка</option><option value="repair">Мастерская для грузовиков</option><option value="tyre">Шиномонтаж для грузовиков</option><option value="parts">Запчасти, аккумуляторы</option><option value="help">Помощь на дороге, эвакуатор</option></select></label>
+          <label class="tp-check">Название <input type="text" id="tpAddName" maxlength="80" class="tp-search" placeholder="например, Truck Service Ани"></label>
+          <label class="tp-check" id="tpAddPriceL">Цена за ночь <input type="text" id="tpAddPrice" maxlength="40" class="tp-search" placeholder="например, 20 €"></label>
+          <label class="tp-check" id="tpAddPhoneL" hidden>Телефон <input type="tel" id="tpAddPhone" maxlength="30" class="tp-search"></label>
+          <label class="tp-check tp-add-note">Что есть, как заехать <input type="text" id="tpAddNote" maxlength="300" class="tp-search"></label></div>
+        <div class="tp-sub" id="tpAddWhere"></div>
+        <div class="tp-bar"><button type="button" class="tp-btn" id="tpAddSend">Добавить</button><button type="button" class="tp-btn ghost" id="tpAddCancel">Отмена</button><span class="tp-sub" id="tpAddMsg"></span></div></div>
       <div id="tpBansBox" hidden></div>
       <div class="tp-trucks" id="tpTrucks"><span class="tp-sub">Мои машины: загружаю…</span></div>
       <div id="tpMap"></div>
       <div class="tp-sub" id="tpCount">Загружаю TIR парковки…</div>
       <div class="tp-list" id="tpList"></div>
       <div class="tp-sub" id="tpUpdated"></div>
-      <div class="tp-sub">Карта и поиск городов: © участники OpenStreetMap. Площадки на трассах: Autobahn GmbH (открытые данные, Германия) и © участники OpenStreetMap (ODbL). Стоянки DKV: DKV Maps. Безопасные стоянки: список LKW WALTER для перевозчиков. Стоянки TRAVIS: карта yourtravis.com. Охраняемые стоянки Bosch: портал Bosch Secure Truck Parking. Запреты движения: правила стран (js/bans.js); перекрытия автобанов Германии — Autobahn GmbH, в реальном времени. Путь строится автоматически для грузовика (Valhalla, при сбое — OSRM для легковой), это не замена грузовому навигатору: ограничения по весу и высоте проверяйте отдельно.</div></section>`;
+      <div class="tp-sub">Карта и поиск городов: © участники OpenStreetMap. Площадки на трассах: Autobahn GmbH (открытые данные, Германия) и © участники OpenStreetMap (ODbL). Стоянки DKV: DKV Maps. Безопасные стоянки: список LKW WALTER для перевозчиков. Стоянки TRAVIS: карта yourtravis.com. Охраняемые стоянки Bosch: портал Bosch Secure Truck Parking. Мастерские, шиномонтаж, запчасти и помощь на дороге: © участники OpenStreetMap (ODbL) и места, найденные в интернете. Места «добавили люди» — от водителей и перевозчиков, без проверки. Запреты движения: правила стран (js/bans.js); перекрытия автобанов Германии — Autobahn GmbH, в реальном времени. Путь строится автоматически для грузовика (Valhalla, при сбое — OSRM для легковой), это не замена грузовому навигатору: ограничения по весу и высоте проверяйте отдельно.</div></section>`;
     const st = document.createElement('style');
     st.textContent = `
       #tpCard { background: #fff; border: 1px solid #E4E7EA; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
@@ -387,7 +492,11 @@
       #tpMap { height: 520px; border: 1px solid #E4E7EA; border-radius: 8px; }
       .tp-sub { font-size: 12.5px; color: #5B6670; }
       .tp-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
-      .tp-dot.price, .tp-pin.price { background: #C27A00; } .tp-dot.none, .tp-pin.none { background: #8A949C; } .tp-dot.free, .tp-pin.free { background: #1B8A4C; } .tp-dot.rest { background: #4F6D8A; width: 8px; height: 8px; } .tp-dot.dkv { background: #D4561C; width: 8px; height: 8px; } .tp-dot.safe { background: #6A3FA0; } .tp-dot.travis { background: #0E8C8C; width: 8px; height: 8px; } .tp-dot.bosch { background: #C0392B; }
+      .tp-dot.price, .tp-pin.price { background: #C27A00; } .tp-dot.none, .tp-pin.none { background: #8A949C; } .tp-dot.free, .tp-pin.free { background: #1B8A4C; } .tp-dot.rest { background: #4F6D8A; width: 8px; height: 8px; } .tp-dot.dkv { background: #D4561C; width: 8px; height: 8px; } .tp-dot.safe { background: #6A3FA0; } .tp-dot.travis { background: #0E8C8C; width: 8px; height: 8px; } .tp-dot.bosch { background: #C0392B; } .tp-dot.repair { background: #4A5568; border-radius: 2px; } .tp-dot.tyre { background: #8B5E34; border-radius: 2px; } .tp-dot.parts { background: #2F6B3A; border-radius: 2px; } .tp-dot.help { background: #D35400; border-radius: 2px; }
+      .tp-open { font-size: 12.5px; font-weight: 700; } .tp-open.on { color: #1B8A4C; } .tp-open.off { color: #C0392B; } .tp-dot.user { background: #C2185B; }
+      .tp-add-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; } .tp-add-grid .tp-check { flex-direction: column; align-items: stretch; gap: 3px; } .tp-add-grid select { height: 32px; } .tp-add-note { grid-column: 1 / -1; }
+      .tp-add-grid [hidden] { display: none; } .tp-btn.on { background: #146C72; color: #fff; }
+      .tp-vote { display: flex; gap: 6px; margin-top: 4px; } .tp-vote .tp-btn { height: 28px; padding: 0 10px; font-size: 12.5px; }
       .tp-pin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
       .tp-list { border: 1px solid #E4E7EA; border-radius: 8px; max-height: 560px; overflow-y: auto; } .tp-list:empty { display: none; }
       .tp-row { display: grid; grid-template-columns: 12px minmax(0,1fr) minmax(0,240px); gap: 12px; align-items: start; padding: 10px 12px; border-top: 1px solid #EEF0F2; cursor: pointer; }
@@ -424,6 +533,12 @@
     let t = null; $('tpSearch').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { f.q = e.target.value; render(true); }, 200); });
     $('tpNear').addEventListener('click', locate);
     $('tpBansBtn').addEventListener('click', e => { if (map && window.TPBANS) TPBANS.toggle(e.currentTarget); });
+    $('tpAddBtn').addEventListener('click', () => addForm($('tpAddBox').hidden));
+    $('tpAddCancel').addEventListener('click', () => addForm(false));
+    $('tpAddSend').addEventListener('click', addSend);
+    $('tpAddKind').addEventListener('change', e => { $('tpAddPriceL').hidden = e.target.value !== 'park'; $('tpAddPhoneL').hidden = e.target.value === 'park'; });
+    // «место есть / нет» в окошке на карте (окошко Leaflet не внутри tpMount)
+    document.addEventListener('click', e => { const b = e.target.closest('.tp-vote [data-ok]'); if (b) vote(b.parentElement, b.dataset.ok === '1'); });
     { const d = new Date(Date.now() + 3600e3); d.setMinutes(0, 0, 0); $('tpDepart').value = new Date(d - d.getTimezoneOffset() * 60e3).toISOString().slice(0, 16); }
     window.addEventListener('gl-tab', e => { if (e.detail === 'tp') show(); else truckActive = false; });
     if (!mount.hidden) show();

@@ -1,5 +1,5 @@
 // GL Logistics — refresh of truck-parking sources for the «TIR парковки» map layers.
-// usage: node tools/parking/fetch.js [de] [osm] [dkv] [travis] [lkw] [fr] [sistrans] [kamo] [countries]   (no args = all)
+// usage: node tools/parking/fetch.js [de] [osm] [dkv] [travis] [lkw] [fr] [sistrans] [kamo] [countries] [workshops]   (no args = all)
 // OSM_CC=RU,BY node tools/parking/fetch.js osm   — only these countries
 // Writes raw source files into tools/parking/cache/. Each source is independent: a failure is logged and the
 // previous cache file is kept, so build-rest.js always has something to build from.
@@ -63,6 +63,54 @@ async function osm() {
       else { save('osm_' + cc + '.json', e); out[cc] = e.length; }
     }
     await sleep(3000);
+  }
+  return out;
+}
+
+// OpenStreetMap: truck workshops (repair, tyres, dealer service), truck parts and battery shops, towing / roadside help, per country, for the «Мастерские» layer (owner's ask 2026-12-21)
+// WS_CC=AM,GE node tools/parking/fetch.js workshops   — only these countries
+const WS_CC = ['TR', 'BG', 'RO', 'HU', 'SK', 'CZ', 'PL', 'DE', 'AT', 'SI', 'HR', 'IT', 'FR', 'ES', 'PT', 'GR', 'NL', 'BE', 'LU', 'DK', 'SE', 'LT', 'LV', 'EE',
+  'RU', 'BY', 'KZ', 'GE', 'AM', 'AZ'];
+async function workshops() {
+  const SERVERS = ['https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+  const LIST = process.env.WS_CC ? process.env.WS_CC.split(',') : WS_CC;
+  const TILES = { RU: [[41, 19, 56, 45], [56, 19, 70, 45], [41, 45, 56, 70], [56, 45, 75, 70], [41, 70, 78, 110], [41, 110, 78, 180]] };
+  const oldF = path.join(CACHE, 'osm_workshops.json');
+  const prev = fs.existsSync(oldF) ? JSON.parse(fs.readFileSync(oldF, 'utf8')) : {};
+  const out = {}, res = { ...prev };
+  // the truck word in the name, in the languages of the countries above
+  const TRUCK = 'truck|lkw|nutzfahrzeug|tir|tır|kamyon|грузов|камаз|ciężar|ciezar|camion|vrachtwagen|kamion|nákladn|teherautó|kravtransport|sunkvež|kravas|veoauto|lastbil|φορτηγ|բեռնատ|სატვირთ|yük';
+  for (const cc of LIST) {
+    const got = new Map(); let ok = true;
+    for (const tile of TILES[cc] || [null]) {
+      const f = tile ? `(area.a)(${tile.join(',')})` : '(area.a)';
+      const q = `[out:json][timeout:250];area["ISO3166-1"="${cc}"][admin_level=2]->.a;(` +
+        `nwr["shop"="truck_repair"]${f};nwr["shop"="truck"]${f};` +
+        `nwr["shop"~"^(car_repair|tyres)$"]["hgv"~"^(yes|designated)$"]${f};` +
+        `nwr["shop"~"^(car_repair|tyres)$"]["service:vehicle:truck_repair"="yes"]${f};` +
+        `nwr["shop"~"^(car_repair|tyres)$"]["service:vehicle:hgv"="yes"]${f};` +
+        `nwr["shop"~"^(car_repair|tyres|car_parts)$"]["name"~"${TRUCK}",i]${f};` +
+        `nwr["shop"="car_parts"]["hgv"~"^(yes|designated)$"]${f};nwr["shop"="batteries"]${f};` +
+        `nwr["service:vehicle:towing"="yes"]${f};nwr["shop"="car_repair"]["service:vehicle:breakdown_service"="yes"]${f};nwr["amenity"="vehicle_recovery"]${f};` +
+        `);out center tags;`;
+      let done = false;
+      for (let t = 0; t < 6 && !done; t++) {
+        try {
+          const r = await fetch(SERVERS[t % SERVERS.length], { method: 'POST', headers: { ...UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(280000) });
+          const txt = await r.text();
+          if (r.ok && txt.trim().startsWith('{')) { for (const e of JSON.parse(txt).elements || []) got.set(e.type + e.id, e); done = true; break; }
+          log('workshops', cc, 'HTTP', r.status);
+        } catch (e) { log('workshops', cc, e.message); }
+        await sleep(15000);
+      }
+      if (!done) { ok = false; break; }
+      await sleep(2000);
+    }
+    if (!ok) { out[cc] = 'failed (old list kept)'; continue; }
+    const list = [...got.values()];
+    if (!list.length && (prev[cc] || []).length) { out[cc] = 'empty answer, old list kept'; continue; }
+    res[cc] = list; out[cc] = list.length;
+    save('osm_workshops.json', res);   // after every country, so a later failure keeps what is done
   }
   return out;
 }
@@ -203,7 +251,7 @@ async function countries() {
 }
 
 (async () => {
-  const steps = { countries, de, osm, dkv, travis, lkw, fr, sistrans, kamo };
+  const steps = { countries, de, osm, dkv, travis, lkw, fr, sistrans, kamo, workshops };
   const want = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(steps);
   const report = {};
   for (const k of want) {

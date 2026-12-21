@@ -1,0 +1,241 @@
+{
+ "about": "Places found by hand or by the daily web search (drivers' chats, forums, Google Maps listings, social pages). Same short keys as workshops.json; q = address for geocode-seed.js; s = where it was found; ok = checked by the owner or a driver; added = date.",
+ "items": [
+  {
+   "n": "Феникс-Бдин Транс (Carrier Transicold)",
+   "c": "Болгария",
+   "w": "Видин, ул. Редута",
+   "q": "улица Редута, Видин, Bulgaria",
+   "a": 43.99376,
+   "o": 22.85925,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair"
+   ],
+   "ph": "+359 87 897 6736",
+   "s": "https://maps.app.goo.gl/dziBJYMnjkPo5q6KA",
+   "ok": 1,
+   "added": "2026-12-21",
+   "note": "Owner's driver: they took the reefer (battery or alternator) on 2026-12-21, WhatsApp."
+  },
+  {
+   "n": "Truck service and assistance",
+   "c": "Болгария",
+   "w": "Новоселци (Видин), ул. Първа, у TIR Parking Elit",
+   "a": 43.98549,
+   "o": 22.829,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+359 89 767 4408",
+   "added": "2026-12-21",
+   "note": "Driver's chat 2026-12-21: at TIR Parking Elit, 9:00-18:00 on a Monday, English spoken. Point = driver's GPS at the park."
+  },
+  {
+   "n": "TRUCK & TRAILER SERVICE 24/7",
+   "c": "Болгария",
+   "w": "Видин",
+   "q": "Vidin, Bulgaria",
+   "a": 43.98572,
+   "o": 22.87722,
+   "k": "help",
+   "sv": [
+    "repair",
+    "tow",
+    "24"
+   ],
+   "ph": "+359 88 835 4212",
+   "added": "2026-12-21",
+   "note": "Driver's chat 2026-12-21. Mobile service, point = town."
+  },
+  {
+   "n": "Пътна помощ Видин – БАРС Assistance",
+   "c": "Болгария",
+   "w": "Видин",
+   "q": "Vidin, Bulgaria",
+   "a": 43.98572,
+   "o": 22.87722,
+   "k": "help",
+   "sv": [
+    "tow",
+    "24"
+   ],
+   "ph": "+359 88 897 4275",
+   "added": "2026-12-21",
+   "note": "Driver's chat 2026-12-21. Point = town."
+  },
+  {
+   "n": "Пътна помощ Видин ДМ АУТО",
+   "c": "Болгария",
+   "w": "Видин",
+   "q": "Vidin, Bulgaria",
+   "a": 43.98572,
+   "o": 22.87722,
+   "k": "help",
+   "sv": [
+    "tow",
+    "24"
+   ],
+   "ph": "+359 89 428 2393",
+   "added": "2026-12-21",
+   "note": "Driver's chat 2026-12-21. Point = town."
+  },
+  {
+   "n": "Акумулатори Видин",
+   "c": "Болгария",
+   "w": "Видин, ул. Цар Иван Асен II 8",
+   "q": "Цар Иван Асен II 8, Видин, Bulgaria",
+   "a": 43.98579,
+   "o": 22.86737,
+   "k": "parts",
+   "sv": [
+    "battery"
+   ],
+   "ph": "+359 88 971 5610",
+   "added": "2026-12-21",
+   "note": "Driver's chat 2026-12-21: open 8:30-17:30 on a Monday."
+  },
+  {
+   "n": "Tractari Lugoj",
+   "c": "Румыния",
+   "w": "Лугож, Strada Poalele Viilor 36",
+   "q": "Strada Poalele Viilor 36, Lugoj, Romania",
+   "a": 45.7067,
+   "o": 21.91447,
+   "k": "help",
+   "sv": [
+    "tow",
+    "repair",
+    "24"
+   ],
+   "ph": "+40 766 633 400",
+   "added": "2026-12-21",
+   "note": "Driver's chat 2026-12-21: towing + mobile repair, around the clock."
+  },
+  {
+   "n": "Gatu Amarel S.R.L.",
+   "c": "Румыния",
+   "w": "Лугож",
+   "q": "Lugoj, Romania",
+   "a": 45.68625,
+   "o": 21.90632,
+   "k": "tyre",
+   "sv": [
+    "tyre",
+    "repair",
+    "24"
+   ],
+   "ph": "+40 729 880 610",
+   "added": "2026-12-21",
+   "note": "Driver's chat 2026-12-21: tyre service, around the clock, ~1.5 km from the DN6 truck stop. Point = town until found exactly."
+  },
+  {
+   "n": "Tractari Auto Non Stop",
+   "c": "Румыния",
+   "w": "Фэджет",
+   "q": "Făget, Timiș, Romania",
+   "a": 45.8558,
+   "o": 22.17689,
+   "k": "help",
+   "sv": [
+    "tow",
+    "24"
+   ],
+   "ph": "+40 731 983 344",
+   "added": "2026-12-21",
+   "note": "Driver's chat 2026-12-21. Point = town."
+  },
+  {
+   "n": "Service Camioane Mobil",
+   "c": "Румыния",
+   "w": "Гирода (Тимишоара)",
+   "q": "Ghiroda, Timiș, Romania",
+   "a": 45.76819,
+   "o": 21.30168,
+   "k": "help",
+   "sv": [
+    "repair",
+    "24"
+   ],
+   "ph": "+40 742 778 137",
+   "added": "2026-12-21",
+   "note": "Driver's chat 2026-12-21: mobile truck repair. Point = village."
+  },
+  {
+   "n": "BADAVIS SRL",
+   "c": "Румыния",
+   "w": "Тимишоара",
+   "q": "Timișoara, Romania",
+   "a": 45.75384,
+   "o": 21.22575,
+   "k": "parts",
+   "sv": [],
+   "ph": "+40 723 749 088",
+   "added": "2026-12-21",
+   "note": "Driver's chat 2026-12-21: truck parts, open on a Sunday 6:00-23:00. Point = town until found exactly."
+  },
+  {
+   "n": "Truck Shop Miltech Arad Vest",
+   "c": "Румыния",
+   "w": "Арад, DN7",
+   "q": "Arad, Romania",
+   "a": 46.17538,
+   "o": 21.31963,
+   "k": "parts",
+   "sv": [],
+   "ph": "+40 785 257 388",
+   "added": "2026-12-21",
+   "note": "Driver's chat 2026-12-21: truck parts, Sunday 11:00-22:00. Point = town until found exactly."
+  },
+  {
+   "n": "Auto Ioja Service Non Stop",
+   "c": "Румыния",
+   "w": "Тимишоара",
+   "q": "Timișoara, Romania",
+   "a": 45.75384,
+   "o": 21.22575,
+   "k": "help",
+   "sv": [
+    "repair",
+    "24"
+   ],
+   "ph": "+40 723 041 152",
+   "added": "2026-12-21",
+   "note": "Driver's chat 2026-12-21. Point = town."
+  },
+  {
+   "n": "Tractari VLC",
+   "c": "Румыния",
+   "w": "Тимишоара",
+   "q": "Timișoara, Romania",
+   "a": 45.75384,
+   "o": 21.22575,
+   "k": "help",
+   "sv": [
+    "tow",
+    "24"
+   ],
+   "ph": "+40 763 070 901",
+   "added": "2026-12-21",
+   "note": "Driver's chat 2026-12-21. Point = town."
+  },
+  {
+   "n": "Nda Service Auto",
+   "c": "Румыния",
+   "w": "Арад",
+   "q": "Arad, Romania",
+   "a": 46.17538,
+   "o": 21.31963,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "24"
+   ],
+   "ph": "+40 785 622 809",
+   "added": "2026-12-21",
+   "note": "Driver's chat 2026-12-21: helped at midnight on a Sunday. Point = town until found exactly."
+  }
+ ]
+}
