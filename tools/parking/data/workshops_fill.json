@@ -1,4 +1,374 @@
 {
- "about": "Phones and opening hours found on the web for OSM places in workshops.json that had none (key = OSM id from the u field). s = where it was found, added = date.",
- "items": {}
+ "about": "Phones and opening hours found on the web for OSM places in workshops.json that had none (key = OSM id from the u field). s = where it was found, added = date. notFound = searched, no reliable number (id: date), try again after 30 days.",
+ "items": {
+  "n3702236956": {
+   "ph": "+359 32 909 990",
+   "s": "https://agri-m.bg/contact-2/",
+   "added": "2026-12-22"
+  },
+  "n12046278338": {
+   "ph": "+359 88 771 0702",
+   "s": "https://whoiswho.logistika.bg/firms/volvo-trucks-bulgaria-service-centre-sofia-east",
+   "added": "2026-12-22"
+  },
+  "w522967719": {
+   "ph": "+359 82 520 649",
+   "h": "Mo-Fr 08:00-17:00",
+   "s": "https://www.scania.com/bg/bg/home/admin/misc/dealer/dealer-details.html?dealer=ca7d2498-5740-439f-b38b-a2512e45f3e9",
+   "added": "2026-12-22"
+  },
+  "w983844888": {
+   "ph": "+359 56 806 855",
+   "s": "https://www.eltrakbulgaria.com/kontakti/burgas/",
+   "added": "2026-12-22"
+  },
+  "n11042875735": {
+   "ph": "+40 21 529 97 30",
+   "s": "https://www.volvotrucks.ro/ro-ro/dealer-locator/centre-service/Brasov.html",
+   "added": "2026-12-22"
+  },
+  "n13286920336": {
+   "ph": "+40 723 693 126",
+   "s": "https://www.volvotrucks.ro/ro-ro/contact-us.html",
+   "added": "2026-12-22"
+  },
+  "n13338766347": {
+   "ph": "+40 21 529 97 60",
+   "s": "https://www.renault-trucks.ro/l/localizatorul-retea",
+   "added": "2026-12-22"
+  },
+  "w225437715": {
+   "ph": "+40 745 340 667",
+   "s": "https://www.aicservicenetwork.ro/pag/iveco-service-autorizat-camioane",
+   "added": "2026-12-22"
+  },
+  "w303982648": {
+   "ph": "+40 740 249 150",
+   "h": "Mo-Fr 09:00-17:00",
+   "s": "https://www.truck1-us.com/dealers/cefintrucks",
+   "added": "2026-12-22"
+  },
+  "w347276145": {
+   "ph": "+40 269 550 031",
+   "h": "Mo-Fr 07:00-18:00",
+   "s": "https://talmaciu.cylex.ro/firma/scania+sibiu-1346049.html",
+   "added": "2026-12-22"
+  },
+  "w459978993": {
+   "ph": "+40 740 148 148",
+   "h": "Mo-Fr 08:30-17:00; Sa 08:30-13:00",
+   "s": "https://www.volvotrucks.ro/ro-ro/dealer-locator/centre-service/Bacau.html",
+   "added": "2026-12-22"
+  },
+  "w1283821098": {
+   "ph": "+40 758 883 355",
+   "h": "Mo-Fr 08:00-17:00",
+   "s": "https://www.man.ro/contact",
+   "added": "2026-12-22"
+  },
+  "n3439443509": {
+   "ph": "+36 76 505 600",
+   "h": "Mo-Fr 07:00-16:30",
+   "s": "https://szalayautohaz.hu/oldal/kapcsolat",
+   "added": "2026-12-22"
+  },
+  "w377707684": {
+   "ph": "+36 30 190 0000",
+   "s": "https://garvisor.com/autoszerviz/szigetszentmiklos/camion-express/03e101c6-31be-403a-8daa-a906e1ab5b66",
+   "added": "2026-12-22"
+  },
+  "n12686645101": {
+   "ph": "+36 72 539 539",
+   "h": "Mo-Fr 07:30-16:30",
+   "s": "https://www.pappas.hu/pappas-auto/telephelyek/Pappas-Auto-Pecs~l3666",
+   "added": "2026-12-22"
+  },
+  "w1185665727": {
+   "ph": "+36 30 655 3422",
+   "s": "https://www.nyitvatartas24.hu/uzlet/Mikep%25C3%25A9rcs-Sz%25C5%2591ke%2520Truck%2520Kft-584595S.html",
+   "added": "2026-12-22"
+  },
+  "w1503939110": {
+   "ph": "+36 66 449 736",
+   "h": "Mo-Fr 08:00-17:00",
+   "s": "https://hu.near-place.com/first-stop-csaba-gumiszerviz-kft-bekescsaba-szarvasi-ut-14",
+   "added": "2026-12-22"
+  },
+  "w284557706": {
+   "ph": "+36 33 503 900",
+   "h": "Mo-Fr 08:00-16:00",
+   "s": "https://www.piszketire.hu/kapcsolat/",
+   "added": "2026-12-22"
+  },
+  "w61385515": {
+   "ph": "+421 2 4598 1123",
+   "h": "Mo-Fr 07:00-19:00; Sa 07:00-15:00",
+   "s": "https://dafdilan.sk/servis/",
+   "added": "2026-12-22"
+  },
+  "w318993092": {
+   "ph": "+421 910 561 748",
+   "h": "Mo-Fr 07:00-22:00; Sa 07:00-14:00",
+   "s": "https://www.man.eu/sk/sk/o-nas/spolocnost/servisna-siet/man-presov.html",
+   "added": "2026-12-22"
+  },
+  "w746231635": {
+   "ph": "+421 35 643 2083",
+   "h": "Mo-Sa 07:30-16:00",
+   "s": "https://camionservice.sk/kontakt/",
+   "added": "2026-12-22"
+  },
+  "n2374933387": {
+   "ph": "+421 45 321 4766",
+   "h": "Mo-Sa 07:30-20:00",
+   "s": "https://www.volvotrucks.sk/sk-sk/tools/dealer-locator/zvolen.html",
+   "added": "2026-12-22"
+  },
+  "n11751515292": {
+   "ph": "+421 41 500 5367",
+   "s": "https://truckcentrum.webnode.sk/kontakt/",
+   "added": "2026-12-22"
+  },
+  "n11114293980": {
+   "ph": "+421 917 482 952",
+   "s": "https://www.zoznam.sk/firma/3445063/AXUREAL-Puchov",
+   "added": "2026-12-22"
+  },
+  "n1200808640": {
+   "ph": "+48 71 327 66 00",
+   "h": "Mo-Fr 06:30-22:00; Sa 08:00-14:00",
+   "s": "https://www.uni-truck.eu/kontakt/wroclaw/serwis-iveco/",
+   "added": "2026-12-22"
+  },
+  "n6352008167": {
+   "ph": "+48 42 716 27 52",
+   "h": "Mo-Fr 08:00-16:00; Sa 08:00-13:00",
+   "s": "https://www.uni-truck.eu/kontakt/zgierz-kolo-lodzi/",
+   "added": "2026-12-22"
+  },
+  "n1528079735": {
+   "ph": "+48 32 296 09 09",
+   "s": "https://wyszukiwarka-man.pl/placowka/man-truck-bus-center-czeladz",
+   "added": "2026-12-22"
+  },
+  "n1913250596": {
+   "ph": "+48 62 764 92 33",
+   "h": "Mo-Th 07:00-21:00; Fr 07:00-20:00; Sa 07:00-15:00",
+   "s": "https://stw.iveco.pl/kontakt",
+   "added": "2026-12-22"
+  },
+  "n2371267971": {
+   "ph": "+48 62 762 00 02",
+   "h": "Mo-Fr 07:00-22:00; Sa 08:00-13:00",
+   "s": "https://www.renault-trucks.pl/dealer/polsad-sp-z-o-o-o-fabianow-fabianow-2805-305196",
+   "added": "2026-12-22"
+  },
+  "n3054470348": {
+   "ph": "+48 85 718 11 81",
+   "h": "Mo 08:00-20:00; Tu-Fr 08:00-22:00; Sa 08:00-16:00",
+   "s": "https://mapa.targeo.pl/volvo-trucks-jezewo-stare-jezewo-stare-5-16-080-jezewo-stare~4441220/volvo-trucks-dealer-serwis/adres",
+   "added": "2026-12-22"
+  },
+  "n3134695173": {
+   "ph": "+48 61 222 46 88",
+   "s": "https://manzerniki.pl/kontakt",
+   "added": "2026-12-22"
+  },
+  "n4100650492": {
+   "ph": "+48 91 443 95 06",
+   "s": "https://dealers.daf.com/pl-pl/dealers/pl/49049-dbk-sp-z-oo-szczecin",
+   "added": "2026-12-22"
+  },
+  "n4553129931": {
+   "ph": "+48 22 631 48 50",
+   "h": "Mo-Fr 08:00-17:00; Sa 09:00-13:00",
+   "s": "https://www.cylex-polska.pl/firmy/trans-hurt-truck--ewa-szulczyk-11356227.html",
+   "added": "2026-12-22"
+  },
+  "n4690397089": {
+   "ph": "+48 510 100 845",
+   "h": "Mo-Fr 07:30-17:00; Sa 07:30-14:00",
+   "s": "https://autogratis.pl/rhema-truck",
+   "added": "2026-12-22"
+  },
+  "n5003397120": {
+   "ph": "+48 33 472 25 00",
+   "h": "Mo-Fr 06:00-22:00; Sa 06:00-14:00",
+   "s": "https://www.scania.com/pl/pl/home/admin/misc/dealer/dealer-details.html?dealer=ea2958aa-7fdf-455a-9454-af8cb2025ebc",
+   "added": "2026-12-22"
+  },
+  "n5672415224": {
+   "ph": "+48 608 810 813",
+   "s": "https://znajdzmechanika.pl/warsztat/serwis-opon-tomasz-precz",
+   "added": "2026-12-22"
+  },
+  "n5860247077": {
+   "ph": "+48 22 664 93 90",
+   "s": "https://www.krs-online.com.pl/firma/1341849-reskor-naprawa-regeneracja-oraz-serwis-resorow",
+   "added": "2026-12-22"
+  },
+  "n8429551056": {
+   "ph": "+48 95 788 13 88",
+   "h": "Mo-Fr 07:00-23:00; Sa 07:00-15:00",
+   "s": "https://dealers.daf.com/pl-pl/dealers/pl/49071-esa-trucks-polska-sp-z-oo-swiecko",
+   "added": "2026-12-22"
+  },
+  "n8527508160": {
+   "ph": "+48 25 787 30 82",
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-13:00",
+   "s": "https://autos.com.pl/pl/kontakt/sklep/sokolow-podlaski",
+   "added": "2026-12-22"
+  },
+  "n8626574326": {
+   "ph": "+48 16 627 11 65",
+   "h": "Mo-Fr 07:00-17:00; Sa 08:00-14:00",
+   "s": "https://autos.com.pl/pl/kontakt/sklep/jaroslaw",
+   "added": "2026-12-22"
+  },
+  "n9433654888": {
+   "ph": "+48 732 640 528",
+   "h": "Mo-Fr 08:00-21:00; Sa 08:00-14:00",
+   "s": "https://www.cylex-polska.pl/firmy/kruczek-trucks---serwis-tir-mobilny-serwis-tir-14186473.html",
+   "added": "2026-12-22"
+  },
+  "n9603704897": {
+   "ph": "+48 81 475 75 40",
+   "h": "Mo-Fr 07:00-22:00; Sa 07:00-15:00",
+   "s": "https://grupadbk.com/contact/dbk-truck-center-lublin/",
+   "added": "2026-12-22"
+  },
+  "n1905981676": {
+   "ph": "+370 41 545 662",
+   "s": "https://webshop.romasta.lt/kontaktai",
+   "added": "2026-12-22"
+  },
+  "n5601793725": {
+   "ph": "+370 640 17269",
+   "s": "https://romasta.lt/sunkiojo-transporto-serviso-paslaugos/en",
+   "added": "2026-12-22"
+  },
+  "n5733258502": {
+   "ph": "+370 688 12658",
+   "s": "https://romasta.lt/sunkiojo-transporto-serviso-paslaugos/en",
+   "added": "2026-12-22"
+  },
+  "w116037511": {
+   "ph": "+370 415 02124",
+   "s": "https://romasta.lt/sunkiojo-transporto-serviso-paslaugos/en",
+   "added": "2026-12-22"
+  },
+  "w81555380": {
+   "ph": "+370 5 268 5505",
+   "h": "Mo-Fr 06:30-22:00; Sa-Su 09:00-17:00",
+   "s": "https://www.scania.com/lt/lt/home/contact-us.html",
+   "added": "2026-12-22"
+  },
+  "w1498227584": {
+   "ph": "+370 37 488 426",
+   "h": "Mo-Fr 07:00-22:00; Sa 09:00-17:00",
+   "s": "https://www.scania.com/lt/lt/home/contact-us.html",
+   "added": "2026-12-22"
+  },
+  "w265071842": {
+   "ph": "+370 5 230 6193",
+   "h": "Mo-Fr 07:30-20:00; Sa 09:00-16:00; Su 09:00-15:00",
+   "s": "https://www.1551.lt/martonas-uab-sunkvezimiu-servisas-200059/",
+   "added": "2026-12-22"
+  },
+  "w299276308": {
+   "ph": "+370 682 22490",
+   "s": "https://www.auto.lt/paieska/sunkve%C5%BEimi%C5%B3+remontas/Utena",
+   "added": "2026-12-22"
+  },
+  "r4427351": {
+   "ph": "+370 5 210 6333",
+   "h": "Mo-Fr 07:30-22:00; Sa 07:30-15:00",
+   "s": "https://centrako.lt/en/contacts/",
+   "added": "2026-12-22"
+  },
+  "w108812032": {
+   "ph": "+370 41 502 251",
+   "h": "Mo-Sa 08:00-20:00",
+   "s": "https://www.skuba.lt/padalinys-57/kontaktai/padaliniai-lietuvoje/skuba-siauliai/",
+   "added": "2026-12-22"
+  },
+  "n12553794199": {
+   "ph": "+371 27 020 839",
+   "s": "https://www.skuba.lv/branch-214/contacts/local-shops/skuba-beinasco-en/",
+   "added": "2026-12-22"
+  },
+  "n12676230889": {
+   "ph": "+371 25 601 585",
+   "s": "https://truckshop.lv/en/contact-us",
+   "added": "2026-12-22"
+  },
+  "n12246088644": {
+   "ph": "+371 28 604 000",
+   "s": "https://www.bnaautoparts.lv/contacts",
+   "added": "2026-12-22"
+  },
+  "w242746076": {
+   "ph": "+375 44 580 43 42",
+   "h": "Mo-Su 09:00-21:00",
+   "s": "https://beltrakcentr.by/kontaktyi/",
+   "added": "2026-12-22"
+  },
+  "n7532876858": {
+   "ph": "+90 536 302 61 39",
+   "s": "https://www.openstreetmap.org/node/7532876858",
+   "added": "2026-12-22"
+  },
+  "w1558294386": {
+   "ph": "+90 312 354 03 47",
+   "h": "Mo-Fr 08:30-18:00; Sa 08:30-12:30",
+   "s": "https://ozgozde.com.tr/iletisim/",
+   "added": "2026-12-22"
+  },
+  "w1149619304": {
+   "ph": "+90 326 626 15 15",
+   "s": "https://ovalitrucks.com.tr/",
+   "added": "2026-12-22"
+  },
+  "w169521982": {
+   "ph": "+7 771 840 32 59",
+   "h": "Mo-Fr 09:00-18:00; Sa 09:00-14:00",
+   "s": "https://aikos.kz/contacts/stores/45040/",
+   "added": "2026-12-22"
+  },
+  "w89656910": {
+   "ph": "+370 41 553 280",
+   "h": "Mo-Fr 08:00-18:00; Sa 08:00-17:00",
+   "s": "https://www.info.lt/imones/Volvo-Trucks-sunkve%C5%BEimi%C5%B3-centras-UAB-Volvo-Lietuva-%C5%A0iauli%C5%B3-padalinys/2086554",
+   "added": "2026-12-22"
+  }
+ },
+ "notFound": {
+  "n10131300146": "2026-12-22",
+  "n5542888012": "2026-12-22",
+  "n13530063858": "2026-12-22",
+  "n3721679081": "2026-12-22",
+  "n5285610238": "2026-12-22",
+  "w227356647": "2026-12-22",
+  "w709227914": "2026-12-22",
+  "n4940064913": "2026-12-22",
+  "n4962721758": "2026-12-22",
+  "n5762324052": "2026-12-22",
+  "n13673950969": "2026-12-22",
+  "w810629463": "2026-12-22",
+  "w354193072": "2026-12-22",
+  "w190467790": "2026-12-22",
+  "n3780952302": "2026-12-22",
+  "n4743669158": "2026-12-22",
+  "n5223331903": "2026-12-22",
+  "n476216314": "2026-12-22",
+  "n8553978153": "2026-12-22",
+  "n11172695850": "2026-12-22",
+  "n4353552805": "2026-12-22",
+  "n497347705": "2026-12-22",
+  "n14400260495": "2026-12-22",
+  "n6285792820": "2026-12-22",
+  "w336058748": "2026-12-22",
+  "n13514742711": "2026-12-22",
+  "w69036133": "2026-12-22"
+ }
 }

@@ -236,6 +236,411 @@
    "ph": "+40 785 622 809",
    "added": "2026-12-21",
    "note": "Driver's chat 2026-12-21: helped at midnight on a Sunday. Point = town until found exactly."
+  },
+  {
+   "n": "Thermo King ASYA",
+   "c": "Турция",
+   "w": "Трабзон, Akoluk, Erzurum yolu 10. km",
+   "a": 40.91846,
+   "o": 39.70294,
+   "k": "repair",
+   "sv": [
+    "reefer"
+   ],
+   "ph": "+90 462 272 55 45",
+   "s": "https://www.thermoking.com.tr/yetkili-servis",
+   "added": "2026-12-22",
+   "note": "Official Thermo King service list. Point = village."
+  },
+  {
+   "n": "Thermo King ERÇAL",
+   "c": "Турция",
+   "w": "Самсун, Tekkeköy, Cumhuriyet sok. 1",
+   "a": 41.2135,
+   "o": 36.4578,
+   "k": "repair",
+   "sv": [
+    "reefer"
+   ],
+   "ph": "+90 362 256 36 66",
+   "s": "https://www.thermoking.com.tr/yetkili-servis",
+   "added": "2026-12-22",
+   "note": "Official Thermo King service list. Point = town."
+  },
+  {
+   "n": "Thermo King ÇARIKÇI",
+   "c": "Турция",
+   "w": "Гереде (Болу), Yunuslar köyü 33",
+   "a": 40.80933,
+   "o": 32.33229,
+   "k": "repair",
+   "sv": [
+    "reefer"
+   ],
+   "ph": "+90 374 327 11 38",
+   "s": "https://www.thermoking.com.tr/yetkili-servis",
+   "added": "2026-12-22",
+   "note": "Official Thermo King service list. Point = village."
+  },
+  {
+   "n": "Thermo King GÜNAY",
+   "c": "Турция",
+   "w": "Сакарья, Serdivan, Beşköprü, Servis sok. 7/101",
+   "a": 40.73768,
+   "o": 30.35613,
+   "k": "repair",
+   "sv": [
+    "reefer"
+   ],
+   "ph": "+90 533 154 78 28",
+   "s": "https://www.thermoking.com.tr/yetkili-servis",
+   "added": "2026-12-22",
+   "note": "Official Thermo King service list. Point = quarter."
+  },
+  {
+   "n": "Thermo King UCR",
+   "c": "Турция",
+   "w": "Стамбул, Esenyurt, Akçaburgaz, 1571. sok. 4",
+   "a": 41.07409,
+   "o": 28.6274,
+   "k": "repair",
+   "sv": [
+    "reefer"
+   ],
+   "ph": "+90 212 550 70 70",
+   "s": "https://www.thermoking.com.tr/yetkili-servis",
+   "added": "2026-12-22",
+   "note": "Official Thermo King service list. Point = quarter."
+  },
+  {
+   "n": "Thermo King HESKA",
+   "c": "Турция",
+   "w": "Анкара, Mamak, 19 Mayıs Bulvarı 20",
+   "a": 39.95184,
+   "o": 33.06287,
+   "k": "repair",
+   "sv": [
+    "reefer"
+   ],
+   "ph": "+90 312 486 00 73",
+   "s": "https://www.thermoking.com.tr/yetkili-servis",
+   "added": "2026-12-22",
+   "note": "Official Thermo King service list. Point = street."
+  },
+  {
+   "n": "Iveco Kılıçlar Otomotiv",
+   "c": "Турция",
+   "w": "Мерсин, Akdeniz, Çilek, 136. cadde 46",
+   "a": 36.83646,
+   "o": 34.67921,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair",
+    "tow",
+    "24"
+   ],
+   "ph": "+90 533 154 08 44",
+   "s": "https://kiliclariveco.com.tr/mersin-satis-servis/",
+   "added": "2026-12-22",
+   "note": "Dealer site: this number = 24/7 roadside help; service desk +90 533 736 54 08. Point = street."
+  },
+  {
+   "n": "Термо Про (Thermo King)",
+   "c": "Болгария",
+   "w": "Божуриште (София), ул. Летец Христо Арнаудов 6",
+   "a": 42.76374,
+   "o": 23.19676,
+   "k": "repair",
+   "sv": [
+    "reefer"
+   ],
+   "ph": "+359 2 442 7893",
+   "s": "http://www.thermoking-bg.com/contact.html",
+   "added": "2026-12-22",
+   "note": "Thermo King Bulgaria site, service phone. Point = town."
+  },
+  {
+   "n": "Renault Trucks Варна",
+   "c": "Болгария",
+   "w": "Варна, бул. Сливница 234",
+   "a": 43.23468,
+   "o": 27.85359,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "h": "Mo-Fr 07:00-19:30",
+   "ph": "+359 88 600 4004",
+   "s": "https://www.renault-trucks.bg/l/servizna-mrezha",
+   "added": "2026-12-22",
+   "note": "Official Renault Trucks service network."
+  },
+  {
+   "n": "Renault Trucks Велико Търново",
+   "c": "Болгария",
+   "w": "Килифарево, околовръстен път",
+   "a": 42.99322,
+   "o": 25.62113,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "h": "Mo-Fr 08:00-17:00",
+   "ph": "+359 88 790 2235",
+   "s": "https://www.renault-trucks.bg/l/servizna-mrezha",
+   "added": "2026-12-22",
+   "note": "Official Renault Trucks service network. Point = town."
+  },
+  {
+   "n": "Renault Trucks Пловдив",
+   "c": "Болгария",
+   "w": "Бенковски (Пловдив), ул. Волво",
+   "a": 42.20906,
+   "o": 24.65394,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "h": "Mo-Fr 08:00-20:00; Sa 08:00-17:00",
+   "ph": "+359 88 890 8331",
+   "s": "https://www.renault-trucks.bg/l/servizna-mrezha",
+   "added": "2026-12-22",
+   "note": "Official Renault Trucks service network. Point = village."
+  },
+  {
+   "n": "T&T King – Thermo King / Carrier",
+   "c": "Румыния",
+   "w": "Бухарест, Șoseaua Andronache 201 bis",
+   "a": 44.47735,
+   "o": 26.15722,
+   "k": "repair",
+   "sv": [
+    "reefer"
+   ],
+   "h": "Mo-Fr 09:00-17:00",
+   "ph": "+40 761 190 565",
+   "s": "https://www.ttking.ro/service/",
+   "added": "2026-12-22",
+   "note": "Own site; mobile help across Romania on request, same number."
+  },
+  {
+   "n": "MAN – MHS Truck Service Bacău",
+   "c": "Румыния",
+   "w": "Бакэу, Nicolae Bălcescu, DN2 (E85)",
+   "a": 46.47814,
+   "o": 26.91853,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "h": "Mo-Fr 08:00-17:00",
+   "ph": "+40 234 572 030",
+   "s": "https://www.man.ro/contact",
+   "added": "2026-12-22",
+   "note": "Official MAN Romania list; 24 h: +40 732 015 771. Point = village."
+  },
+  {
+   "n": "MAN – MHS Truck Service Brașov",
+   "c": "Румыния",
+   "w": "Брашов, Strada Ioan Clopoțel 2",
+   "a": 45.66126,
+   "o": 25.5365,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "h": "Mo-Fr 08:00-17:00",
+   "ph": "+40 268 475 800",
+   "s": "https://www.man.ro/contact",
+   "added": "2026-12-22",
+   "note": "Official MAN Romania list; 24 h: +40 733 009 595."
+  },
+  {
+   "n": "MAN – MHS Truck Service Cluj",
+   "c": "Румыния",
+   "w": "Клуж, Florești, Strada Barajului 1-3",
+   "a": 46.75196,
+   "o": 23.43939,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "h": "Mo-Fr 08:00-17:00",
+   "ph": "+40 264 333 900",
+   "s": "https://www.man.ro/contact",
+   "added": "2026-12-22",
+   "note": "Official MAN Romania list; 24 h: +40 723 801 034."
+  },
+  {
+   "n": "MAN – MHS Truck Service Constanța",
+   "c": "Румыния",
+   "w": "Констанца, Bulevardul I.C. Brătianu 250",
+   "a": 44.16873,
+   "o": 28.56187,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "h": "Mo-Fr 08:00-17:00",
+   "ph": "+40 241 878 707",
+   "s": "https://www.man.ro/contact",
+   "added": "2026-12-22",
+   "note": "Official MAN Romania list; 24 h: +40 730 016 665."
+  },
+  {
+   "n": "MAN – MHS Truck Service Sibiu",
+   "c": "Румыния",
+   "w": "Сибиу, Strada Salzburg 58",
+   "a": 45.80435,
+   "o": 24.07777,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "h": "Mo-Fr 08:00-17:00",
+   "ph": "+40 269 203 203",
+   "s": "https://www.man.ro/contact",
+   "added": "2026-12-22",
+   "note": "Official MAN Romania list; 24 h: +40 729 552 200."
+  },
+  {
+   "n": "Volvo Trucks Sibiu",
+   "c": "Румыния",
+   "w": "Сибиу, Strada Barcelona 8",
+   "a": 45.79955,
+   "o": 24.09077,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+40 21 207 92 84",
+   "s": "https://www.volvotrucks.ro/ro-ro/contact-us.html",
+   "added": "2026-12-22",
+   "note": "Official Volvo Trucks Romania list."
+  },
+  {
+   "n": "MAN – MHS Truck Service Timișoara",
+   "c": "Румыния",
+   "w": "Тимишоара, Ghiroda, Calea Lugojului 74",
+   "a": 45.77166,
+   "o": 21.29312,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "h": "Mo-Fr 08:00-18:00; Sa 09:00-14:00",
+   "ph": "+40 256 275 975",
+   "s": "https://www.man.ro/contact",
+   "added": "2026-12-22",
+   "note": "Official MAN Romania list; 24 h: +40 732 860 720."
+  },
+  {
+   "n": "Morris Truck Service",
+   "c": "Армения",
+   "w": "Ереван, ул. Арин-Берди 6/6",
+   "a": 40.12412,
+   "o": 44.51044,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Sa 10:00-19:00",
+   "ph": "+374 44 38 88 88",
+   "s": "https://www.spyur.am/en/companies/morris-truck-service-truck-service-center/53147/",
+   "added": "2026-12-22",
+   "note": "Spyur directory; electrics, diagnostics, body repair, truck parking."
+  },
+  {
+   "n": "Юг-Реф Сервис (Thermo King, Carrier)",
+   "c": "Казахстан",
+   "w": "Шымкент, мкр. Сауле, 275 квартал, 107, трасса A2",
+   "a": 42.28114,
+   "o": 69.57526,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair",
+    "tyre"
+   ],
+   "ph": "+7 701 945 64 55",
+   "s": "https://t-k.kz/",
+   "added": "2026-12-22",
+   "note": "Own site; also electrics, tyres. Point = quarter."
+  },
+  {
+   "n": "Iveco Uni-Truck Nadarzyn",
+   "c": "Польша",
+   "w": "Надажин (Варшава), Aleja Katowicka 70",
+   "a": 52.10102,
+   "o": 20.82184,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "h": "Mo-Fr 07:00-22:00; Sa 08:00-14:00",
+   "ph": "+48 22 739 84 40",
+   "s": "https://uni-truck.iveco.pl/strony/siec-serwisowa-uni-truck/278",
+   "added": "2026-12-22",
+   "note": "Official Uni-Truck service list."
+  },
+  {
+   "n": "Scania Šiauliai",
+   "c": "Литва",
+   "w": "Шяуляй, Aerouosto g. 2",
+   "a": 55.90831,
+   "o": 23.35819,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "h": "Mo-Fr 07:00-21:00; Sa 08:00-16:30",
+   "ph": "+370 41 550 160",
+   "s": "https://www.scania.com/lt/lt/home/contact-us.html",
+   "added": "2026-12-22",
+   "note": "Official Scania Lithuania list; assistance 24 h +370 5 208 0020."
+  },
+  {
+   "n": "ARV Service",
+   "c": "Литва",
+   "w": "Паневежис, Tinklų g. 25",
+   "a": 55.74376,
+   "o": 24.41506,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+370 695 55515",
+   "s": "https://romasta.lt/sunkiojo-transporto-serviso-paslaugos/en",
+   "added": "2026-12-22",
+   "note": "Romasta partner list of truck services."
   }
- ]
+ ],
+ "searched": {
+  "Трабзон": "2026-12-22",
+  "Самсун": "2026-12-22",
+  "Мерсин": "2026-12-22",
+  "Ереван": "2026-12-22",
+  "Тбилиси": "2026-12-22",
+  "Шымкент": "2026-12-22",
+  "София": "2026-12-22",
+  "Бухарест": "2026-12-22",
+  "Сибиу": "2026-12-22",
+  "Клуж": "2026-12-22",
+  "Брашов": "2026-12-22",
+  "Владикавказ": "2026-12-22",
+  "Минеральные Воды": "2026-12-22"
+ }
 }
