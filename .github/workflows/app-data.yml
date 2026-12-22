@@ -1,0 +1,34 @@
+# Per-country data for the drivers app (app-data/), made from truck-parking.json, rest-areas.json, workshops.json and i18n/.
+# Runs when those files change, after the Workshops workflow (its own push does not start other workflows) and once a day as a safety net.
+name: App data by country
+on:
+  push:
+    branches: [main]
+    paths: ["truck-parking.json", "rest-areas.json", "workshops.json", "i18n/parking-*.json", "tools/parking/split-app.js", ".github/workflows/app-data.yml"]
+  workflow_run:
+    workflows: ["Workshops"]
+    types: [completed]
+  schedule:
+    - cron: "20 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: app-data
+  cancel-in-progress: false
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/parking/split-app.js
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A app-data
+          git diff --cached --quiet || (git commit -m "Данные приложения по странам: $(date -u +%F)" && git pull --rebase && git push)
