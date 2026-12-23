@@ -1144,6 +1144,40 @@
    "s": "https://man-service.by/",
    "added": "2026-12-23",
    "note": "MAN service firm site"
+  },
+  {
+   "n": "TT-Truck Białystok (Volvo, Renault Trucks)",
+   "c": "Польша",
+   "w": "Поросли-Колония (Белосток), 12N",
+   "a": 53.1509,
+   "o": 23.0638,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo-Fr 07:00-22:00; Sa 07:00-15:00",
+   "ph": "+48 85 888 00 40",
+   "s": "https://tt-truck.pl/kontakt",
+   "added": "2026-12-23",
+   "note": "OSM w1016213255; in the seed because the Thermo King point in the same building hides OSM points nearby"
+  },
+  {
+   "n": "Scania Siedlce",
+   "c": "Польша",
+   "w": "Грензув (Седльце), Warszawska 45",
+   "a": 52.181,
+   "o": 22.1486,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo-Fr 08:00-20:00; Sa 07:00-15:00",
+   "ph": "+48 25 786 07 01",
+   "s": "https://www.scania.com/pl/pl/home/admin/misc/dealer/dealer-details.html?dealer=124f58c9-f053-4abc-9307-ef9f309b4256",
+   "added": "2026-12-23",
+   "note": "OSM n11700430934; in the seed because the EWT point at the same address hides OSM points nearby"
   }
  ],
  "searched": {
