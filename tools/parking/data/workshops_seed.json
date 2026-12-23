@@ -626,6 +626,524 @@
    "s": "https://romasta.lt/sunkiojo-transporto-serviso-paslaugos/en",
    "added": "2026-12-22",
    "note": "Romasta partner list of truck services."
+  },
+  {
+   "n": "Thermo King TT-TK Warszawa",
+   "c": "Польша",
+   "w": "Гжендзы (Варшава), Aleja Krakowska 36",
+   "q": "Aleja Krakowska 36, Grzędy, Poland",
+   "a": 52.01332,
+   "o": 20.85094,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair"
+   ],
+   "ph": "+48 22 208 14 00",
+   "s": "https://thermoking.com.pl/en/service-network/",
+   "added": "2026-12-23",
+   "note": "Official Thermo King dealer network page"
+  },
+  {
+   "n": "Thermo King TT-TK Lublin",
+   "c": "Польша",
+   "w": "Люблин, Chemiczna 11a",
+   "q": "Chemiczna 11, Lublin, Poland",
+   "a": 51.23724,
+   "o": 22.60629,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair"
+   ],
+   "ph": "+48 81 441 58 18",
+   "s": "https://thermoking.com.pl/en/service-network/",
+   "added": "2026-12-23",
+   "note": "Official Thermo King dealer network page; 24/7 emergency +48 607 121 229"
+  },
+  {
+   "n": "Thermo King TT-TK Siedlce",
+   "c": "Польша",
+   "w": "Грензув (Седльце), Przemysłowa 1",
+   "q": "Przemysłowa 1, Gręzów, Poland",
+   "a": 52.18009,
+   "o": 22.15793,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair"
+   ],
+   "ph": "+48 25 794 81 00",
+   "s": "https://thermoking.com.pl/en/service-network/",
+   "added": "2026-12-23",
+   "note": "Official Thermo King dealer network page; 24/7 emergency +48 609 383 939"
+  },
+  {
+   "n": "Thermo King TT-TK Rawa Mazowiecka",
+   "c": "Польша",
+   "w": "Рава-Мазовецка, Mszczonowska 36",
+   "q": "Mszczonowska 36, Rawa Mazowiecka, Poland",
+   "a": 51.77803,
+   "o": 20.27021,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair"
+   ],
+   "ph": "+48 46 814 26 81",
+   "s": "https://thermoking.com.pl/en/service-network/",
+   "added": "2026-12-23",
+   "note": "Official Thermo King dealer network page; 24/7 emergency +48 601 775 806"
+  },
+  {
+   "n": "Thermo King TT-TK Poznań",
+   "c": "Польша",
+   "w": "Глухово (Познань), Kolumba 2",
+   "q": "Krzysztofa Kolumba 2, Głuchowo, 62-052, Poland",
+   "a": 52.3474,
+   "o": 16.77635,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair"
+   ],
+   "ph": "+48 61 898 79 00",
+   "s": "https://thermoking.com.pl/en/service-network/",
+   "added": "2026-12-23",
+   "note": "Official Thermo King dealer network page; 24/7 emergency +48 601 590 010"
+  },
+  {
+   "n": "Thermo King TT-TK Białystok",
+   "c": "Польша",
+   "w": "Поросли-Колония (Белосток), 12N",
+   "q": "Porosły-Kolonia 12N, Poland",
+   "a": 53.15104,
+   "o": 23.06406,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair"
+   ],
+   "ph": "+48 85 871 06 40",
+   "s": "https://thermoking.com.pl/en/service-network/",
+   "added": "2026-12-23",
+   "note": "Official Thermo King dealer network page; 24/7 emergency +48 607 121 226"
+  },
+  {
+   "n": "Thermo King TT-TK Łomża",
+   "c": "Польша",
+   "w": "Гжималы-Щепанковске (Ломжа), 1c",
+   "q": "Grzymały Szczepankowskie, Poland",
+   "a": 53.15946,
+   "o": 21.9627,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair"
+   ],
+   "ph": "+48 86 307 08 18",
+   "s": "https://thermoking.com.pl/en/service-network/",
+   "added": "2026-12-23",
+   "note": "Official Thermo King dealer network page"
+  },
+  {
+   "n": "TT-Truck Siedlce (Volvo, Renault Trucks)",
+   "c": "Польша",
+   "w": "Грензув (Седльце), Warszawska 26",
+   "q": "Warszawska 26, Gręzów, Poland",
+   "a": 52.18132,
+   "o": 22.15753,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo 07:00-19:00; Tu-Fr 07:00-22:00; Sa 07:00-15:00",
+   "ph": "+48 25 794 14 20",
+   "s": "https://tt-truck.pl/kontakt",
+   "added": "2026-12-23",
+   "note": "Dealer contact page; emergency +48 571 301 625"
+  },
+  {
+   "n": "EWT Truck & Trailer Siedlce (Cargobull)",
+   "c": "Польша",
+   "w": "Грензув (Седльце), Warszawska 45",
+   "q": "Warszawska 45, Gręzów, Poland",
+   "a": 52.181,
+   "o": 22.1486,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+48 25 751 77 00",
+   "s": "http://ewt.pl/oddzialy-ewt",
+   "added": "2026-12-23",
+   "note": "Dealer branch list; 24h +48 538 866 878"
+  },
+  {
+   "n": "EWT Truck & Trailer Stryków (Cargobull)",
+   "c": "Польша",
+   "w": "Смолице (Стрыкув, A1/A2), 1L",
+   "q": "Smolice, Stryków, Poland",
+   "a": 51.90139,
+   "o": 19.57764,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+48 42 280 25 00",
+   "s": "http://ewt.pl/oddzialy-ewt",
+   "added": "2026-12-23",
+   "note": "Dealer branch list; 24h +48 664 160 000"
+  },
+  {
+   "n": "EWT Truck & Trailer Wrocław (Cargobull)",
+   "c": "Польша",
+   "w": "Нова-Весь-Вроцлавска (Вроцлав, A4), Wymysłowskiego 3",
+   "q": "Józefa Wymysłowskiego 3, Nowa Wieś Wrocławska, Poland",
+   "a": 51.04025,
+   "o": 16.9089,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+48 71 749 88 50",
+   "s": "http://ewt.pl/oddzialy-ewt",
+   "added": "2026-12-23",
+   "note": "Dealer branch list; 24h +48 660 720 000"
+  },
+  {
+   "n": "Iveco WTC Sosnowiec",
+   "c": "Польша",
+   "w": "Сосновец, Logistyczna 4",
+   "q": "Logistyczna 4, Sosnowiec, Poland",
+   "a": 50.2547,
+   "o": 19.18625,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+48 32 630 63 20",
+   "s": "https://grupadbk.iveco.pl/kontakt",
+   "added": "2026-12-23",
+   "note": "Iveco dealer contact page"
+  },
+  {
+   "n": "Iveco CTC Kraków",
+   "c": "Польша",
+   "w": "Краков, Skotnicka 250",
+   "q": "Skotnicka 250, Kraków, Poland",
+   "a": 50.00048,
+   "o": 19.8615,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+48 12 351 07 00",
+   "s": "https://grupadbk.iveco.pl/kontakt",
+   "added": "2026-12-23",
+   "note": "Iveco dealer contact page"
+  },
+  {
+   "n": "Iveco CTC Ruda Śląska",
+   "c": "Польша",
+   "w": "Руда-Слёнска, Radoszowska 1a",
+   "q": "Radoszowska 1a, Ruda Śląska, Poland",
+   "a": 50.2578,
+   "o": 18.93408,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+48 32 630 67 00",
+   "s": "https://grupadbk.iveco.pl/kontakt",
+   "added": "2026-12-23",
+   "note": "Iveco dealer contact page"
+  },
+  {
+   "n": "Iveco CTC Piaski (Lublin)",
+   "c": "Польша",
+   "w": "Быстшеёвице-Первше (Люблин), 85B",
+   "q": "Bystrzejowice Pierwsze, Poland",
+   "a": 51.16438,
+   "o": 22.75494,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+48 81 469 87 00",
+   "s": "https://grupadbk.iveco.pl/kontakt",
+   "added": "2026-12-23",
+   "note": "Iveco dealer contact page"
+  },
+  {
+   "n": "Iveco DBK Olsztyn",
+   "c": "Польша",
+   "w": "Ольштын, Lubelska 48",
+   "q": "Lubelska 48, Olsztyn, Poland",
+   "a": 53.78109,
+   "o": 20.54254,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+48 89 621 96 00",
+   "s": "https://grupadbk.iveco.pl/kontakt",
+   "added": "2026-12-23",
+   "note": "Iveco dealer contact page"
+  },
+  {
+   "n": "Iveco DBK Białystok",
+   "c": "Польша",
+   "w": "Белосток, Jana Pawła II 102",
+   "q": "Aleja Jana Pawła II 102, Białystok, Poland",
+   "a": 53.14738,
+   "o": 23.07144,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+48 85 600 03 00",
+   "s": "https://grupadbk.iveco.pl/kontakt",
+   "added": "2026-12-23",
+   "note": "Iveco dealer contact page"
+  },
+  {
+   "n": "Remo-Car (Iveco, MAN)",
+   "c": "Польша",
+   "w": "Свенцице (Варшава), Zaborowska 1",
+   "q": "Zaborowska 1, Święcice, Poland",
+   "a": 52.2127,
+   "o": 20.69024,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+48 22 129 12 12",
+   "s": "https://grupadbk.iveco.pl/kontakt",
+   "added": "2026-12-23",
+   "note": "Iveco dealer contact page; also in the MAN service list"
+  },
+  {
+   "n": "Gajda Truck Center (Iveco)",
+   "c": "Польша",
+   "w": "Всоля (Радом), Warszawska 1",
+   "q": "Warszawska 1, Wsola, Poland",
+   "a": 51.47613,
+   "o": 21.12873,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+48 48 321 55 30",
+   "s": "https://grupadbk.iveco.pl/kontakt",
+   "added": "2026-12-23",
+   "note": "Iveco dealer contact page"
+  },
+  {
+   "n": "Iveco Timex Halinów",
+   "c": "Польша",
+   "w": "Коник-Новы (Варшава), Terespolska 58",
+   "q": "Terespolska 58, Konik Nowy, Poland",
+   "a": 52.21998,
+   "o": 21.30382,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+48 22 320 37 00",
+   "s": "https://grupadbk.iveco.pl/kontakt",
+   "added": "2026-12-23",
+   "note": "Iveco dealer contact page"
+  },
+  {
+   "n": "Iveco GSC Szczecin",
+   "c": "Польша",
+   "w": "Мотанец (Щецин), 31",
+   "q": "Motaniec 31, Poland",
+   "a": 53.34681,
+   "o": 14.84715,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+48 722 172 172",
+   "s": "https://gsc.iveco.pl/kontakt",
+   "added": "2026-12-23",
+   "note": "Iveco dealer contact page"
+  },
+  {
+   "n": "Scania Słupsk",
+   "c": "Польша",
+   "w": "Слупск, Inwestycyjna 9",
+   "q": "Inwestycyjna 9, Słupsk, Poland",
+   "a": 54.44927,
+   "o": 17.07759,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo-Fr 08:00-20:00; Sa 07:00-15:00",
+   "ph": "+48 59 725 12 00",
+   "s": "https://www.scania.com/pl/pl/home/about-scania/newsroom/news/2025/serwis-scania-w-slupsku-pod-nowym-adresem.html",
+   "added": "2026-12-23",
+   "note": "Scania news 2025: workshop moved here"
+  },
+  {
+   "n": "Kiss-Gerencsér (Thermo King)",
+   "c": "Венгрия",
+   "w": "Залаэгерсег, Hock János u. 96",
+   "q": "Hock János utca 96, Zalaegerszeg, Hungary",
+   "a": 46.85003,
+   "o": 16.82036,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair"
+   ],
+   "ph": "+36 30 993 0931",
+   "s": "http://www.kiss-gerencser.hu/thermoking-markaszerviz/kapcsolat.html",
+   "added": "2026-12-23",
+   "note": "Firm site, Thermo King brand service"
+  },
+  {
+   "n": "KERMOR Truck Szerviz",
+   "c": "Венгрия",
+   "w": "Кечкемет, Külső Szegedi út 12",
+   "q": "Külső Szegedi út 12, Kecskemét, Hungary",
+   "a": 46.89372,
+   "o": 19.6962,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 08:00-17:30; Sa 08:00-13:00",
+   "ph": "+36 30 284 9871",
+   "s": "https://2gohungary.com/item/kermor-truck-szerviz-kecskemet/",
+   "added": "2026-12-23",
+   "note": "Web directory listing"
+  },
+  {
+   "n": "Assistance 7/24 Kft.",
+   "c": "Венгрия",
+   "w": "Сегед, Tűzoltó u. 6",
+   "q": "Tűzoltó utca 6, Szeged, Hungary",
+   "a": 46.26644,
+   "o": 20.11763,
+   "k": "help",
+   "sv": [
+    "tow",
+    "24"
+   ],
+   "ph": "+36 30 998 4308",
+   "s": "https://szegedautomentes.hu/kamionment%C3%A9s.html",
+   "added": "2026-12-23",
+   "note": "Firm site: heavy truck recovery; English +36 30 277 5262"
+  },
+  {
+   "n": "PEK-TK Slovakia (Thermo King)",
+   "c": "Словакия",
+   "w": "Братислава, Pestovateľská 10",
+   "q": "Pestovateľská 10, Bratislava, Slovakia",
+   "a": 48.17347,
+   "o": 17.18209,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair"
+   ],
+   "h": "Mo-Fr 08:00-16:30",
+   "ph": "+421 2 3810 7212",
+   "s": "https://www.pek-tk.sk/servis/",
+   "added": "2026-12-23",
+   "note": "Official Thermo King service; 24/7 line +421 948 948 985"
+  },
+  {
+   "n": "Пътна помощ Грозев – камиони",
+   "c": "Болгария",
+   "w": "Пловдив (выезд, автомагистраль Тракия)",
+   "q": "Plovdiv, Bulgaria",
+   "a": 42.14185,
+   "o": 24.74993,
+   "k": "help",
+   "sv": [
+    "repair",
+    "tyre",
+    "reefer",
+    "tow",
+    "24"
+   ],
+   "ph": "+359 87 777 1828",
+   "s": "https://patnapomostplovdiv.eu/%D0%B3%D0%B0%D0%BB%D0%B5%D1%80%D0%B8%D1%8F/",
+   "added": "2026-12-23",
+   "note": "Firm site: 24/7 mobile truck repair, tyres, Thermo King/Carrier; no street address, point = city"
+  },
+  {
+   "n": "Сервис-24",
+   "c": "Беларусь",
+   "w": "Брест, ул. Янки Купалы 136",
+   "q": "улица Янки Купалы 136, Брест, Беларусь",
+   "a": 52.11558,
+   "o": 23.77599,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Su 09:00-21:00",
+   "ph": "+375 44 557 05 93",
+   "s": "https://service24.by/kontakty-odo-servis-24/kontakty-sto-gruzovyh-polupriczepov-i-avto-brest/",
+   "added": "2026-12-23",
+   "note": "Firm site: truck and semi-trailer workshop"
+  },
+  {
+   "n": "MAN БелТБ-Сервис Гродно",
+   "c": "Беларусь",
+   "w": "Гродно, ул. Индустриальная 5",
+   "q": "Индустриальная улица 5, Гродно, Беларусь",
+   "a": 53.6605,
+   "o": 23.79784,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo-Fr 08:30-17:30",
+   "ph": "+375 33 901 10 00",
+   "s": "https://man-service.by/",
+   "added": "2026-12-23",
+   "note": "MAN service firm site"
+  },
+  {
+   "n": "MAN БелТБ-Сервис Гомель",
+   "c": "Беларусь",
+   "w": "Гомель, ул. Войсковая 20",
+   "q": "Войсковая улица 20, Гомель, Беларусь",
+   "a": 52.41936,
+   "o": 30.93197,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo-Fr 08:30-17:30",
+   "ph": "+375 29 303 43 83",
+   "s": "https://man-service.by/",
+   "added": "2026-12-23",
+   "note": "MAN service firm site"
   }
  ],
  "searched": {
@@ -641,6 +1159,16 @@
   "Клуж": "2026-12-22",
   "Брашов": "2026-12-22",
   "Владикавказ": "2026-12-22",
-  "Минеральные Воды": "2026-12-22"
+  "Минеральные Воды": "2026-12-22",
+  "Варшава": "2026-12-23",
+  "Познань": "2026-12-23",
+  "Вроцлав": "2026-12-23",
+  "Сегед": "2026-12-23",
+  "Кечкемет": "2026-12-23",
+  "Дьёр": "2026-12-23",
+  "Братислава": "2026-12-23",
+  "Пловдив": "2026-12-23",
+  "Русе": "2026-12-23",
+  "Батуми": "2026-12-23"
  }
 }
