@@ -162,7 +162,16 @@
         }
       }
       // Литва, Эстония: выезд грузовиков из страны (nakordoni.eu)
-      const nk = p.nk ? data?.['nk_' + p.nk]?.data?.points?.[p.key] : null;
+      // Литва: официальная система записи (lithuanianborder.eu) — точнее оценки nakordoni для того же пункта
+      const lt = p.nk === 'lt' ? data?.lithuania?.data?.points?.[p.key] : null;
+      if (lt) {
+        at = at || data.lithuania.at;
+        const h = lt.slot_at ? (Date.parse(lt.slot_at) - Date.now()) / 3600e3 : null;
+        parts.push(`Литва, выезд грузовиков: записано <b>${fmt(lt.reserved)}</b>` + (lt.slot ? `, ближайшее свободное время <b>${esc(lt.slot.slice(8, 10) + '.' + lt.slot.slice(5, 7) + ' ' + lt.slot.slice(11))}</b>` : ''));
+        if (!label) label = fmt(lt.reserved);
+        const k = h == null ? 'mid' : h >= 24 ? 'bad' : h >= 8 ? 'mid' : 'ok'; if (rank[k] > rank[cls]) cls = k;
+      }
+      const nk = p.nk && !lt ? data?.['nk_' + p.nk]?.data?.points?.[p.key] : null;
       if (nk) {
         const cn = p.nk === 'lt' ? 'Литва' : 'Эстония';
         at = at || data['nk_' + p.nk].at;
@@ -325,7 +334,7 @@
       renderSummary();
       document.getElementById('bdTime').textContent = 'Обновлено ' + ago(data.updated_at) + (data.errors && data.errors.length ? ' · часть источников недоступна, показаны последние данные' : '');
       // состояние каждого источника
-      const SRC = [['georgia', 'Грузия'], ['tpcentral', 'TPCentral'], ['turkey', 'Турция (GTI)'], ['bulgaria', 'Болгария'], ['lars', 'Верхний Ларс'], ['belarus', 'Беларусь'], ['poland', 'Польша'], ['kz', 'Казахстан'], ['latvia', 'Латвия (nakordoni.eu)'], ['nk_by', 'Беларусь (nakordoni.eu)'], ['nk_lt', 'Литва (nakordoni.eu)'], ['nk_ee', 'Эстония (nakordoni.eu)']];
+      const SRC = [['georgia', 'Грузия'], ['tpcentral', 'TPCentral'], ['turkey', 'Турция (GTI)'], ['bulgaria', 'Болгария'], ['lars', 'Верхний Ларс'], ['belarus', 'Беларусь'], ['poland', 'Польша'], ['kz', 'Казахстан'], ['latvia', 'Латвия (nakordoni.eu)'], ['lithuania', 'Литва'], ['nk_by', 'Беларусь (nakordoni.eu)'], ['nk_lt', 'Литва (nakordoni.eu)'], ['nk_ee', 'Эстония (nakordoni.eu)']];
       const errs = data.errors || [];
       document.getElementById('bdSources').innerHTML = 'Источники: ' + SRC.map(([k, n]) => {
         const e = errs.find(x => x.startsWith(k + ':'));
