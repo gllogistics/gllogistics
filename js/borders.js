@@ -11,7 +11,8 @@
   const RGS_LINK = 'https://www.rosgranstroy.ru/checkpoints';
   const EE_LINK = ['https://www.eestipiir.ee/yphis/borderQueueInfo.action', 'Эстонская очередь (eestipiir.ee)'];
   const NK_ATTR = '';   // источник nakordoni.eu — одной строкой под картой, не в каждом окне (владелец, 2026-12-21)
-  const LT_LINK = ['https://www.ltsiena.lt/', 'Литовская очередь (ltsiena.lt)'];
+  const LT_LINK = ['https://frame.pkpd.lt/lt/borders/embed.html', 'Очереди Литвы, грузовики (pkpd.lt)'];   // официальная таблица без входа; автоматическое чтение закрыто
+  const LT_BOOK = ['https://www.ltsiena.lt/', 'Запись в литовскую очередь (ltsiena.lt)'];
   const LV_LINK = ['https://lvrobeza.lv/en/border-queues/', 'Очереди Латвии (lvrobeza.lv)'];
   const GTI_LINK = p => 'https://tirparklari.com.tr/bekleme?park=' + p + '&lang=en';
   // Координаты примерные (у пунктов пропуска)
@@ -42,11 +43,11 @@
     { key: 'pol', title: 'Половце / Песчатка', border: 'Польша — Беларусь', lat: 52.3830, lng: 23.4570, src: 'eu', by: 'Песчатка', pl: 'Połowce' },
     { key: 'sla', title: 'Славатыче / Домачево', border: 'Польша — Беларусь', lat: 51.7500, lng: 23.5900, src: 'eu', by: 'Домачево', pl: 'Sławatycze' },
     // Литва — Беларусь
-    { key: 'med', title: 'Мядининкай / Каменный Лог', border: 'Литва — Беларусь', lat: 54.5410, lng: 25.7180, src: 'eu', by: 'Каменный Лог', nk: 'lt', link2: LT_LINK },
-    { key: 'sal', title: 'Шальчининкай / Бенякони', border: 'Литва — Беларусь', lat: 54.2470, lng: 25.3720, src: 'eu', by: 'Бенякони', nk: 'lt', link2: LT_LINK },
-    { key: 'kot', title: 'Лаворишкес / Котловка', border: 'Литва — Беларусь', lat: 54.6800, lng: 26.0700, src: 'eu', by: 'Котловка', nk: 'lt', link2: LT_LINK },
-    { key: 'pri', title: 'Райгардас / Привалка', border: 'Литва — Беларусь', lat: 53.9890, lng: 23.9840, src: 'eu', by: 'Привалка', nk: 'lt', link2: LT_LINK },
-    { key: 'vid', title: 'Тверечюс / Видзы', border: 'Литва — Беларусь', lat: 55.2600, lng: 26.5200, src: 'eu', by: 'Видзы', nk: 'lt', link2: LT_LINK },
+    { key: 'med', title: 'Мядининкай / Каменный Лог', border: 'Литва — Беларусь', lat: 54.5410, lng: 25.7180, src: 'eu', by: 'Каменный Лог', nk: 'lt', link2: LT_LINK, link3: LT_BOOK },
+    { key: 'sal', title: 'Шальчининкай / Бенякони', border: 'Литва — Беларусь', lat: 54.2470, lng: 25.3720, src: 'eu', by: 'Бенякони', nk: 'lt', link2: LT_LINK, link3: LT_BOOK },
+    { key: 'kot', title: 'Лаворишкес / Котловка', border: 'Литва — Беларусь', lat: 54.6800, lng: 26.0700, src: 'eu', by: 'Котловка', nk: 'lt', link2: LT_LINK, link3: LT_BOOK },
+    { key: 'pri', title: 'Райгардас / Привалка', border: 'Литва — Беларусь', lat: 53.9890, lng: 23.9840, src: 'eu', by: 'Привалка', nk: 'lt', link2: LT_LINK, link3: LT_BOOK },
+    { key: 'vid', title: 'Тверечюс / Видзы', border: 'Литва — Беларусь', lat: 55.2600, lng: 26.5200, src: 'eu', by: 'Видзы', nk: 'lt', link2: LT_LINK, link3: LT_BOOK },
     // Латвия — Беларусь
     { key: 'gri', title: 'Патерниеки / Григоровщина', border: 'Латвия — Беларусь', lat: 55.8700, lng: 26.6200, src: 'eu', by: 'Григоровщина', lv: 'Paternieki', link2: LV_LINK },
     { key: 'urb', title: 'Силене / Урбаны', border: 'Латвия — Беларусь', lat: 55.6780, lng: 26.7850, src: 'eu', by: 'Урбаны', lv: 'Silene', link2: LV_LINK },
@@ -56,7 +57,7 @@
     { key: 'bez', title: 'Безледы / Багратионовск', border: 'Польша — Россия', lat: 54.3550, lng: 20.6030, src: 'eu', pl: 'Bezledy' },
     { key: 'gol', title: 'Голдап / Гусев', border: 'Польша — Россия', lat: 54.3150, lng: 22.2890, src: 'eu', pl: 'Gołdap' },
     // Только ссылкой: сайты не разрешают автоматическое чтение или недоступны
-    { key: 'kib', title: 'Кибартай / Чернышевское', border: 'Литва — Россия', lat: 54.6450, lng: 22.7600, src: 'eu', nk: 'lt', link2: LT_LINK },
+    { key: 'kib', title: 'Кибартай / Чернышевское', border: 'Литва — Россия', lat: 54.6450, lng: 22.7600, src: 'eu', nk: 'lt', link2: LT_LINK, link3: LT_BOOK },
     { key: 'ter2', title: 'Терехова / Бурачки', border: 'Латвия — Россия', lat: 56.1700, lng: 28.1210, src: 'eu', lv: 'Terehova', link2: LV_LINK },
     { key: 'gre', title: 'Гребнева / Убылинка', border: 'Латвия — Россия', lat: 56.9030, lng: 28.0870, src: 'eu', lv: 'Grebneva', link2: LV_LINK },
     { key: 'nar', title: 'Нарва / Ивангород', border: 'Эстония — Россия', lat: 59.3770, lng: 28.2080, src: 'eu', nk: 'ee', link2: EE_LINK },
