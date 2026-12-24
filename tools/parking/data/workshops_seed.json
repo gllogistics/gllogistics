@@ -1178,6 +1178,494 @@
    "s": "https://www.scania.com/pl/pl/home/admin/misc/dealer/dealer-details.html?dealer=124f58c9-f053-4abc-9307-ef9f309b4256",
    "added": "2026-12-23",
    "note": "OSM n11700430934; in the seed because the EWT point at the same address hides OSM points nearby"
+  },
+  {
+   "n": "Bulgarian Truck Service (Iveco)",
+   "c": "Болгария",
+   "w": "Сливница, ул. Хан Крум 1А",
+   "a": 42.84908,
+   "o": 23.05006,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer",
+    "tow",
+    "24"
+   ],
+   "ph": "+359 88 922 6666",
+   "s": "https://btservice.info/",
+   "added": "2026-12-24",
+   "note": "24h roadside assistance number; pin on the street, not the exact building"
+  },
+  {
+   "n": "Bulgarian Truck Service София-Изток (Iveco)",
+   "c": "Болгария",
+   "w": "София, ул. Неделчо Бончев 10 (Технотест)",
+   "a": 42.67718,
+   "o": 23.39919,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer",
+    "tow",
+    "24"
+   ],
+   "h": "Mo-Su 09:00-21:00",
+   "ph": "+359 89 268 2727",
+   "s": "https://btservice.info/",
+   "added": "2026-12-24",
+   "note": "24h roadside assistance +359 88 770 8080; pin on the street, not the exact building"
+  },
+  {
+   "n": "Renault Trucks София",
+   "c": "Болгария",
+   "w": "София, бул. Сливница 630",
+   "a": 42.7348,
+   "o": 23.24778,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo-Fr 07:30-21:30; Sa 08:00-17:00",
+   "ph": "+359 2 403 27 23",
+   "s": "https://www.renault-trucks.bg/l/servizen-centr-sofiya",
+   "added": "2026-12-24",
+   "note": "official site; pin on the street, not the exact building"
+  },
+  {
+   "n": "Bulauto Варна (Iveco, Ford Trucks)",
+   "c": "Болгария",
+   "w": "Варна, бул. Владислав Варненчик 262",
+   "a": 43.22311,
+   "o": 27.87075,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+359 52 500 351",
+   "s": "https://www.fordtrucks.com.tr/bayi-bul",
+   "added": "2026-12-24",
+   "note": "official Ford Trucks list"
+  },
+  {
+   "n": "Bulauto Бургас (Iveco, Ford Trucks)",
+   "c": "Болгария",
+   "w": "Бургас, ул. Одрин 124",
+   "a": 42.51708,
+   "o": 27.43077,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+359 88 649 5991",
+   "s": "https://www.fordtrucks.com.tr/bayi-bul",
+   "added": "2026-12-24",
+   "note": "official Ford Trucks list; pin on the street, not the exact building"
+  },
+  {
+   "n": "Ford Trucks FSM Demirbaş",
+   "c": "Турция",
+   "w": "Коджаэли, Kartepe, D100 119",
+   "a": 40.7476,
+   "o": 30.06898,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+90 262 371 12 37",
+   "s": "https://www.fordtrucks.com.tr/bayi-bul",
+   "added": "2026-12-24",
+   "note": "official Ford Trucks list"
+  },
+  {
+   "n": "Ford Trucks Deniz Ticari Araçlar",
+   "c": "Турция",
+   "w": "Мерсин, Sarıibrahimli, İpek 1 sok. 21A",
+   "a": 36.89684,
+   "o": 34.7721,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+90 324 221 66 88",
+   "s": "https://www.fordtrucks.com.tr/bayi-bul",
+   "added": "2026-12-24",
+   "note": "official Ford Trucks list; pin in the village, not the exact building"
+  },
+  {
+   "n": "Ford Trucks Tunalar",
+   "c": "Турция",
+   "w": "Самсун, Ankara karayolu 5. km, Çivril",
+   "a": 41.28384,
+   "o": 36.22481,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+90 362 487 81 00",
+   "s": "https://www.fordtrucks.com.tr/bayi-bul",
+   "added": "2026-12-24",
+   "note": "official Ford Trucks list; pin in the village, not the exact building"
+  },
+  {
+   "n": "Ford Trucks VSB Başer",
+   "c": "Турция",
+   "w": "Анкара, Gölbaşı, Ankara Cad. 153",
+   "a": 39.78884,
+   "o": 32.80602,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+90 312 483 80 00",
+   "s": "https://www.fordtrucks.com.tr/bayi-bul",
+   "added": "2026-12-24",
+   "note": "official Ford Trucks list; pin on the street, not the exact building"
+  },
+  {
+   "n": "Ford Trucks Akgün",
+   "c": "Турция",
+   "w": "Сакарья, Arifiye, Hanlı, Eskişehir Cad. 95",
+   "a": 40.72737,
+   "o": 30.39519,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+90 264 502 54 00",
+   "s": "https://www.fordtrucks.com.tr/bayi-bul",
+   "added": "2026-12-24",
+   "note": "official Ford Trucks list; pin in the village, not the exact building"
+  },
+  {
+   "n": "Iveco Samko Otomotiv",
+   "c": "Турция",
+   "w": "Анталья, Döşemealtı, Akdeniz Blv. 142",
+   "a": 36.98568,
+   "o": 30.62684,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+90 541 221 08 07",
+   "s": "https://www.samkootomotiv.com/public/tr/branch/antalya",
+   "added": "2026-12-24",
+   "note": "Iveco authorised service; pin on the street, not the exact building"
+  },
+  {
+   "n": "AIC Truck Service București (Iveco, Ford Trucks)",
+   "c": "Румыния",
+   "w": "Кьяжна (Бухарест, A1), Strada Italia 1-7",
+   "a": 44.43305,
+   "o": 25.94027,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo-Fr 08:00-17:00",
+   "ph": "+40 745 340 667",
+   "s": "https://www.aicservicenetwork.ro/pag/iveco-service-autorizat-camioane",
+   "added": "2026-12-24",
+   "note": "official site"
+  },
+  {
+   "n": "AIC Truck Service Arad (Iveco, Ford Trucks)",
+   "c": "Румыния",
+   "w": "Арад, Strada Aurel Crișan 15",
+   "a": 46.17177,
+   "o": 21.36777,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo-Fr 07:00-21:30",
+   "ph": "+40 749 200 993",
+   "s": "https://www.aicservicenetwork.ro/pag/iveco-service-autorizat-camioane",
+   "added": "2026-12-24",
+   "note": "official site; pin on the street, not the exact building"
+  },
+  {
+   "n": "DTS Focșani (Iveco, Ford Trucks)",
+   "c": "Румыния",
+   "w": "Тишица (Фокшани), DN2L km 0+125",
+   "a": 45.84493,
+   "o": 27.2108,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo-Fr 08:00-16:30",
+   "ph": "+40 745 349 338",
+   "s": "https://www.dtservices.ro/pag/contact",
+   "added": "2026-12-24",
+   "note": "official site; pin in the village, not the exact building"
+  },
+  {
+   "n": "DTS Deva (Iveco, Ford Trucks)",
+   "c": "Румыния",
+   "w": "Сынтандрей (Дева), DN7 nr. 2",
+   "a": 45.84662,
+   "o": 22.96699,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo-Fr 08:00-23:00",
+   "ph": "+40 755 098 567",
+   "s": "https://www.dtservices.ro/pag/contact",
+   "added": "2026-12-24",
+   "note": "official site; pin in the village, not the exact building"
+  },
+  {
+   "n": "DTS Pitești (Iveco, Ford Trucks)",
+   "c": "Румыния",
+   "w": "Питешти, Strada Depozitelor 20A",
+   "a": 44.866,
+   "o": 24.87602,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo-Fr 08:00-23:00",
+   "ph": "+40 745 633 300",
+   "s": "https://www.dtservices.ro/pag/contact",
+   "added": "2026-12-24",
+   "note": "official site; pin on the street, not the exact building"
+  },
+  {
+   "n": "DTS Ploiești (Iveco)",
+   "c": "Румыния",
+   "w": "Плоешти, Parcul Industrial, Strada Cilindrului 1",
+   "a": 44.9367,
+   "o": 25.94075,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo-Fr 08:00-16:30",
+   "ph": "+40 746 591 106",
+   "s": "https://www.dtservices.ro/pag/contact",
+   "added": "2026-12-24",
+   "note": "official site; pin on the street, not the exact building"
+  },
+  {
+   "n": "Truck Fullservice (Ford Trucks)",
+   "c": "Румыния",
+   "w": "Сучава, Strada Cernăuți 112B",
+   "a": 47.66525,
+   "o": 26.24852,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+40 758 035 624",
+   "s": "https://www.fordtrucks.com.tr/bayi-bul",
+   "added": "2026-12-24",
+   "note": "official Ford Trucks list"
+  },
+  {
+   "n": "Transpol Service (Ford Trucks)",
+   "c": "Румыния",
+   "w": "Гирода (Тимишоара), Calea Lugojului 137A",
+   "a": 45.77305,
+   "o": 21.28761,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+40 751 145 204",
+   "s": "https://www.fordtrucks.com.tr/bayi-bul",
+   "added": "2026-12-24",
+   "note": "official Ford Trucks list; pin on the street, not the exact building"
+  },
+  {
+   "n": "Vulcanizare Mobilă Tir & Auto Matteo",
+   "c": "Румыния",
+   "w": "Туцулешть, DN7 (долина Олта)",
+   "a": 45.40498,
+   "o": 24.29837,
+   "k": "tyre",
+   "sv": [
+    "tyre",
+    "24"
+   ],
+   "ph": "+40 747 929 337",
+   "s": "https://fixroti.ro/servicii/vulcanizare-mobila-tir-auto/",
+   "added": "2026-12-24",
+   "note": "mobile truck tyre service, coordinates from its map link"
+  },
+  {
+   "n": "Delta-Truck Budapest (Ford Trucks)",
+   "c": "Венгрия",
+   "w": "Будапешт, Táblás u. 38",
+   "a": 47.45617,
+   "o": 19.10676,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+36 20 430 1690",
+   "s": "https://www.fordtrucks.hu/szervizhalozat",
+   "added": "2026-12-24",
+   "note": "official Ford Trucks list"
+  },
+  {
+   "n": "B.C.R. 99. Győr (Ford Trucks)",
+   "c": "Венгрия",
+   "w": "Дьёр, Bécsi u. 14",
+   "a": 47.67982,
+   "o": 17.58184,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+36 20 293 2211",
+   "s": "https://www.fordtrucks.hu/szervizhalozat",
+   "added": "2026-12-24",
+   "note": "official Ford Trucks list"
+  },
+  {
+   "n": "PEK-TK (Thermo King)",
+   "c": "Чехия",
+   "w": "Колин, Klejnarská 153",
+   "a": 50.01344,
+   "o": 15.22538,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair",
+    "24"
+   ],
+   "ph": "+420 321 722 288",
+   "s": "https://www.pek.cz/servis/",
+   "added": "2026-12-24",
+   "note": "Thermo King service, 24/7 line"
+  },
+  {
+   "n": "Volvo Truck Center České Budějovice",
+   "c": "Чехия",
+   "w": "Плана (Ческе-Будеёвице), 101",
+   "a": 48.94188,
+   "o": 14.44092,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo-Fr 06:00-21:00; Sa 06:00-14:15",
+   "ph": "+420 602 267 823",
+   "s": "https://www.volvotrucks.cz/cs-cz/tools/dealer-locator/ceske-budejovice.html",
+   "added": "2026-12-24",
+   "note": "moved here from Pekárenská 77"
+  },
+  {
+   "n": "AUTOS Poprad",
+   "c": "Словакия",
+   "w": "Попрад-Матейовце, Hlavná 4410",
+   "a": 49.07936,
+   "o": 20.32788,
+   "k": "parts",
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-12:00",
+   "ph": "+421 907 990 425",
+   "s": "https://autos.sk/kontakt/predajna/poprad",
+   "added": "2026-12-24",
+   "note": "truck parts shop; pin on the street, not the exact building"
+  },
+  {
+   "n": "СВС-Транс (грузовой сервис, Carrier)",
+   "c": "Казахстан",
+   "w": "Алматы, пр. Рыскулова 57В",
+   "a": 43.28711,
+   "o": 76.92136,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair",
+    "tyre"
+   ],
+   "h": "Mo-Fr 08:00-17:00; Sa 09:00-14:00",
+   "ph": "+7 771 753 33 79",
+   "s": "https://cbc-service.kz/",
+   "added": "2026-12-24",
+   "note": "WhatsApp number; from a mobile also 7210"
+  },
+  {
+   "n": "Qeremet Auto Service (Ford Trucks)",
+   "c": "Казахстан",
+   "w": "Алматы, ул. Ахметова 47",
+   "a": 43.31565,
+   "o": 76.88,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+7 777 839 99 09",
+   "s": "https://www.fordtrucks.com.tr/bayi-bul",
+   "added": "2026-12-24",
+   "note": "official Ford Trucks list"
+  },
+  {
+   "n": "A.V.M. Truck Service (Ford Trucks)",
+   "c": "Казахстан",
+   "w": "Костанай, ул. Энергетиков 1",
+   "a": 53.15331,
+   "o": 63.59682,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+7 705 304 88 11",
+   "s": "https://www.fordtrucks.com.tr/bayi-bul",
+   "added": "2026-12-24",
+   "note": "official Ford Trucks list"
+  },
+  {
+   "n": "Трак центр",
+   "c": "Россия",
+   "w": "Владикавказ, Гизельское шоссе 3-й км",
+   "a": 43.02546,
+   "o": 44.62654,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Sa 09:00-18:00",
+   "ph": "+7 938 862 00 09",
+   "s": "https://vladikavkaz.spravker.ru/remont-gruzovykh-avtomobilei/",
+   "added": "2026-12-24",
+   "note": "truck service on the road to Verkhny Lars; pin on the street, not the exact building"
+  },
+  {
+   "n": "Prime Truck Service",
+   "c": "Румыния",
+   "w": "Винцу-де-Жос (Себеш), Strada Devei 14",
+   "q": "Vințu de Jos, Alba, România",
+   "a": 46.0105,
+   "o": 23.45816,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 08:00-18:00; Sa 08:00-13:00",
+   "ph": "+40 784 427 447",
+   "s": "https://primetruck.ro/index.php/contact1/",
+   "added": "2026-12-24",
+   "note": "own site; pin in the village, not the exact building"
   }
  ],
  "searched": {
@@ -1203,6 +1691,21 @@
   "Братислава": "2026-12-23",
   "Пловдив": "2026-12-23",
   "Русе": "2026-12-23",
-  "Батуми": "2026-12-23"
+  "Батуми": "2026-12-23",
+  "Стамбул": "2026-12-24",
+  "Анталья": "2026-12-24",
+  "Невшехир": "2026-12-24",
+  "Бандырма": "2026-12-24",
+  "Баку": "2026-12-24",
+  "Владикавказ (выездные сервисы)": "2026-12-24",
+  "Алматы": "2026-12-24",
+  "Костанай": "2026-12-24",
+  "Яссы": "2026-12-24",
+  "Себеш": "2026-12-24",
+  "Арад": "2026-12-24",
+  "Питешти": "2026-12-24",
+  "Попрад": "2026-12-24",
+  "Ческе-Будеёвице": "2026-12-24",
+  "Грац": "2026-12-24"
  }
 }
