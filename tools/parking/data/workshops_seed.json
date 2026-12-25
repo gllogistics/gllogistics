@@ -1666,6 +1666,474 @@
    "s": "https://primetruck.ro/index.php/contact1/",
    "added": "2026-12-24",
    "note": "own site; pin in the village, not the exact building"
+  },
+  {
+   "n": "Luzana",
+   "c": "Литва",
+   "w": "Клайпеда, Svajonės g. 9",
+   "a": 55.68597,
+   "o": 21.18719,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+370 46 340443",
+   "s": "https://www.auto.lt/rubrika/Sunkve%C5%BEimi%C5%B3-remontas-vilkik%C5%B3-remontas/100198988/Klaip%C4%97da",
+   "added": "2026-12-25",
+   "note": "truck and trailer repair, auto.lt"
+  },
+  {
+   "n": "Baltijos sunkvežimių servisas",
+   "c": "Литва",
+   "w": "Клайпеда, Svajonės g. 10",
+   "a": 55.68821,
+   "o": 21.18635,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+370 698 76702",
+   "s": "https://www.auto.lt/rubrika/Sunkve%C5%BEimi%C5%B3-remontas-vilkik%C5%B3-remontas/100198988/Klaip%C4%97da",
+   "added": "2026-12-25",
+   "note": "auto.lt, truck repair"
+  },
+  {
+   "n": "Mersana",
+   "c": "Литва",
+   "w": "Клайпеда, Svajonės g. 19",
+   "a": 55.68515,
+   "o": 21.18925,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+370 46 344000",
+   "s": "https://www.auto.lt/rubrika/Sunkve%C5%BEimi%C5%B3-remontas-vilkik%C5%B3-remontas/100198988/Klaip%C4%97da",
+   "added": "2026-12-25",
+   "note": "auto.lt, truck repair"
+  },
+  {
+   "n": "Darsidota",
+   "c": "Литва",
+   "w": "Клайпеда, Dubysos g. 58",
+   "a": 55.69019,
+   "o": 21.16142,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "24"
+   ],
+   "ph": "+370 618 15505",
+   "s": "https://www.auto.lt/rubrika/Sunkve%C5%BEimi%C5%B3-remontas-vilkik%C5%B3-remontas/100198988/Klaip%C4%97da",
+   "added": "2026-12-25",
+   "note": "auto.lt, truck repair, listed as open 24 hours"
+  },
+  {
+   "n": "Eglaidija",
+   "c": "Литва",
+   "w": "Каунас, Ateities pl. 30B",
+   "a": 54.90414,
+   "o": 24.03087,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+370 681 11437",
+   "s": "https://www.auto.lt/rubrika/Sunkve%C5%BEimi%C5%B3-remontas-vilkik%C5%B3-remontas/100198988/Kaunas",
+   "added": "2026-12-25",
+   "note": "truck and trailer repair, wheel alignment, roadside repair"
+  },
+  {
+   "n": "Meistras",
+   "c": "Литва",
+   "w": "Каунас, Elektrėnų g. 8A",
+   "a": 54.91207,
+   "o": 23.99899,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+370 655 20434",
+   "s": "https://www.auto.lt/rubrika/Sunkve%C5%BEimi%C5%B3-remontas-vilkik%C5%B3-remontas/100198988/Kaunas",
+   "added": "2026-12-25",
+   "note": "truck and trailer repair, roadside assistance"
+  },
+  {
+   "n": "Dinakos servisas (ремонт рефрижераторов)",
+   "c": "Литва",
+   "w": "Кумпяй (Каунас), Verslo g. 15",
+   "a": 54.9609,
+   "o": 23.86577,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair"
+   ],
+   "ph": "+370 698 18032",
+   "s": "https://www.auto.lt/rubrika/Sunkve%C5%BEimi%C5%B3-remontas-vilkik%C5%B3-remontas/100198988/Kaunas",
+   "added": "2026-12-25",
+   "note": "transport refrigeration installation and repair"
+  },
+  {
+   "n": "Mobilis (Renault Trucks)",
+   "c": "Литва",
+   "w": "Каунас, Taikos pr. 116C",
+   "a": 54.91759,
+   "o": 24.02037,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+370 37 407007",
+   "s": "https://www.auto.lt/rubrika/Sunkve%C5%BEimi%C5%B3-remontas-vilkik%C5%B3-remontas/100198988/Kaunas",
+   "added": "2026-12-25",
+   "note": "Renault Trucks service"
+  },
+  {
+   "n": "MOM Trans",
+   "c": "Литва",
+   "w": "Вильнюс, V. A. Graičiūno g. 1",
+   "a": 54.63103,
+   "o": 25.13724,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+370 618 36003",
+   "s": "https://www.auto.lt/paieska/sunkve%C5%BEimi%C5%B3+remontas",
+   "added": "2026-12-25",
+   "note": "truck service, auto.lt"
+  },
+  {
+   "n": "AST Auto",
+   "c": "Литва",
+   "w": "Вильнюс, V. A. Graičiūno g. 30",
+   "a": 54.61235,
+   "o": 25.15489,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+370 645 76768",
+   "s": "https://www.auto.lt/paieska/sunkve%C5%BEimi%C5%B3+remontas",
+   "added": "2026-12-25",
+   "note": "auto.lt, truck repair"
+  },
+  {
+   "n": "Autoverslo sunkvežimių servisas",
+   "c": "Литва",
+   "w": "Вильнюс, Ugniagesių g. 14",
+   "a": 54.6294,
+   "o": 25.14238,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+370 615 61135",
+   "s": "https://www.auto.lt/paieska/sunkve%C5%BEimi%C5%B3+remontas",
+   "added": "2026-12-25",
+   "note": "auto.lt, truck service"
+  },
+  {
+   "n": "Ekosparta servisas",
+   "c": "Литва",
+   "w": "Тракишкяй (Калвария), Birutės g. 26",
+   "a": 54.45427,
+   "o": 23.20534,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+370 622 52354",
+   "s": "https://www.auto.lt/paieska/sunkve%C5%BEimi%C5%B3+remontas",
+   "added": "2026-12-25",
+   "note": "auto.lt, truck repair; near the Polish border, Via Baltica"
+  },
+  {
+   "n": "REFTRANS (Carrier, Thermo King)",
+   "c": "Латвия",
+   "w": "Рига, Uriekstes iela 3",
+   "a": 56.98846,
+   "o": 24.11557,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair"
+   ],
+   "h": "Mo-Fr 09:00-18:00",
+   "ph": "+371 23222922",
+   "s": "https://www.reftrans.eu/pakalpojumi?lang=en",
+   "added": "2026-12-25",
+   "note": "own site: reefer diagnostics, repair, parts"
+  },
+  {
+   "n": "K.E.D.R.",
+   "c": "Латвия",
+   "w": "Рига, Mazjumpravas iela 82",
+   "a": 56.88649,
+   "o": 24.22998,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+371 22117345",
+   "s": "https://www.zl.lv/lv/kategorija/kravas-auto-remonts/rezekne",
+   "added": "2026-12-25",
+   "note": "zl.lv: truck repair, parts, electrician, welding"
+  },
+  {
+   "n": "shina.lv (Odler)",
+   "c": "Латвия",
+   "w": "Рига, Latgales iela 460A",
+   "a": 56.87724,
+   "o": 24.25625,
+   "k": "tyre",
+   "sv": [
+    "tyre"
+   ],
+   "ph": "+371 27894000",
+   "s": "https://www.zl.lv/lv/kategorija/kravas-auto-remonts/rezekne",
+   "added": "2026-12-25",
+   "note": "zl.lv: truck tyre service"
+  },
+  {
+   "n": "Reats",
+   "c": "Латвия",
+   "w": "Резекне, Bērzpils iela 42",
+   "a": 56.5126,
+   "o": 27.32781,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "tyre"
+   ],
+   "ph": "+371 64623529",
+   "s": "https://www.zl.lv/lv/kategorija/kravas-auto-remonts/rezekne",
+   "added": "2026-12-25",
+   "note": "zl.lv: truck repair, parts, tyre service"
+  },
+  {
+   "n": "Klas O",
+   "c": "Латвия",
+   "w": "Резекне, Varoņu iela 25/2",
+   "a": 56.52171,
+   "o": 27.35279,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "tow"
+   ],
+   "ph": "+371 64625225",
+   "s": "https://www.zl.lv/lv/kategorija/kravas-auto-remonts/rezekne",
+   "added": "2026-12-25",
+   "note": "zl.lv: car and truck service, towing"
+  },
+  {
+   "n": "Aventuss",
+   "c": "Латвия",
+   "w": "Яунелгава, Lauku iela 7C",
+   "a": 56.61154,
+   "o": 25.07707,
+   "k": "help",
+   "sv": [
+    "repair",
+    "tow"
+   ],
+   "ph": "+371 26160738",
+   "s": "https://www.zl.lv/lv/kategorija/kravas-auto-remonts/rezekne",
+   "added": "2026-12-25",
+   "note": "zl.lv: roadside truck repair, towing"
+  },
+  {
+   "n": "Мир Больших Колес",
+   "c": "Россия",
+   "w": "Волгоград, ул. Домостроителей 13А",
+   "a": 48.77118,
+   "o": 44.4643,
+   "k": "tyre",
+   "sv": [
+    "tyre"
+   ],
+   "h": "Mo-Fr 08:00-20:00; Sa-Su 08:00-17:00",
+   "ph": "+7 8442 29-88-60",
+   "s": "https://volgograd.spravker.ru/remont-gruzovykh-avtomobilei/",
+   "added": "2026-12-25",
+   "note": "truck tyres, spravker.ru"
+  },
+  {
+   "n": "Truck Center Iveco",
+   "c": "Россия",
+   "w": "Ростов-на-Дону, ул. Доватора 156Д",
+   "a": 47.23922,
+   "o": 39.58771,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Sa 09:00-18:00",
+   "ph": "+7 909 440-60-60",
+   "s": "https://rnd.spravker.ru/vyezdnye-gruzovye-avtoservisy/",
+   "added": "2026-12-25",
+   "note": "spravker.ru; pin at house 156"
+  },
+  {
+   "n": "РостовТракСервис",
+   "c": "Россия",
+   "w": "хутор Маяковского (Ростов-на-Дону), Заводская ул. 45",
+   "a": 47.12126,
+   "o": 39.86246,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Su 08:30-20:30",
+   "ph": "+7 863 322-41-31",
+   "s": "https://rnd.spravker.ru/vyezdnye-gruzovye-avtoservisy/",
+   "added": "2026-12-25",
+   "note": "spravker.ru"
+  },
+  {
+   "n": "Трак-Сервис",
+   "c": "Россия",
+   "w": "Саратов, пр. Строителей 37, корп. 1",
+   "a": 51.61184,
+   "o": 45.96568,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 09:00-21:00",
+   "ph": "+7 937 140-00-58",
+   "s": "https://saratov.spravker.ru/remont-dvigatelei-gruzovykh-avtomobilei/",
+   "added": "2026-12-25",
+   "note": "spravker.ru; pin at house 37"
+  },
+  {
+   "n": "Трак центр",
+   "c": "Казахстан",
+   "w": "Актобе, ул. Айтеке Би 11",
+   "a": 50.2794,
+   "o": 57.22236,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 09:00-18:00",
+   "ph": "+7 701 391-99-21",
+   "s": "https://aktobe.spravker.ru/remont-gruzovykh-avtomobilei/",
+   "added": "2026-12-25",
+   "note": "spravker.ru, commercial vehicle services"
+  },
+  {
+   "n": "Trucks & Trailers Service",
+   "c": "Румыния",
+   "w": "Лугож, Str. Tapiei 49A (объездная)",
+   "a": 45.6866,
+   "o": 21.93478,
+   "k": "help",
+   "sv": [
+    "repair",
+    "tyre",
+    "tow",
+    "24"
+   ],
+   "ph": "+40 764 156 222",
+   "s": "https://service-tir.ro/",
+   "added": "2026-12-25",
+   "note": "own site: tyres, towing, diagnostics, non-stop; pin on the street, not the exact building"
+  },
+  {
+   "n": "Matei Truck Service",
+   "c": "Румыния",
+   "w": "Шофроня (Арад), Str. 6 nr. 27",
+   "a": 46.27782,
+   "o": 21.31009,
+   "k": "help",
+   "sv": [
+    "repair",
+    "24"
+   ],
+   "ph": "+40 746 031 551",
+   "s": "https://matei-truck-service.ro/service-mobil-camioane-timisoara/",
+   "added": "2026-12-25",
+   "note": "own site: mobile workshop 24/7 for Arad, Timis, Bihor, Nadlac; pin in the village; workshop itself Mo-Fr 09-17, Sa 09-13"
+  },
+  {
+   "n": "Bear truck servis",
+   "c": "Словакия",
+   "w": "Кошице, Textilná 3233/8",
+   "a": 48.68706,
+   "o": 21.27925,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+421 918 155 144",
+   "s": "https://www.zlatestranky.sk/firmy/Ko%C5%A1ice+Ko%C5%A1ice/q_truck+servis/1/",
+   "added": "2026-12-25",
+   "note": "zlatestranky.sk, truck repair"
+  },
+  {
+   "n": "MI-NI truck servis",
+   "c": "Словакия",
+   "w": "Михаловце, Priemyselná 6",
+   "a": 48.74467,
+   "o": 21.89281,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+421 911 034 200",
+   "s": "https://www.zlatestranky.sk/firmy/Ko%C5%A1ice+Ko%C5%A1ice/q_truck+servis/1/",
+   "added": "2026-12-25",
+   "note": "zlatestranky.sk, truck service"
+  },
+  {
+   "n": "Mobilshin (выездной грузовой шиномонтаж)",
+   "c": "Беларусь",
+   "w": "Раков (Минск), пер. Северный 3А, трасса М1",
+   "a": 53.97337,
+   "o": 27.0517,
+   "k": "help",
+   "sv": [
+    "tyre",
+    "24"
+   ],
+   "ph": "+375 29 667-02-66",
+   "s": "https://mobilshin.by/vyyezdnoy-gruzovoy-shinomontazh-trassa-m1",
+   "added": "2026-12-25",
+   "note": "own site: mobile truck tyre service on M1; pin on the street"
+  },
+  {
+   "n": "Truck & Trailer Service",
+   "c": "Германия",
+   "w": "Хёрзельберг-Хайних (A4), Am Wolfsborn 4",
+   "a": 50.99563,
+   "o": 10.39533,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 36920 70010",
+   "s": "https://www.ford-trucks.de/standorte",
+   "added": "2026-12-25",
+   "note": "official Ford Trucks list"
+  },
+  {
+   "n": "Nutzfahrzeuge Wörth (Ford Trucks)",
+   "c": "Германия",
+   "w": "Вёрт-ан-дер-Донау (A3), Im Haslet 15-17",
+   "a": 49.00024,
+   "o": 12.38687,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 9482 909680",
+   "s": "https://www.ford-trucks.de/standorte",
+   "added": "2026-12-25",
+   "note": "official Ford Trucks list"
   }
  ],
  "searched": {
@@ -1706,6 +2174,25 @@
   "Питешти": "2026-12-24",
   "Попрад": "2026-12-24",
   "Ческе-Будеёвице": "2026-12-24",
-  "Грац": "2026-12-24"
+  "Грац": "2026-12-24",
+  "Клайпеда": "2026-12-25",
+  "Каунас": "2026-12-25",
+  "Вильнюс": "2026-12-25",
+  "Рига": "2026-12-25",
+  "Резекне": "2026-12-25",
+  "Волгоград": "2026-12-25",
+  "Ростов-на-Дону": "2026-12-25",
+  "Саратов": "2026-12-25",
+  "Астрахань": "2026-12-25",
+  "Актобе": "2026-12-25",
+  "Тимишоара": "2026-12-25",
+  "Лугож": "2026-12-25",
+  "Кошице": "2026-12-25",
+  "Михаловце": "2026-12-25",
+  "Минск (М1)": "2026-12-25",
+  "Бургас": "2026-12-25",
+  "Варна": "2026-12-25",
+  "Мишкольц": "2026-12-25",
+  "Дебрецен": "2026-12-25"
  }
 }
