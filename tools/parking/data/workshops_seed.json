@@ -2134,6 +2134,435 @@
    "s": "https://www.ford-trucks.de/standorte",
    "added": "2026-12-25",
    "note": "official Ford Trucks list"
+  },
+  {
+   "n": "Просервиз Русе (Q-Service Truck)",
+   "c": "Болгария",
+   "w": "Русе, бул. Тутракан 92",
+   "a": 43.86934,
+   "o": 25.99457,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+359 887 032 781",
+   "s": "https://qservicetruck.eu/en/bg/find-workshop",
+   "added": "2026-12-26",
+   "note": "official Q-Service Truck list; pin on the street"
+  },
+  {
+   "n": "КЗТ-Златанови (Q-Service Truck)",
+   "c": "Болгария",
+   "w": "Пловдив, ул. Недялка Шилева 22",
+   "a": 42.11965,
+   "o": 24.78981,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+359 898 557 676",
+   "s": "https://qservicetruck.eu/en/bg/find-workshop",
+   "added": "2026-12-26",
+   "note": "official Q-Service Truck list; pin on the street"
+  },
+  {
+   "n": "Truck136",
+   "c": "Россия",
+   "w": "Лосево (трасса М4 «Дон»), пр. Революции 57",
+   "a": 50.66143,
+   "o": 40.03698,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "tyre",
+    "reefer",
+    "tow"
+   ],
+   "h": "Mo-Sa 09:00-18:00",
+   "ph": "+7 910 738-00-11",
+   "s": "https://truck136.ru/",
+   "added": "2026-12-26",
+   "note": "own site: truck repair, tyres, reefer units, tow on M4; pin on the street"
+  },
+  {
+   "n": "ГЛС (ГлобалЛогистикСервис)",
+   "c": "Россия",
+   "w": "Новосемейкино (Самара), Солнечная ул. 3Ф-1",
+   "a": 53.3879,
+   "o": 50.34798,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 08:00-17:00",
+   "ph": "+7 846 226-65-50",
+   "s": "https://gls.su/",
+   "added": "2026-12-26",
+   "note": "own site: truck and bus repair, mobile crews; pin on the street"
+  },
+  {
+   "n": "ТрансМаркет",
+   "c": "Россия",
+   "w": "Уфа, Дёма, ул. Крайняя 4",
+   "a": 54.68354,
+   "o": 55.7968,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 09:00-18:00",
+   "ph": "+7 917 361-04-28",
+   "s": "https://tm-autoservice.ru/",
+   "added": "2026-12-26",
+   "note": "own site: KAMAZ, GAZ trucks only"
+  },
+  {
+   "n": "Thermo King ŞEKERPINAR",
+   "c": "Турция",
+   "w": "Чайырова (Коджаэли), Şekerpınar, Anadolu Cad. 22",
+   "a": 40.87101,
+   "o": 29.40507,
+   "k": "repair",
+   "sv": [
+    "reefer"
+   ],
+   "ph": "+90 262 888 66 00",
+   "s": "https://www.thermoking.com.tr/yetkili-servis",
+   "added": "2026-12-26",
+   "note": "official Thermo King Turkey list; pin on the street"
+  },
+  {
+   "n": "DBK (DAF, Iveco) Gdańsk",
+   "c": "Польша",
+   "w": "Гданьск, Lubowidzka 33",
+   "a": 54.32705,
+   "o": 18.53818,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+48 58 301 82 59",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "Scania Gdańsk",
+   "c": "Польша",
+   "w": "Ковале (Гданьск), Energetyczna 17",
+   "a": 54.31567,
+   "o": 18.55175,
+   "k": "repair",
+   "sv": [
+    "dealer"
+   ],
+   "ph": "+48 608 008 150",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "Volvo Trucks Pruszcz Gdański",
+   "c": "Польша",
+   "w": "Бендзешин (Прущ-Гданьский), 101",
+   "a": 54.23904,
+   "o": 18.60571,
+   "k": "repair",
+   "sv": [
+    "dealer"
+   ],
+   "ph": "+48 58 629 88 33",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "DBK Toruń",
+   "c": "Польша",
+   "w": "Торунь, Poznańska 290d",
+   "a": 52.97116,
+   "o": 18.56308,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+48 56 658 03 02",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "Scania Opole",
+   "c": "Польша",
+   "w": "Ополе, Wspólna 6",
+   "a": 50.68005,
+   "o": 17.86906,
+   "k": "repair",
+   "sv": [
+    "dealer"
+   ],
+   "ph": "+48 77 447 63 11",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "WTC Opole",
+   "c": "Польша",
+   "w": "Ополе, Wrocławska 151",
+   "a": 50.68083,
+   "o": 17.86461,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+48 77 402 65 31",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "Lontex Tarnów",
+   "c": "Польша",
+   "w": "Тарнув, Spokojna 20b",
+   "a": 50.03482,
+   "o": 20.98333,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+48 797 004 299",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "Gibas Service Center",
+   "c": "Польша",
+   "w": "Гожув-Велькопольский, Podmiejska 15a",
+   "a": 52.74031,
+   "o": 15.26246,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+48 693 040 146",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "Route A4",
+   "c": "Польша",
+   "w": "Згожелец, Słowiańska 13",
+   "a": 51.16493,
+   "o": 15.02886,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+48 75 764 00 00",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "Zasada Automotive Rzeszów",
+   "c": "Польша",
+   "w": "Жешув, Ludwika Chmury 32",
+   "a": 50.07225,
+   "o": 21.94008,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+48 17 788 64 00",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "TH Trucks București",
+   "c": "Румыния",
+   "w": "Кьяжна (Бухарест), Șoseaua de Centură 7-9",
+   "a": 44.43888,
+   "o": 25.96594,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+40 730 076 409",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "Auto Schunn Sibiu",
+   "c": "Румыния",
+   "w": "Шелимбэр (Сибиу), Strada Sibiului 71",
+   "a": 45.76757,
+   "o": 24.18439,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+40 374 427 066",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026; pin on the street"
+  },
+  {
+   "n": "Auto Schunn Arad",
+   "c": "Румыния",
+   "w": "Арад, Calea Radnei 247",
+   "a": 46.17508,
+   "o": 21.37009,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+40 257 286 680",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "Scania Senec",
+   "c": "Словакия",
+   "w": "Сенец (D1), Diaľničná cesta 4570/2A",
+   "a": 48.24176,
+   "o": 17.3614,
+   "k": "repair",
+   "sv": [
+    "dealer"
+   ],
+   "ph": "+421 903 419 137",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "Volvo Trucks Senec",
+   "c": "Словакия",
+   "w": "Сенец (D1), Diaľničná cesta 9",
+   "a": 48.23248,
+   "o": 17.36971,
+   "k": "repair",
+   "sv": [
+    "dealer"
+   ],
+   "ph": "+421 903 243 019",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "Volvo Trucks Kottingbrunn",
+   "c": "Австрия",
+   "w": "Коттингбрунн (A2), Etrichstraße 45-55",
+   "a": 47.95912,
+   "o": 16.25735,
+   "k": "repair",
+   "sv": [
+    "dealer"
+   ],
+   "ph": "+43 5 7500 14030",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026; pin on the street"
+  },
+  {
+   "n": "MAN Ansfelden (Linz)",
+   "c": "Австрия",
+   "w": "Ансфельден (Линц, A1), Gewerbepark 7",
+   "a": 48.21263,
+   "o": 14.27546,
+   "k": "repair",
+   "sv": [
+    "dealer"
+   ],
+   "ph": "+43 7229 8650",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "Tschann Wels",
+   "c": "Австрия",
+   "w": "Вельс, Westring 26",
+   "a": 48.14896,
+   "o": 13.98178,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+43 7242 45687",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-26",
+   "note": "Toll Collect service partner list, Dec 2026"
+  },
+  {
+   "n": "Термо Кинг Воронеж",
+   "c": "Россия",
+   "w": "Воронеж, Монтажный проезд 16А",
+   "a": 51.64726,
+   "o": 39.29263,
+   "k": "repair",
+   "sv": [
+    "reefer"
+   ],
+   "h": "Mo-Su 09:00-18:00",
+   "ph": "+7 473 220-40-40",
+   "s": "https://tk-vrn.ru/service/service2.php",
+   "added": "2026-12-26",
+   "note": "own site: Thermo King service; pin on the street"
+  },
+  {
+   "n": "Респект Трак Сервис",
+   "c": "Россия",
+   "w": "Индустриальный (Краснодар), ул. Безуленко 64",
+   "a": 45.10573,
+   "o": 39.10101,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 09:00-18:00",
+   "ph": "+7 928 257-25-25",
+   "s": "https://krasnodar.spravker.ru/remont-gruzovykh-avtomobilei/",
+   "added": "2026-12-26",
+   "note": "spravker.ru; pin on the street"
+  },
+  {
+   "n": "Росспецавто",
+   "c": "Россия",
+   "w": "Краснодар, Ростовское шоссе 43",
+   "a": 45.13382,
+   "o": 39.02444,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 09:00-18:00",
+   "ph": "+7 905 470-21-12",
+   "s": "https://krasnodar.spravker.ru/remont-gruzovykh-avtomobilei/",
+   "added": "2026-12-26",
+   "note": "spravker.ru: truck repair; pin at no. 43/1"
+  },
+  {
+   "n": "Иванов-Георгиев (Q-Service Truck)",
+   "c": "Болгария",
+   "w": "Две-Могили (Русе), ул. Младост 20",
+   "a": 43.60006,
+   "o": 25.87737,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+359 897 846 387",
+   "s": "https://qservicetruck.eu/en/bg/find-workshop",
+   "added": "2026-12-26",
+   "note": "official Q-Service Truck list; pin on the street"
   }
  ],
  "searched": {
@@ -2193,6 +2622,20 @@
   "Бургас": "2026-12-25",
   "Варна": "2026-12-25",
   "Мишкольц": "2026-12-25",
-  "Дебрецен": "2026-12-25"
+  "Дебрецен": "2026-12-25",
+  "Плевен": "2026-12-26",
+  "Воронеж": "2026-12-26",
+  "Краснодар": "2026-12-26",
+  "Самара": "2026-12-26",
+  "Уфа": "2026-12-26",
+  "Караганда": "2026-12-26",
+  "Кутаиси": "2026-12-26",
+  "Поти": "2026-12-26",
+  "Гюмри": "2026-12-26",
+  "Гданьск": "2026-12-26",
+  "Ополе": "2026-12-26",
+  "Сенец": "2026-12-26",
+  "Вена (юг)": "2026-12-26",
+  "Линц": "2026-12-26"
  }
 }
