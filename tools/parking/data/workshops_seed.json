@@ -2563,6 +2563,450 @@
    "s": "https://qservicetruck.eu/en/bg/find-workshop",
    "added": "2026-12-26",
    "note": "official Q-Service Truck list; pin on the street"
+  },
+  {
+   "n": "Volvo Trucks Anton Wagner",
+   "c": "Австрия",
+   "w": "Санкт-Пёльтен, Zdarskystraße 5",
+   "a": 48.16418,
+   "o": 15.62009,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+43 2742 216 6650",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "MAN Truck & Bus St. Pölten",
+   "c": "Австрия",
+   "w": "Санкт-Пёльтен, Harlander Straße 9",
+   "a": 48.17436,
+   "o": 15.62141,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+43 2742 881 841",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "Anton Wagner GmbH",
+   "c": "Австрия",
+   "w": "Ардаггер (A1), Betriebsgebiet Nord 21",
+   "a": 48.14614,
+   "o": 14.85544,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+43 7472 684 10",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "MAN Truck & Bus Vorchdorf",
+   "c": "Австрия",
+   "w": "Форхдорф (A1), Josef-Haas-Straße 2",
+   "a": 48.01473,
+   "o": 13.92019,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+43 7614 212 22",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "Scania Haag am Hausruck",
+   "c": "Австрия",
+   "w": "Хаг-ам-Хаусрукк (A8), Pramwald 11",
+   "a": 48.1998,
+   "o": 13.63917,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+43 7732 442 20",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "RLG Nutzfahrzeuge",
+   "c": "Австрия",
+   "w": "Зубен / St. Marienkirchen (A8), Andiesen 13",
+   "a": 48.39545,
+   "o": 13.42607,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+43 7711 334 00",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "Tschann Nutzfahrzeuge (DAF)",
+   "c": "Австрия",
+   "w": "Зальцбург, Samergasse 20",
+   "a": 47.81554,
+   "o": 13.0571,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+43 662 889 950",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "Pappas Tirol (Mercedes-Benz)",
+   "c": "Австрия",
+   "w": "Халль-ин-Тироль, Löfflerweg 2",
+   "a": 47.27618,
+   "o": 11.47353,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+43 5223 500 540",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "MAN Truck & Bus Wörgl",
+   "c": "Австрия",
+   "w": "Вёргль (A12), Gewerbepark 15",
+   "a": 47.48656,
+   "o": 12.04571,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+43 5332 700 03",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "Scania Kirchbichl",
+   "c": "Австрия",
+   "w": "Кирхбихль (A12), Europastraße 10",
+   "a": 47.49908,
+   "o": 12.07892,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+43 5332 732 84",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "NUFA Nutzfahrzeuge",
+   "c": "Австрия",
+   "w": "Ранквайль, Bundesstraße 74",
+   "a": 47.28237,
+   "o": 9.61934,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+43 5522 844 25",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "Tschann Rankweil (DAF)",
+   "c": "Австрия",
+   "w": "Ранквайль, Am Damm 6",
+   "a": 47.28252,
+   "o": 9.62158,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+43 5522 814 96",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "Daimler Truck Praha",
+   "c": "Чехия",
+   "w": "Прага, Стодулки, Bavorská 2666/16",
+   "a": 50.05496,
+   "o": 14.31532,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+420 271 077 525",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "Volvo Trucks Klecany",
+   "c": "Чехия",
+   "w": "Клецаны (Прага, D8), Zdibsko 495",
+   "a": 50.18233,
+   "o": 14.44901,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+420 724 483 791",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "DAF Trucks Praha",
+   "c": "Чехия",
+   "w": "Ржичаны, Jažlovice (D1), Zděbradská 61",
+   "a": 49.96656,
+   "o": 14.62258,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+420 323 626 221",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "MAN Truck & Bus Čestlice",
+   "c": "Чехия",
+   "w": "Честлице (Прага, D1), Obchodní 120",
+   "a": 49.99844,
+   "o": 14.58089,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+420 272 111 511",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "Scania Chrášťany",
+   "c": "Чехия",
+   "w": "Храштяны (Прага, D5), Sobínská 186",
+   "a": 50.05127,
+   "o": 14.27159,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+420 251 095 333",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "Scania Kosmonosy",
+   "c": "Чехия",
+   "w": "Космоносы (D10), Průmyslová 1315",
+   "a": 50.4294,
+   "o": 14.93643,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+420 739 543 668",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "Scanwest Plzeň",
+   "c": "Чехия",
+   "w": "Пльзень, U Letiště 2761/1",
+   "a": 49.73126,
+   "o": 13.34786,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+420 377 454 618",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "Mercedes-Benz Trucks Mojsiuk",
+   "c": "Польша",
+   "w": "Щецин, ul. Pomorska 88",
+   "a": 53.38573,
+   "o": 14.68604,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+48 91 480 87 22",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "Scania Kraków",
+   "c": "Польша",
+   "w": "Краков, ul. Tyniecka 231",
+   "a": 50.02265,
+   "o": 19.83033,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+48 12 261 70 00",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "MAN Transbud Nowa Huta",
+   "c": "Польша",
+   "w": "Краков, ul. Ujastek 11",
+   "a": 50.08489,
+   "o": 20.06726,
+   "k": "repair",
+   "sv": [
+    "dealer",
+    "repair"
+   ],
+   "ph": "+48 12 681 82 90",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "Etmus",
+   "c": "Польша",
+   "w": "Бяла-Подляска, ul. Sidorska 117c",
+   "a": 52.02102,
+   "o": 23.17225,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+48 83 343 10 10",
+   "s": "https://www.toll-collect.de/static/media/tc/informationen_tc/nutzer/servicepartner_netz/sp_netz.pdf",
+   "added": "2026-12-27",
+   "note": "Toll Collect service partner list; address pin (Nominatim)"
+  },
+  {
+   "n": "АК Барс Трак",
+   "c": "Россия",
+   "w": "Казань, ул. Кадышевская 1",
+   "a": 55.91703,
+   "o": 49.15099,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Su 08:00-20:00",
+   "ph": "+7 987 215-88-08",
+   "s": "https://kazan.spravker.ru/tekhnicheskoe-obsluzhivanie-gruzovykh-avtomobilei/",
+   "added": "2026-12-27",
+   "note": "spravker.ru truck repair listing; address pin (Nominatim)"
+  },
+  {
+   "n": "Альфаскан (Sitrak)",
+   "c": "Россия",
+   "w": "Новониколаевский (Казань), ул. Центральная 1Б",
+   "a": 55.90036,
+   "o": 48.95872,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "24/7",
+   "ph": "+7 960 056-52-46",
+   "s": "https://kazan.spravker.ru/tekhnicheskoe-obsluzhivanie-gruzovykh-avtomobilei/",
+   "added": "2026-12-27",
+   "note": "spravker.ru truck repair listing; address pin (Nominatim)"
+  },
+  {
+   "n": "Манрус",
+   "c": "Россия",
+   "w": "Нижний Новгород, ул. Вторчермета 1",
+   "a": 56.30981,
+   "o": 43.85895,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 09:00-18:00",
+   "ph": "+7 831 413-17-47",
+   "s": "https://novgorod.spravker.ru/kuzovnoi-remont-gruzovykh-avtomobilei/",
+   "added": "2026-12-27",
+   "note": "spravker.ru truck repair listing; address pin (Nominatim)"
+  },
+  {
+   "n": "ГрузМоторс",
+   "c": "Россия",
+   "w": "Нижний Новгород, ул. Федосеенко 45А",
+   "a": 56.34045,
+   "o": 43.81654,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Sa 08:00-20:00",
+   "ph": "+7 906 362-44-49",
+   "s": "https://novgorod.spravker.ru/kuzovnoi-remont-gruzovykh-avtomobilei/",
+   "added": "2026-12-27",
+   "note": "spravker.ru truck repair listing; address pin (Nominatim)"
+  },
+  {
+   "n": "Фаворит Трак",
+   "c": "Россия",
+   "w": "Нижний Новгород, Московское шоссе 298",
+   "a": 56.31133,
+   "o": 43.83151,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 09:00-18:00",
+   "ph": "+7 961 633-66-80",
+   "s": "https://novgorod.spravker.ru/kuzovnoi-remont-gruzovykh-avtomobilei/",
+   "added": "2026-12-27",
+   "note": "spravker.ru truck repair listing; address pin (Nominatim)"
   }
  ],
  "searched": {
@@ -2636,6 +3080,20 @@
   "Ополе": "2026-12-26",
   "Сенец": "2026-12-26",
   "Вена (юг)": "2026-12-26",
-  "Линц": "2026-12-26"
+  "Линц": "2026-12-26",
+  "Санкт-Пёльтен": "2026-12-27",
+  "Зальцбург": "2026-12-27",
+  "Тироль (A12)": "2026-12-27",
+  "Прага": "2026-12-27",
+  "Пльзень": "2026-12-27",
+  "Щецин": "2026-12-27",
+  "Краков": "2026-12-27",
+  "Бяла-Подляска": "2026-12-27",
+  "Казань": "2026-12-27",
+  "Нижний Новгород": "2026-12-27",
+  "Пенза": "2026-12-27",
+  "Екатеринбург": "2026-12-27",
+  "Атырау": "2026-12-27",
+  "Хашури": "2026-12-27"
  }
 }
