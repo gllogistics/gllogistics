@@ -19,8 +19,9 @@ ul{padding-left:20px}a{color:var(--brand)}
 <body>
 <main>
 <h1>GLL drivers assistant</h1>
-<p class="sub">Политика конфиденциальности · Privacy policy · Գաղտնիության քաղաքականություն · действует с 05.12.2026 / effective 5 Dec 2026 / գործում է 05.12.2026-ից</p>
+<p class="sub">Политика конфиденциальности · Privacy policy · Գաղտնիության քաղաքականություն · действует с 28.12.2026 / effective 28 Dec 2026 / գործում է 28.12.2026-ից</p>
 <nav><a href="#ru">Русский</a><a href="#en">English</a><a href="#hy">Հայերեն</a></nav>
+<nav><a href="#delete-ru">Удалить аккаунт</a><a href="#delete">Delete account</a><a href="#delete-hy">Ջնջել հաշիվը</a></nav>
 
 <section id="ru" lang="ru">
 <h2>Кто мы</h2>
@@ -28,7 +29,11 @@ ul{padding-left:20px}a{color:var(--brand)}
 <h2>Регистрация</h2>
 <p>Для пользования приложением нужна регистрация. Мы получаем: имя и фамилию, компанию (перевозчика), номер телефона, e-mail (по желанию), страну, язык приложения, версию и время вашего согласия с Соглашением пользователя. Пароль, который вы придумываете, хранится только в виде необратимого хэша (PBKDF2) — его не видит никто, включая нас.</p>
 <h2>Подтверждение телефона</h2>
-<p>Номер подтверждается сообщением с кодом, которое вы сами отправляете в WhatsApp на номер GL Logistics. Мы видим номер отправителя и сверяем его с указанным при регистрации. Мы не отправляем вам SMS.</p>
+<p>Если приложение просит подтвердить номер, это делается сообщением с кодом, которое вы сами отправляете в WhatsApp на номер GL Logistics. Мы видим номер отправителя и сверяем его с указанным при регистрации. Мы не отправляем вам SMS.</p>
+<h2>Вход и восстановление пароля</h2>
+<p>Если вы забыли пароль, код для нового пароля приходит на e-mail вашего аккаунта; письмо отправляет по нашему поручению сервис Resend. Если вы включили вход по отпечатку или Face ID, логин и пароль хранятся в защищённом хранилище вашего телефона. Сам отпечаток и лицо проверяет телефон: приложение их не получает.</p>
+<h2>Заявки на оформление</h2>
+<p>Если вы отправляете заявку в разделе «Оформление», мы получаем услугу, страну, номер машины, имя, телефон и ваш комментарий. Заявка приходит на e-mail GL Logistics (через сервис Resend) или в WhatsApp, если вы выбрали его. Мы используем её, чтобы выполнить заявку и связаться с вами.</p>
 <h2>Маршруты и сотрудничество</h2>
 <ul>
 <li><b>Что собирается.</b> Только когда включён режим водителя (кнопка «В РЕЙС»), приложение раз в 30 минут (или после 30 км пути) сохраняет примерное местоположение — координаты, округлённые примерно до 1 км, и время — и передаёт их GL Logistics. В режиме водителя это происходит и при выключенном экране; в шторке уведомлений всё время видно сообщение приложения. Когда режим водителя выключен, местоположение не собирается.</li>
@@ -40,12 +45,12 @@ ul{padding-left:20px}a{color:var(--brand)}
 <h2>Сроки хранения</h2>
 <p>Точки маршрутов — не дольше 12 месяцев, затем удаляются автоматически. Регистрация — пока вы пользуетесь приложением или пока вы её не удалите.</p>
 <h2>Внешние сервисы карты и маршрутов</h2>
-<p>Чтобы показать карту, найти адрес и проложить маршрут, приложение обращается к сервисам: наш сервер маршрутов для грузовиков (Oracle Cloud, Франкфурт), открытые сервисы OpenStreetMap — плитки карты (OpenStreetMap, OpenFreeMap), поиск адресов (Photon, Nominatim), маршруты (Valhalla FOSSGIS, OSRM), данные о стоянках (Overpass), а также наши серверы на gllogistics.org и Cloudflare (база стоянок, очереди на границах, настройки приложения). В этих запросах передаются точки на карте, нужные для ответа (например, начало и конец маршрута), но не ваше имя и телефон; серверы видят обычные технические данные (IP-адрес, тип устройства), как при открытии любого сайта.</p>
+<p>Чтобы показать карту, найти адрес и проложить маршрут, приложение обращается к сервисам: наш сервер маршрутов для грузовиков (Oracle Cloud, Франкфурт), открытые сервисы OpenStreetMap — плитки карты (OpenStreetMap, OpenFreeMap), поиск адресов (Photon, Nominatim, а также Google Places через наш сервер), маршруты (Valhalla FOSSGIS, OSRM), данные о стоянках (Overpass), а также наши серверы на gllogistics.org и Cloudflare (база стоянок, очереди на границах, настройки приложения). В этих запросах передаются точки на карте, нужные для ответа (например, начало и конец маршрута), но не ваше имя и телефон; серверы видят обычные технические данные (IP-адрес, тип устройства), как при открытии любого сайта.</p>
 <h2>Сообщения водителей</h2>
-<p>Если вы сообщаете другим водителям о низком мосте, ограничении веса, плохой стоянке или закрытой дороге, сохраняются место (точка на карте), вид сообщения, время и случайный номер устройства, созданный приложением, — без имени и телефона. Сообщение видно всем пользователям, пока оно актуально (от 3 дней для закрытой дороги до 2 лет для моста), и удаляется через 30 дней после этого. Для защиты от спама на сутки сохраняется необратимый хэш IP-адреса.</p>
-<h2>Удаление данных и отказ</h2>
+<p>Если вы добавляете место (например, мастерскую), другие пользователи видят то, что вы о нём указали. Если вы сообщаете другим водителям о низком мосте, ограничении веса, плохой стоянке или закрытой дороге, сохраняются место (точка на карте), вид сообщения, время и случайный номер устройства, созданный приложением, — без имени и телефона. Сообщение видно всем пользователям, пока оно актуально (от 3 дней для закрытой дороги до 2 лет для моста), и удаляется через 30 дней после этого. Для защиты от спама на сутки сохраняется необратимый хэш IP-адреса.</p>
+<h2 id="delete-ru">Удаление аккаунта и данных, отказ</h2>
 <ul>
-<li><b>В приложении:</b> значок 👤 вверху экрана → «Личный кабинет» → в самом низу «Удалить мои данные». Регистрация и все точки маршрутов удаляются с сервера сразу и полностью.</li>
+<li><b>В приложении:</b> значок 👤 вверху экрана → «Личный кабинет» → «Управление аккаунтом» → «Политика конфиденциальности» → в самом низу «Удалить мои данные». Регистрация и все точки маршрутов удаляются с сервера сразу и полностью.</li>
 <li><b>Без приложения:</b> напишите на <a href="mailto:info@gllogistics.org?subject=Delete%20my%20GLL%20drivers%20assistant%20data">info@gllogistics.org</a> с темой «Удалить мои данные» и укажите номер телефона, с которым вы регистрировались. Мы удалим данные в течение 30 дней и ответим вам.</li>
 <li>Отказаться от передачи маршрутов можно, не включая режим водителя, или удалив регистрацию. Доступ к местоположению можно отозвать в настройках телефона в любой момент.</li>
 <li>Вы также вправе запросить копию своих данных или исправить их, написав на тот же адрес.</li>
@@ -64,7 +69,11 @@ ul{padding-left:20px}a{color:var(--brand)}
 <h2>Registration</h2>
 <p>Registration is needed to use the app. We receive: your full name, company (carrier), phone number, e-mail (optional), country, app language, and the version and time of your consent to the User agreement. The password you choose is stored only as a one-way hash (PBKDF2) — nobody can read it, including us.</p>
 <h2>Phone confirmation</h2>
-<p>The number is confirmed by a message with a code that you send yourself in WhatsApp to the GL Logistics number. We see the sender’s number and compare it with the one you registered. We do not send you SMS.</p>
+<p>If the app asks you to confirm the number, this is done by a message with a code that you send yourself in WhatsApp to the GL Logistics number. We see the sender’s number and compare it with the one you registered. We do not send you SMS.</p>
+<h2>Sign-in and password reset</h2>
+<p>If you forget your password, a code for a new one comes to the e-mail of your account; the message is sent on our behalf by Resend. If you turn on sign-in by fingerprint or Face ID, your login and password are kept in your phone’s secure storage. The phone itself checks the fingerprint or face: the app does not receive them.</p>
+<h2>Paperwork requests</h2>
+<p>If you send a request in the “Paperwork” section, we receive the service, country, truck plate number, name, phone and your note. The request comes to GL Logistics by e-mail (through Resend), or by WhatsApp if you choose it. We use it to carry out the request and to contact you.</p>
 <h2>Routes and cooperation</h2>
 <ul>
 <li><b>What is collected.</b> Only while driver mode is on (the “START TRIP” button), every 30 minutes (or after 30 km) the app records a rough location — coordinates rounded to about 1 km, and the time — and sends it to GL Logistics. In driver mode this also happens while the screen is off; an app notification is shown the whole time. When driver mode is off, no location is collected.</li>
@@ -76,12 +85,12 @@ ul{padding-left:20px}a{color:var(--brand)}
 <h2>Retention</h2>
 <p>Route points: at most 12 months, then deleted automatically. Registration: while you use the app or until you delete it.</p>
 <h2>Outside map and route services</h2>
-<p>To show the map, find addresses and plan routes, the app calls: our own truck route server (Oracle Cloud, Frankfurt), open OpenStreetMap services — map tiles (OpenStreetMap, OpenFreeMap), address search (Photon, Nominatim), routing (Valhalla FOSSGIS, OSRM), truck park data (Overpass) — and our servers on gllogistics.org and Cloudflare (truck park database, border queues, app settings). These requests carry the map points needed for the answer (for example the start and end of a route), not your name or phone; the servers see the usual technical data (IP address, device type), as with any website.</p>
+<p>To show the map, find addresses and plan routes, the app calls: our own truck route server (Oracle Cloud, Frankfurt), open OpenStreetMap services — map tiles (OpenStreetMap, OpenFreeMap), address search (Photon, Nominatim, and Google Places through our server), routing (Valhalla FOSSGIS, OSRM), truck park data (Overpass) — and our servers on gllogistics.org and Cloudflare (truck park database, border queues, app settings). These requests carry the map points needed for the answer (for example the start and end of a route), not your name or phone; the servers see the usual technical data (IP address, device type), as with any website.</p>
 <h2>Driver reports</h2>
-<p>If you report a low bridge, weight limit, bad truck park or closed road to other drivers, the place (a map point), the kind of report, the time and a random device number made by the app are stored — without name or phone. The report is visible to all users while it is relevant (from 3 days for a closed road to 2 years for a bridge) and is deleted 30 days after that. To stop spam, a one-way hash of the IP address is kept for a day.</p>
-<h2>Deleting data and withdrawing consent</h2>
+<p>If you add a place (for example a workshop), other users see what you wrote about it. If you report a low bridge, weight limit, bad truck park or closed road to other drivers, the place (a map point), the kind of report, the time and a random device number made by the app are stored — without name or phone. The report is visible to all users while it is relevant (from 3 days for a closed road to 2 years for a bridge) and is deleted 30 days after that. To stop spam, a one-way hash of the IP address is kept for a day.</p>
+<h2 id="delete">Deleting your account and data, withdrawing consent</h2>
 <ul>
-<li><b>In the app:</b> the 👤 icon at the top of the screen → “My account” → “Delete my data” at the very bottom. The registration and all route points are deleted from the server at once and completely.</li>
+<li><b>In the app:</b> the 👤 icon at the top of the screen → “My account” → “Manage account” → “Privacy policy” → “Delete my data” at the very bottom. The registration and all route points are deleted from the server at once and completely.</li>
 <li><b>Without the app:</b> write to <a href="mailto:info@gllogistics.org?subject=Delete%20my%20GLL%20drivers%20assistant%20data">info@gllogistics.org</a> with the subject “Delete my data” and give the phone number you registered with. We delete the data within 30 days and reply to you.</li>
 <li>You can stop route sharing by not turning on driver mode, or by deleting your registration. Location access can be revoked in phone settings at any time.</li>
 <li>You may also ask for a copy of your data or correct it by writing to the same address.</li>
@@ -100,7 +109,11 @@ ul{padding-left:20px}a{color:var(--brand)}
 <h2>Գրանցում</h2>
 <p>Հավելվածից օգտվելու համար անհրաժեշտ է գրանցում։ Մենք ստանում ենք՝ անուն ազգանունը, ընկերությունը (փոխադրողին), հեռախոսահամարը, էլ. փոստը (ըստ ցանկության), երկիրը, հավելվածի լեզուն, Օգտատիրոջ համաձայնագրին ձեր համաձայնության տարբերակը և ժամանակը։ Ձեր ընտրած գաղտնաբառը պահվում է միայն անշրջելի հեշի տեսքով (PBKDF2). այն ոչ ոք չի տեսնում, այդ թվում՝ մենք։</p>
 <h2>Հեռախոսի հաստատում</h2>
-<p>Համարը հաստատվում է կոդով հաղորդագրությամբ, որը դուք ինքներդ եք ուղարկում WhatsApp-ով GL Logistics-ի համարին։ Մենք տեսնում ենք ուղարկողի համարը և համեմատում գրանցման ժամանակ նշվածի հետ։ Մենք ձեզ SMS չենք ուղարկում։</p>
+<p>Եթե հավելվածը խնդրում է հաստատել համարը, դա արվում է կոդով հաղորդագրությամբ, որը դուք ինքներդ եք ուղարկում WhatsApp-ով GL Logistics-ի համարին։ Մենք տեսնում ենք ուղարկողի համարը և համեմատում գրանցման ժամանակ նշվածի հետ։ Մենք ձեզ SMS չենք ուղարկում։</p>
+<h2>Մուտք և գաղտնաբառի վերականգնում</h2>
+<p>Եթե մոռացել եք գաղտնաբառը, նորի համար կոդը գալիս է ձեր հաշվի էլ. փոստին. նամակը մեր հանձնարարությամբ ուղարկում է Resend ծառայությունը։ Եթե միացրել եք մուտքը մատնահետքով կամ Face ID-ով, մուտքանունն ու գաղտնաբառը պահվում են ձեր հեռախոսի պաշտպանված պահոցում։ Մատնահետքը և դեմքը ստուգում է հեռախոսը. հավելվածը դրանք չի ստանում։</p>
+<h2>Ձևակերպման հայտեր</h2>
+<p>Եթե հայտ եք ուղարկում «Ձևակերպում» բաժնում, մենք ստանում ենք ծառայությունը, երկիրը, մեքենայի համարանիշը, անունը, հեռախոսը և ձեր նշումը։ Հայտը GL Logistics-ին հասնում է էլ. փոստով (Resend ծառայության միջոցով) կամ WhatsApp-ով, եթե այն եք ընտրել։ Մենք այն օգտագործում ենք հայտը կատարելու և ձեզ հետ կապվելու համար։</p>
 <h2>Երթուղիներ և համագործակցություն</h2>
 <ul>
 <li><b>Ինչ է հավաքվում։</b> Միայն երբ վարորդի ռեժիմը միացված է («ՍԿՍԵԼ ԵՐԹԸ» կոճակով), հավելվածը 30 րոպեն մեկ (կամ 30 կմ-ից հետո) պահպանում է մոտավոր գտնվելու վայրը՝ մոտ 1 կմ ճշտությամբ կլորացված կոորդինատները և ժամանակը, և փոխանցում GL Logistics-ին։ Վարորդի ռեժիմում դա տեղի է ունենում նաև անջատված էկրանի դեպքում. ծանուցումների վահանակում ամբողջ ժամանակ երևում է հավելվածի հաղորդագրությունը։ Երբ վարորդի ռեժիմն անջատված է, գտնվելու վայրը չի հավաքվում։</li>
@@ -112,12 +125,12 @@ ul{padding-left:20px}a{color:var(--brand)}
 <h2>Պահպանման ժամկետներ</h2>
 <p>Երթուղիների կետերը՝ ոչ ավելի, քան 12 ամիս, որից հետո ջնջվում են ինքնաշխատ։ Գրանցումը՝ քանի դեռ օգտվում եք հավելվածից կամ մինչև այն ջնջեք։</p>
 <h2>Քարտեզի և երթուղիների արտաքին ծառայություններ</h2>
-<p>Քարտեզը ցույց տալու, հասցեներ գտնելու և երթուղի կառուցելու համար հավելվածը դիմում է՝ բեռնատարների երթուղիների մեր սերվերին (Oracle Cloud, Ֆրանկֆուրտ), OpenStreetMap-ի բաց ծառայություններին՝ քարտեզի սալիկներ (OpenStreetMap, OpenFreeMap), հասցեների որոնում (Photon, Nominatim), երթուղիներ (Valhalla FOSSGIS, OSRM), կայանատեղիների տվյալներ (Overpass), ինչպես նաև մեր սերվերներին gllogistics.org-ում և Cloudflare-ում (կայանատեղիների բազա, սահմանային հերթեր, հավելվածի կարգավորումներ)։ Այս հարցումներում փոխանցվում են պատասխանի համար անհրաժեշտ կետերը քարտեզի վրա (օրինակ՝ երթուղու սկիզբն ու վերջը), բայց ոչ ձեր անունը կամ հեռախոսը. սերվերները տեսնում են սովորական տեխնիկական տվյալներ (IP հասցե, սարքի տեսակ), ինչպես ցանկացած կայք բացելիս։</p>
+<p>Քարտեզը ցույց տալու, հասցեներ գտնելու և երթուղի կառուցելու համար հավելվածը դիմում է՝ բեռնատարների երթուղիների մեր սերվերին (Oracle Cloud, Ֆրանկֆուրտ), OpenStreetMap-ի բաց ծառայություններին՝ քարտեզի սալիկներ (OpenStreetMap, OpenFreeMap), հասցեների որոնում (Photon, Nominatim, ինչպես նաև Google Places՝ մեր սերվերի միջոցով), երթուղիներ (Valhalla FOSSGIS, OSRM), կայանատեղիների տվյալներ (Overpass), ինչպես նաև մեր սերվերներին gllogistics.org-ում և Cloudflare-ում (կայանատեղիների բազա, սահմանային հերթեր, հավելվածի կարգավորումներ)։ Այս հարցումներում փոխանցվում են պատասխանի համար անհրաժեշտ կետերը քարտեզի վրա (օրինակ՝ երթուղու սկիզբն ու վերջը), բայց ոչ ձեր անունը կամ հեռախոսը. սերվերները տեսնում են սովորական տեխնիկական տվյալներ (IP հասցե, սարքի տեսակ), ինչպես ցանկացած կայք բացելիս։</p>
 <h2>Վարորդների հաղորդումներ</h2>
-<p>Եթե այլ վարորդներին հաղորդում եք ցածր կամրջի, քաշի սահմանափակման, վատ կայանատեղիի կամ փակ ճանապարհի մասին, պահպանվում են վայրը (կետ քարտեզի վրա), հաղորդման տեսակը, ժամանակը և հավելվածի ստեղծած սարքի պատահական համարը՝ առանց անվան և հեռախոսի։ Հաղորդումը տեսանելի է բոլոր օգտատերերին, քանի դեռ արդիական է (փակ ճանապարհի համար՝ 3 օրից մինչև կամրջի համար՝ 2 տարի), և ջնջվում է դրանից 30 օր անց։ Սպամից պաշտպանվելու համար մեկ օրով պահպանվում է IP հասցեի անշրջելի հեշը։</p>
-<h2>Տվյալների ջնջում և համաձայնության հետկանչ</h2>
+<p>Եթե ավելացնում եք վայր (օրինակ՝ արհեստանոց), մյուս օգտատերերը տեսնում են այն, ինչ դրա մասին նշել եք։ Եթե այլ վարորդներին հաղորդում եք ցածր կամրջի, քաշի սահմանափակման, վատ կայանատեղիի կամ փակ ճանապարհի մասին, պահպանվում են վայրը (կետ քարտեզի վրա), հաղորդման տեսակը, ժամանակը և հավելվածի ստեղծած սարքի պատահական համարը՝ առանց անվան և հեռախոսի։ Հաղորդումը տեսանելի է բոլոր օգտատերերին, քանի դեռ արդիական է (փակ ճանապարհի համար՝ 3 օրից մինչև կամրջի համար՝ 2 տարի), և ջնջվում է դրանից 30 օր անց։ Սպամից պաշտպանվելու համար մեկ օրով պահպանվում է IP հասցեի անշրջելի հեշը։</p>
+<h2 id="delete-hy">Հաշվի և տվյալների ջնջում, համաձայնության հետկանչ</h2>
 <ul>
-<li><b>Հավելվածում՝</b> 👤 նշանը էկրանի վերևում → «Իմ հաշիվը» → ամենաներքևում «Ջնջել իմ տվյալները»։ Գրանցումը և երթուղիների բոլոր կետերը սերվերից ջնջվում են անմիջապես և ամբողջությամբ։</li>
+<li><b>Հավելվածում՝</b> 👤 նշանը էկրանի վերևում → «Իմ հաշիվը» → «Հաշվի կառավարում» → «Գաղտնիության քաղաքականություն» → ամենաներքևում «Ջնջել իմ տվյալները»։ Գրանցումը և երթուղիների բոլոր կետերը սերվերից ջնջվում են անմիջապես և ամբողջությամբ։</li>
 <li><b>Առանց հավելվածի՝</b> գրեք <a href="mailto:info@gllogistics.org?subject=Delete%20my%20GLL%20drivers%20assistant%20data">info@gllogistics.org</a> հասցեին «Ջնջել իմ տվյալները» թեմայով և նշեք այն հեռախոսահամարը, որով գրանցվել եք։ Մենք կջնջենք տվյալները 30 օրվա ընթացքում և կպատասխանենք ձեզ։</li>
 <li>Երթուղիների փոխանցումից կարող եք հրաժարվել՝ չմիացնելով վարորդի ռեժիմը կամ ջնջելով գրանցումը։ Գտնվելու վայրի թույլտվությունը կարող եք ցանկացած պահի հետ կանչել հեռախոսի կարգավորումներում։</li>
 <li>Նույն հասցեով գրելով՝ կարող եք նաև պահանջել ձեր տվյալների պատճենը կամ ուղղել դրանք։</li>
