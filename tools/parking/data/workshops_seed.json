@@ -3007,6 +3007,388 @@
    "s": "https://novgorod.spravker.ru/kuzovnoi-remont-gruzovykh-avtomobilei/",
    "added": "2026-12-27",
    "note": "spravker.ru truck repair listing; address pin (Nominatim)"
+  },
+  {
+   "n": "ТракСервисБрест",
+   "c": "Беларусь",
+   "w": "Брест, Коммерческая ул. 17",
+   "a": 52.13137,
+   "o": 23.76937,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+375 29 829 66 22",
+   "s": "https://brest.ibiz.by/avtomobilnaya-tehnika-uslugi-transport/remont-gruzovyh-avtomobiley",
+   "added": "2026-12-28",
+   "note": "ibiz.by listing, truck and trailer repair; address pin (Nominatim)"
+  },
+  {
+   "n": "ТрансСервисБрест",
+   "c": "Беларусь",
+   "w": "Брест, Катин Бор 99Б",
+   "a": 52.14129,
+   "o": 23.66011,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+375 29 797 81 89",
+   "s": "https://brest.ibiz.by/avtomobilnaya-tehnika-uslugi-transport/remont-gruzovyh-avtomobiley",
+   "added": "2026-12-28",
+   "note": "ibiz.by listing, all truck makes; address pin (Nominatim)"
+  },
+  {
+   "n": "Трансконсалт Сервис (Ford Trucks)",
+   "c": "Беларусь",
+   "w": "Брест, ул. Лейтенанта Рябцева 108В",
+   "a": 52.13664,
+   "o": 23.6702,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo-Su 09:00-21:00",
+   "ph": "+375 29 789 84 84",
+   "s": "https://truck-service.by/",
+   "added": "2026-12-28",
+   "note": "own site; address pin (Nominatim)"
+  },
+  {
+   "n": "М-Тракс (MAN, Hino, Fuso, Hyundai)",
+   "c": "Россия",
+   "w": "Дружино (Омск), Придорожная ул. 61",
+   "a": 55.01438,
+   "o": 73.15655,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "h": "Mo-Su 09:00-21:00",
+   "ph": "+7 3812 35-64-50",
+   "s": "https://omsk.spravker.ru/vyezdnye-gruzovye-avtoservisy/",
+   "added": "2026-12-28",
+   "note": "spravker.ru truck service listing; address pin (Nominatim)"
+  },
+  {
+   "n": "Евросибтрак",
+   "c": "Россия",
+   "w": "Омск, ул. 22 Декабря 83",
+   "a": 54.94529,
+   "o": 73.29729,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Su 09:00-21:00",
+   "ph": "+7 3812 21-77-15",
+   "s": "https://omsk.spravker.ru/vyezdnye-gruzovye-avtoservisy/",
+   "added": "2026-12-28",
+   "note": "spravker.ru truck service listing; address pin (Nominatim)"
+  },
+  {
+   "n": "ОмскСкан",
+   "c": "Россия",
+   "w": "Омск, Семиреченская ул. 130, корп. 9",
+   "a": 54.93571,
+   "o": 73.2859,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Su 08:00-20:00",
+   "ph": "+7 800 770-00-88",
+   "s": "https://omsk.spravker.ru/remont-gruzovykh-avtomobilei/",
+   "added": "2026-12-28",
+   "note": "spravker.ru truck repair listing; address pin (Nominatim)"
+  },
+  {
+   "n": "Kadex (sunkvežimių ir autobusų servisas)",
+   "c": "Литва",
+   "w": "Пажагеняй (Паневежис), Šilagalio g. 1",
+   "a": 55.69841,
+   "o": 24.38127,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+370 45 505077",
+   "s": "https://www.auto.lt/paieska/sunkvežimių+remontas/Panevėžys",
+   "added": "2026-12-28",
+   "note": "auto.lt truck repair listing; address pin (Nominatim)"
+  },
+  {
+   "n": "Schmitz Cargobull Baltic, servisas",
+   "c": "Литва",
+   "w": "Паневежис, Pramonės g. 16A",
+   "a": 55.75728,
+   "o": 24.32271,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+370 655 52042",
+   "s": "https://www.auto.lt/paieska/sunkvežimių+remontas/Panevėžys",
+   "added": "2026-12-28",
+   "note": "auto.lt truck repair listing, trailer service; address pin (Nominatim)"
+  },
+  {
+   "n": "Adampolis Marijampolė",
+   "c": "Литва",
+   "w": "Мариямполе, Kauno g. 139B",
+   "a": 54.58002,
+   "o": 23.37254,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+370 685 61689",
+   "s": "https://www.auto.lt/paieska/sunkve%C5%BEimi%C5%B3+remontas/Marijampol%C4%97",
+   "added": "2026-12-28",
+   "note": "auto.lt truck repair listing; address pin (Nominatim)"
+  },
+  {
+   "n": "Volvo Truck Center Oradea",
+   "c": "Румыния",
+   "w": "Орадя, Calea Borșului 39A",
+   "a": 47.09391,
+   "o": 21.86895,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+40 21 529 97 00",
+   "s": "https://www.volvotrucks.ro/ro-ro/services/contact.html",
+   "added": "2026-12-28",
+   "note": "official Volvo Trucks list; address pin (Nominatim)"
+  },
+  {
+   "n": "ATP Motors – service camioane",
+   "c": "Румыния",
+   "w": "Орадя, Calea Borșului 34B",
+   "a": 47.0905,
+   "o": 21.8723,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 08:00-16:30",
+   "ph": "+40 371 519 291",
+   "s": "https://atp-group.ro/service/oradea/service-camioane",
+   "added": "2026-12-28",
+   "note": "own site, truck service page; point from its map"
+  },
+  {
+   "n": "Martex Truck Bydgoszcz",
+   "c": "Польша",
+   "w": "Быдгощ, Toruńska 139A",
+   "a": 53.11864,
+   "o": 18.07015,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 07:00-16:00; Sa 07:00-13:00",
+   "ph": "+48 52 324 67 91",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-28",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Włocławek",
+   "c": "Польша",
+   "w": "Влоцлавек, Kruszyńska 35",
+   "a": 52.64139,
+   "o": 19.06046,
+   "k": "parts",
+   "sv": [],
+   "ph": "+48 54 234 95 04",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-28",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Bielsko-Biała",
+   "c": "Польша",
+   "w": "Бельско-Бяла, Żywiecka 266",
+   "a": 49.79042,
+   "o": 19.06857,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 07:00-17:00; Sa 07:00-13:00",
+   "ph": "+48 33 815 11 74",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-28",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Częstochowa",
+   "c": "Польша",
+   "w": "Ченстохова, Al. Wojska Polskiego 88",
+   "a": 50.77004,
+   "o": 19.16254,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-13:00",
+   "ph": "+48 34 500 55 55",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-28",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Katowice",
+   "c": "Польша",
+   "w": "Катовице, Kombajnistów 90",
+   "a": 50.24309,
+   "o": 18.98064,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 07:00-17:00; Sa 07:00-13:00",
+   "ph": "+48 32 353 12 48",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-28",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Ostrów Mazowiecka",
+   "c": "Польша",
+   "w": "Острув-Мазовецка, Lubiejewska 71A",
+   "a": 52.81606,
+   "o": 21.88951,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-18:00; Sa 08:00-14:00",
+   "ph": "+48 29 644 68 80",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-28",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Radom",
+   "c": "Польша",
+   "w": "Велёгура (Радом), Warszawska 90",
+   "a": 51.47142,
+   "o": 21.13551,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 07:00-17:00; Sa 07:00-14:00",
+   "ph": "+48 48 389 00 01",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-28",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Lublin",
+   "c": "Польша",
+   "w": "Люблин, Tokarska 22",
+   "a": 51.23977,
+   "o": 22.61665,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 07:00-17:00; Sa 08:00-13:00",
+   "ph": "+48 81 749 21 66",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-28",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Zamość",
+   "c": "Польша",
+   "w": "Замосць, Starowiejska 33A",
+   "a": 50.73201,
+   "o": 23.27747,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-14:00",
+   "ph": "+48 84 639 44 49",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-28",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Poznań – Sady",
+   "c": "Польша",
+   "w": "Сады (Познань), Logistyczna 37",
+   "a": 52.44797,
+   "o": 16.73912,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-13:00",
+   "ph": "+48 668 543 335",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-28",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Konin",
+   "c": "Польша",
+   "w": "Старе-Място (Конин), Ogrodowa 21",
+   "a": 52.1877,
+   "o": 18.23431,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-14:00",
+   "ph": "+48 695 900 716",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-28",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Łódź",
+   "c": "Польша",
+   "w": "Лодзь, Poli Gojawiczyńskiej 22",
+   "a": 51.73019,
+   "o": 19.50478,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-13:00",
+   "ph": "+48 42 649 01 90",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-28",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Opole",
+   "c": "Польша",
+   "w": "Ополе, Budowlanych 50",
+   "a": 50.69536,
+   "o": 17.91066,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-14:00",
+   "ph": "+48 539 730 511",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-28",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Rzeszów",
+   "c": "Польша",
+   "w": "Глогув-Малопольски (Жешув), Pod Borem 31",
+   "a": 50.12116,
+   "o": 21.98559,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 07:30-17:00; Sa 08:00-13:00",
+   "ph": "+48 17 859 12 95",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-28",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Szczecin",
+   "c": "Польша",
+   "w": "Щецин, Pomorska 61-65",
+   "a": 53.38481,
+   "o": 14.67907,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 07:00-17:00; Sa 07:00-14:00",
+   "ph": "+48 539 839 908",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-28",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
   }
  ],
  "searched": {
@@ -3094,6 +3476,20 @@
   "Пенза": "2026-12-27",
   "Екатеринбург": "2026-12-27",
   "Атырау": "2026-12-27",
-  "Хашури": "2026-12-27"
+  "Хашури": "2026-12-27",
+  "Брест": "2026-12-28",
+  "Омск": "2026-12-28",
+  "Челябинск": "2026-12-28",
+  "Паневежис": "2026-12-28",
+  "Шяуляй": "2026-12-28",
+  "Мариямполе": "2026-12-28",
+  "Орадя": "2026-12-28",
+  "Констанца": "2026-12-28",
+  "Стара-Загора": "2026-12-28",
+  "Быдгощ": "2026-12-28",
+  "Катовице": "2026-12-28",
+  "Лодзь": "2026-12-28",
+  "Люблин": "2026-12-28",
+  "Радом": "2026-12-28"
  }
 }
