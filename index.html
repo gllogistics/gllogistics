@@ -219,6 +219,52 @@ setTimeout(function() {
   .li[data-lang].lang-active { display: inline; }
   body.lang-loading [data-lang] { visibility: hidden; }
 
+  /* Приложение для водителей: показывается из js/app-block.js, когда есть ссылка на магазин */
+  .app-section { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: "head phones" "feats phones" "get phones"; grid-template-rows: auto auto 1fr; column-gap: 64px; }
+  .app-section[hidden], .app-section [hidden], [data-app-link][hidden] { display: none; }
+  .app-head { grid-area: head; }
+  .app-head .section-title { margin-bottom: 22px; text-wrap: balance; }
+  .app-name { color: var(--teal); display: block; }
+  .app-intro { color: var(--gray); line-height: 1.7; max-width: 34em; }
+  .app-feats { grid-area: feats; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 36px; margin-top: 36px; }
+  .app-feat h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 700; line-height: 1.2; margin-bottom: 6px; }
+  .app-feat p { font-size: 0.92rem; color: var(--gray); line-height: 1.55; }
+  .app-get { grid-area: get; margin-top: 40px; }
+  .app-badges { display: flex; flex-wrap: wrap; gap: 14px; }
+  .app-badges a { display: block; line-height: 0; border-radius: 8px; }
+  .app-badges a:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+  .app-badges img { height: 52px; width: auto; }
+  .app-langs { font-size: 0.92rem; color: var(--gray); margin-top: 16px; }
+  .app-phones { grid-area: phones; position: relative; align-self: center; display: flex; justify-content: center; align-items: center; }
+  .app-route { position: absolute; left: 50%; top: 50%; width: 1100px; height: 900px; transform: translate(-50%, -50%); pointer-events: none; }
+  .app-phone { position: relative; flex: none; width: 236px; padding: 7px; background: #0b1011; border-radius: 34px; box-shadow: 0 0 0 1px rgba(143,168,171,0.35), 0 30px 60px rgba(0,0,0,0.5); }
+  .app-phone img { width: 100%; height: auto; border-radius: 27px; }
+  .app-phone.main { z-index: 2; width: 276px; }
+  .app-phone.side { width: 220px; }
+  .app-phone.left { margin-right: -64px; }
+  .app-phone.right { margin-left: -64px; }
+  .app-legal { grid-column: 1 / -1; margin-top: 48px; font-size: 0.74rem; line-height: 1.6; color: var(--gray); }
+  .app-legal a { color: inherit; }
+  @media (max-width: 1240px) {
+    .app-section { column-gap: 40px; }
+    .app-feats { grid-template-columns: 1fr; gap: 20px; }
+    .app-phone.main { width: 236px; } .app-phone.side { width: 184px; }
+    .app-phone.left { margin-right: -72px; } .app-phone.right { margin-left: -72px; }
+  }
+  @media (max-width: 900px) {
+    .app-section { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "get" "phones" "feats"; grid-template-rows: none; }
+    .app-get { margin-top: 28px; }
+    .app-phones { margin-top: 48px; }
+    .app-feats { grid-template-columns: 1fr 1fr; margin-top: 48px; }
+  }
+  @media (max-width: 560px) {
+    .app-feats { grid-template-columns: 1fr; }
+    .app-badges img { height: 46px; }
+    .app-phone { padding: 5px; border-radius: 26px; } .app-phone img { border-radius: 21px; }
+    .app-phone.main { width: 52vw; } .app-phone.side { width: 40vw; }
+    .app-phone.left { margin-right: -22vw; } .app-phone.right { margin-left: -22vw; }
+  }
+
   .modal {
     display: none;
     position: fixed;
@@ -437,6 +483,7 @@ setTimeout(function() {
       <a href="#about"><span data-lang="am" class="li">Մեր մասին</span><span data-lang="ru" class="li">О нас</span><span data-lang="en" class="li">About</span></a>
       <a href="#services"><span data-lang="am" class="li">Ծառայություններ</span><span data-lang="ru" class="li">Услуги</span><span data-lang="en" class="li">Services</span></a>
       <a href="#directions"><span data-lang="am" class="li">Մեր ուղղությունները</span><span data-lang="ru" class="li">Направления</span><span data-lang="en" class="li">Routes</span></a>
+      <a href="#app" data-app-link hidden><span data-lang="am" class="li">Հավելված</span><span data-lang="ru" class="li">Приложение</span><span data-lang="en" class="li">App</span></a>
       <a href="#partners"><span data-lang="am" class="li">Մեր գործընկերները</span><span data-lang="ru" class="li">Партнёры</span><span data-lang="en" class="li">Partners</span></a>
       <a href="#contact"><span data-lang="am" class="li">Կապ</span><span data-lang="ru" class="li">Контакты</span><span data-lang="en" class="li">Contact</span></a>
       <a href="/contract" class="contract-link"><span data-lang="am" class="li">Պայմանագիր</span><span data-lang="ru" class="li">Договор</span><span data-lang="en" class="li"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;margin-right:5px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Contract</span></a>
@@ -541,6 +588,34 @@ setTimeout(function() {
   </div>
 </section>
 
+<section class="section app-section" id="app" hidden>
+  <div class="app-head">
+    <div class="section-label"><span data-lang="am" class="li">Հավելված վարորդների համար</span><span data-lang="ru" class="li">Приложение для водителей</span><span data-lang="en" class="li">App for drivers</span></div>
+    <h2 class="section-title"><span class="app-name" data-app-name></span><span data-lang="am" class="li">Նավիգացիա բեռնատարների համար</span><span data-lang="ru" class="li">Навигатор для фур</span><span data-lang="en" class="li">Truck navigation</span></h2>
+    <p class="app-intro"><span data-lang="am" class="li">Միջազգային երթերի վարորդի օգնականը՝ ճանապարհը, կայանատեղիները, ղեկին անցկացրած ժամանակը և ծախսերը մեկ հավելվածում։</span><span data-lang="ru" class="li">Помощник водителя международных рейсов: дорога, стоянки, время за рулём и расходы в одном приложении.</span><span data-lang="en" class="li">For drivers on international routes: the road, parking, driving time and costs in one app.</span></p>
+  </div>
+  <div class="app-get">
+    <div class="app-badges">
+      <a class="app-badge-ios" target="_blank" rel="noopener" hidden><img data-lang="am" src="images/app/appstore-en.svg" alt="Download on the App Store"><img data-lang="ru" src="images/app/appstore-ru.svg" alt="Загрузите в App Store"><img data-lang="en" src="images/app/appstore-en.svg" alt="Download on the App Store"></a>
+      <a class="app-badge-gp" target="_blank" rel="noopener" hidden><img data-lang="am" src="images/app/googleplay-am.png" alt="Google Play"><img data-lang="ru" src="images/app/googleplay-ru.png" alt="Доступно в Google Play"><img data-lang="en" src="images/app/googleplay-en.png" alt="Get it on Google Play"></a>
+    </div>
+    <p class="app-langs"><span data-lang="am" class="li">14 լեզու, այդ թվում՝ հայերեն, ռուսերեն, անգլերեն և թուրքերեն</span><span data-lang="ru" class="li">14 языков, среди них русский, армянский, английский и турецкий</span><span data-lang="en" class="li">14 languages, including English, Russian, Armenian and Turkish</span></p>
+  </div>
+  <div class="app-phones">
+    <svg class="app-route" viewBox="0 0 1100 900" fill="none" aria-hidden="true"><path d="M560 520C600 440 660 440 720 400S900 330 960 230 1010 60 1130 20" stroke="#2d3a3d" stroke-width="30"/><path d="M560 520C600 440 660 440 720 400S900 330 960 230 1010 60 1130 20" stroke="#55B7BD" stroke-width="10"/></svg>
+    <div class="app-phone side left"><img data-lang="am" src="images/app/park-am.webp" width="660" height="1428" loading="lazy" alt="TIR կայանատեղիներ գներով"><img data-lang="ru" src="images/app/park-ru.webp" width="660" height="1428" loading="lazy" alt="Стоянки TIR с ценами"><img data-lang="en" src="images/app/park-en.webp" width="660" height="1428" loading="lazy" alt="TIR parking with prices"></div>
+    <div class="app-phone main"><img data-lang="am" src="images/app/nav-am.webp" width="660" height="1428" loading="lazy" alt="Նավիգացիան ճանապարհին"><img data-lang="ru" src="images/app/nav-ru.webp" width="660" height="1428" loading="lazy" alt="Навигатор в пути"><img data-lang="en" src="images/app/nav-en.webp" width="660" height="1428" loading="lazy" alt="Navigation on the road"></div>
+    <div class="app-phone side right"><img data-lang="am" src="images/app/trip-am.webp" width="660" height="1428" loading="lazy" alt="Երթի ծախսերի հաշվարկ"><img data-lang="ru" src="images/app/trip-ru.webp" width="660" height="1428" loading="lazy" alt="Расчёт расходов на рейс"><img data-lang="en" src="images/app/trip-en.webp" width="660" height="1428" loading="lazy" alt="Trip cost calculation"></div>
+  </div>
+  <div class="app-feats">
+    <div class="app-feat"><h3><span data-lang="am" class="li">Երթուղի ձեր մեքենայի համար</span><span data-lang="ru" class="li">Маршрут под вашу машину</span><span data-lang="en" class="li">Routes for your truck</span></h3><p><span data-lang="am" class="li">Բարձրություն, քաշ, երկարություն, առանցքի բեռնվածք, ADR։ Ձայնային հուշումներ, վճարովի ճանապարհների շրջանցում։</span><span data-lang="ru" class="li">Высота, вес, длина, нагрузка на ось, ADR. Голосовые подсказки, объезд платных дорог.</span><span data-lang="en" class="li">Height, weight, length, axle load, ADR. Voice guidance and a way round toll roads.</span></p></div>
+    <div class="app-feat"><h3><span data-lang="am" class="li">TIR կայանատեղիներ և արհեստանոցներ</span><span data-lang="ru" class="li">Стоянки TIR и мастерские</span><span data-lang="en" class="li">TIR parking and workshops</span></h3><p><span data-lang="am" class="li">Ավելի քան 12 000 կայանատեղի և հանգստի գոտի՝ գներ, պահպանություն, ցնցուղ։ Ցանկն աշխատում է առանց ինտերնետի։</span><span data-lang="ru" class="li">Более 12 000 стоянок и площадок отдыха: цены, охрана, душ. Список работает без интернета.</span><span data-lang="en" class="li">Over 12,000 truck parks and rest areas with prices, security and showers. The list works offline.</span></p></div>
+    <div class="app-feat"><h3><span data-lang="am" class="li">Ղեկին անցկացրած ժամանակը</span><span data-lang="ru" class="li">Время за рулём</span><span data-lang="en" class="li">Driving time</span></h3><p><span data-lang="am" class="li">Հաշվում է 4,5 ժամը մինչև ընդմիջում և զգուշացնում 40 և 15 րոպե առաջ։</span><span data-lang="ru" class="li">Считает 4,5 часа до перерыва и предупреждает за 40 и за 15 минут.</span><span data-lang="en" class="li">Counts the 4.5 hours to your break and warns you 40 and 15 minutes ahead.</span></p></div>
+    <div class="app-feat"><h3><span data-lang="am" class="li">Երթի ծախսեր և սահմաններ</span><span data-lang="ru" class="li">Расходы на рейс и границы</span><span data-lang="en" class="li">Trip costs and borders</span></h3><p><span data-lang="am" class="li">Վճարովի ճանապարհներ, վինյետներ և վառելիք՝ ըստ երկրների։ Անցակետեր երթուղու վրա և հերթեր, որտեղ տվյալներ կան։</span><span data-lang="ru" class="li">Платные дороги, виньетки и топливо по странам. Погранпереходы на маршруте и очереди там, где есть данные.</span><span data-lang="en" class="li">Tolls, vignettes and fuel by country. Border crossings on the route, with queues where data is available.</span></p></div>
+  </div>
+  <p class="app-legal"><span data-credit="appStore" hidden>Apple, the Apple logo and App Store are trademarks of Apple Inc. </span><span data-credit="googlePlay" hidden>Google Play and the Google Play logo are trademarks of Google LLC. </span><span data-lang="am" class="li">Քարտեզը՝</span><span data-lang="ru" class="li">Карта:</span><span data-lang="en" class="li">Map:</span> <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p>
+</section>
+
 <section class="partners-section" id="partners">
   <div class="section-label"><span data-lang="am" class="li">Մեր գործընկերները</span><span data-lang="ru" class="li">Наши партнёры</span><span data-lang="en" class="li">Our Partners</span></div>
   <h2 class="section-title reveal"><span data-lang="am" class="li">Մեզ վստահում են</span><span data-lang="ru" class="li">Нам доверяют</span><span data-lang="en" class="li">They Trust Us</span></h2>
@@ -591,7 +666,7 @@ setTimeout(function() {
 
 <footer>
   <div><div class="footer-copy">© 2025 GL Logistics LLC<span data-lang="am" class="li"> · ՋԻ ԷԼ Լոգիստիկս ՍՊԸ</span><span data-lang="ru" class="li"></span><span data-lang="en" class="li"></span></div><div class="footer-copy" style="margin-top:4px;"><span data-lang="am" class="li">ՀՎՀՀ</span><span data-lang="ru" class="li">ИНН</span><span data-lang="en" class="li">TIN</span> 00521217 · info@gllogistics.org · +374 93 66 14 54</div></div>
-  <div class="footer-links"><a href="#about"><span data-lang="am" class="li">Մեր մասին</span><span data-lang="ru" class="li">О нас</span><span data-lang="en" class="li">About</span></a><a href="#services"><span data-lang="am" class="li">Ծառայություններ</span><span data-lang="ru" class="li">Услуги</span><span data-lang="en" class="li">Services</span></a><a href="#partners"><span data-lang="am" class="li">Գործընկերներ</span><span data-lang="ru" class="li">Партнёры</span><span data-lang="en" class="li">Partners</span></a><a href="#contact"><span data-lang="am" class="li">Կապ</span><span data-lang="ru" class="li">Контакты</span><span data-lang="en" class="li">Contact</span></a><a href="/privacy-drivers.html"><span data-lang="am" class="li">Գաղտնիության քաղաքականություն</span><span data-lang="ru" class="li">Политика конфиденциальности</span><span data-lang="en" class="li">Privacy policy</span></a></div>
+  <div class="footer-links"><a href="#about"><span data-lang="am" class="li">Մեր մասին</span><span data-lang="ru" class="li">О нас</span><span data-lang="en" class="li">About</span></a><a href="#services"><span data-lang="am" class="li">Ծառայություններ</span><span data-lang="ru" class="li">Услуги</span><span data-lang="en" class="li">Services</span></a><a href="#app" data-app-link hidden><span data-lang="am" class="li">Հավելված</span><span data-lang="ru" class="li">Приложение</span><span data-lang="en" class="li">App</span></a><a href="#partners"><span data-lang="am" class="li">Գործընկերներ</span><span data-lang="ru" class="li">Партнёры</span><span data-lang="en" class="li">Partners</span></a><a href="#contact"><span data-lang="am" class="li">Կապ</span><span data-lang="ru" class="li">Контакты</span><span data-lang="en" class="li">Contact</span></a><a href="/privacy-drivers.html"><span data-lang="am" class="li">Գաղտնիության քաղաքականություն</span><span data-lang="ru" class="li">Политика конфиденциальности</span><span data-lang="en" class="li">Privacy policy</span></a></div>
 </footer>
 
 <div class="chat-widget"><div class="chat-options" id="chatOptions"><a href="https://t.me/GLlogistics_bot" target="_blank"><i class="fab fa-telegram-plane"></i> Telegram</a><a href="https://wa.me/37493661454" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></div><div class="chat-btn" id="chatToggle">   <img src="images/GL_LOGISTICs_line_-09.jpg.png" style="width:32px;height:32px;object-fit:contain;filter:brightness(0.7);"> </div></div>
@@ -615,6 +690,7 @@ setTimeout(function() {
 <script src="js/formspree-init.js"></script>
 <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 <script src="js/main.js"></script>
+<script src="js/app-block.js"></script>
 
 
 
