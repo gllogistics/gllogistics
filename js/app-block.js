@@ -1,7 +1,7 @@
 // Блок «Приложение» на главной странице.
 // Пока ссылок на магазины нет, блок скрыт. Вписали ссылку — появились блок и значок этого магазина.
 var GL_APP = window.GL_APP || {
-  name: 'GL Way',      // название приложения, меняется только здесь
+  name: 'GL WAY',      // название приложения, меняется только здесь
   appStore: '',        // https://apps.apple.com/app/id…
   googlePlay: ''       // https://play.google.com/store/apps/details?id=…
 };
