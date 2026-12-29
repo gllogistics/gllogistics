@@ -3389,6 +3389,377 @@
    "s": "https://b2b.martextruck.pl/kontakt",
    "added": "2026-12-28",
    "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Inowrocław",
+   "c": "Польша",
+   "w": "Иновроцлав, Mątewska 49",
+   "a": 52.75418,
+   "o": 18.26701,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-16:00; Sa 08:00-13:00",
+   "ph": "+48 52 302 05 11",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-29",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Jastrzębie-Zdrój",
+   "c": "Польша",
+   "w": "Ястшембе-Здруй, Wodzisławska 7A",
+   "a": 49.95473,
+   "o": 18.57222,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-16:00; Sa 08:00-13:00",
+   "ph": "+48 32 476 13 46",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-29",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Dąbrowa Górnicza",
+   "c": "Польша",
+   "w": "Домброва-Гурнича, Roździeńskiego 19",
+   "a": 50.35741,
+   "o": 19.27992,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 07:00-17:00; Sa 07:00-13:00",
+   "ph": "+48 32 423 14 91",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-29",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Błonie",
+   "c": "Польша",
+   "w": "Блоне (Варшава), Modlińska 10",
+   "a": 52.211,
+   "o": 20.60643,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-13:00",
+   "ph": "+48 22 725 49 27",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-29",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Piaseczno",
+   "c": "Польша",
+   "w": "Пясечно (Варшава), Techniczna 2",
+   "a": 52.08258,
+   "o": 21.0363,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-13:00",
+   "ph": "+48 22 243 06 48",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-29",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Płock",
+   "c": "Польша",
+   "w": "Бяла (Плоцк), Nowa Biała 34C",
+   "a": 52.59437,
+   "o": 19.64975,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 07:00-17:00; Sa 07:00-13:00",
+   "ph": "+48 24 362 71 86",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-29",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Warszawa",
+   "c": "Польша",
+   "w": "Варшава, Radzymińska 261/263",
+   "a": 52.28918,
+   "o": 21.07653,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-13:00",
+   "ph": "+48 22 674 12 50",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-29",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Chełm",
+   "c": "Польша",
+   "w": "Хелм, Hutnicza 32",
+   "a": 51.14391,
+   "o": 23.50398,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-14:00",
+   "ph": "+48 82 564 07 15",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-29",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Jelenia Góra",
+   "c": "Польша",
+   "w": "Еленя-Гура, Spółdzielcza 10",
+   "a": 50.89679,
+   "o": 15.71867,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-14:00",
+   "ph": "+48 75 752 58 05",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-29",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Oława",
+   "c": "Польша",
+   "w": "Олава, Opolska 50",
+   "a": 50.91988,
+   "o": 17.30365,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-13:00",
+   "ph": "+48 609 590 529",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-29",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Wrocław",
+   "c": "Польша",
+   "w": "Псары (Вроцлав), Główna 1A",
+   "a": 51.18255,
+   "o": 17.02658,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-13:00",
+   "ph": "+48 71 387 22 13",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-29",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Kalisz",
+   "c": "Польша",
+   "w": "Калиш, Wrocławska 40-42",
+   "a": 51.73783,
+   "o": 18.05465,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 07:00-17:00; Sa 07:00-13:00",
+   "ph": "+48 62 741 31 98",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-29",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Kraków",
+   "c": "Польша",
+   "w": "Краков, Obrońców Modlina 5a",
+   "a": 50.03797,
+   "o": 20.0081,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-13:00",
+   "ph": "+48 12 654 06 06",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-29",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Martex Truck Tarnów",
+   "c": "Польша",
+   "w": "Тарнув, Braci Saków 5",
+   "a": 50.00697,
+   "o": 21.00839,
+   "k": "parts",
+   "sv": [],
+   "h": "Mo-Fr 08:00-17:00; Sa 08:00-13:00",
+   "ph": "+48 885 610 980",
+   "s": "https://b2b.martextruck.pl/kontakt",
+   "added": "2026-12-29",
+   "note": "official branch list, truck parts; address pin (Nominatim)"
+  },
+  {
+   "n": "Траксервис Тула",
+   "c": "Россия",
+   "w": "Тула, Плеханово, ул. Ленина 171Б",
+   "a": 54.23367,
+   "o": 37.56732,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 09:00-18:00",
+   "ph": "+7 910 154-05-29",
+   "s": "https://tula.spravker.ru/remont-gruzovykh-avtomobilei/",
+   "added": "2026-12-29",
+   "note": "truck repair, city directory; building pin (Nominatim)"
+  },
+  {
+   "n": "Парус (грузовой шиномонтаж)",
+   "c": "Россия",
+   "w": "Тула, Пролетарская ул. 28А",
+   "a": 54.20345,
+   "o": 37.63953,
+   "k": "tyre",
+   "sv": [
+    "tyre",
+    "24"
+   ],
+   "h": "24/7",
+   "ph": "+7 920 772-24-24",
+   "s": "https://tula.spravker.ru/kruglosutochnyi-gruzovoi-shinomontazh/",
+   "added": "2026-12-29",
+   "note": "round-the-clock truck tyres, city directory; building pin (Nominatim)"
+  },
+  {
+   "n": "Грузовой шиномонтаж",
+   "c": "Россия",
+   "w": "Тула, Венёвское ш. 14/1",
+   "a": 54.2183,
+   "o": 37.64828,
+   "k": "tyre",
+   "sv": [
+    "tyre"
+   ],
+   "h": "Mo-Su 09:00-21:00",
+   "ph": "+7 905 624-46-90",
+   "s": "https://tula.spravker.ru/kruglosutochnyi-gruzovoi-shinomontazh/",
+   "added": "2026-12-29",
+   "note": "truck tyres, city directory; building pin (Nominatim)"
+  },
+  {
+   "n": "Трак Сервис",
+   "c": "Россия",
+   "w": "Оренбург, Загородное ш. 15/1",
+   "a": 51.8375,
+   "o": 55.16819,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 09:00-18:00",
+   "ph": "+7 3532 50-77-07",
+   "s": "https://orenburg.spravker.ru/vyezdnye-gruzovye-avtoservisy/",
+   "added": "2026-12-29",
+   "note": "truck repair with call-out, city directory; building pin (Nominatim)"
+  },
+  {
+   "n": "Сармат (ремонт грузовиков)",
+   "c": "Россия",
+   "w": "Ставрополь, ул. Коломийцева 6Б",
+   "a": 45.09969,
+   "o": 41.96412,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+7 968 266-88-11",
+   "s": "http://sarmat-sto.ru/",
+   "added": "2026-12-29",
+   "note": "own site; hours on it contradict each other; building pin (Nominatim)"
+  },
+  {
+   "n": "Ретрак Ставрополь",
+   "c": "Россия",
+   "w": "Надежда (Ставрополь), ул. Ставропольская 83",
+   "a": 45.0573,
+   "o": 42.09574,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Su 08:00-20:00",
+   "ph": "+7 928 008-52-46",
+   "s": "https://retruckservice.ru/stavropol",
+   "added": "2026-12-29",
+   "note": "own site, truck service chain; building pin (Nominatim)"
+  },
+  {
+   "n": "Ди Трак",
+   "c": "Россия",
+   "w": "Ульяновск, ул. Хваткова 13В",
+   "a": 54.25335,
+   "o": 48.26698,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+7 999 723-35-91",
+   "s": "https://ulyanovsk.spravker.ru/vyezdnye-gruzovye-avtoservisy/",
+   "added": "2026-12-29",
+   "note": "truck repair with call-out, city directory; building pin (Nominatim)"
+  },
+  {
+   "n": "ТрансТехСервис (ТТС)",
+   "c": "Казахстан",
+   "w": "Уральск, ул. Штыбы 63",
+   "a": 51.24179,
+   "o": 51.37723,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+7 705 600 87 68",
+   "s": "https://ttsuralsk.orgs.biz/",
+   "added": "2026-12-29",
+   "note": "truck and machinery repair, own page; pin of the next building 63/1 (Nominatim)"
+  },
+  {
+   "n": "Shoby-Riky (service camioane)",
+   "c": "Румыния",
+   "w": "Бакэу, Str. Ariei 1",
+   "a": 46.57829,
+   "o": 26.87173,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "tyre",
+    "tow"
+   ],
+   "h": "Mo-Fr 08:00-18:00; Sa 08:00-14:00",
+   "ph": "+40 745 372 323",
+   "s": "https://shobyriky.ro/",
+   "added": "2026-12-29",
+   "note": "own site: truck repair, truck tyres incl. mobile, towing 24/7; address pin (Nominatim)"
+  },
+  {
+   "n": "Automax Repair (tractări camioane)",
+   "c": "Румыния",
+   "w": "Сучава, Str. Traian Popovici 33",
+   "a": 47.66726,
+   "o": 26.28788,
+   "k": "help",
+   "sv": [
+    "tow",
+    "24"
+   ],
+   "h": "24/7",
+   "ph": "+40 751 944 706",
+   "s": "https://tractaricamioanesuceava.ro/contact/",
+   "added": "2026-12-29",
+   "note": "own site: heavy towing and recovery only for trucks, non-stop; street pin (Nominatim)"
+  },
+  {
+   "n": "СВС-Астана (Carrier)",
+   "c": "Казахстан",
+   "w": "Астана, шоссе Алаш 40/1, тел. 7210 (с мобильного в Казахстане)",
+   "a": 51.20444,
+   "o": 71.49434,
+   "k": "repair",
+   "sv": [
+    "reefer"
+   ],
+   "s": "https://carrier.kz/contacts/",
+   "added": "2026-12-29",
+   "note": "official Carrier Kazakhstan office list; only short number 7210; building named on OSM"
   }
  ],
  "searched": {
@@ -3490,6 +3861,17 @@
   "Катовице": "2026-12-28",
   "Лодзь": "2026-12-28",
   "Люблин": "2026-12-28",
-  "Радом": "2026-12-28"
+  "Радом": "2026-12-28",
+  "Смоленск": "2026-12-29",
+  "Тула": "2026-12-29",
+  "Ставрополь": "2026-12-29",
+  "Пятигорск": "2026-12-29",
+  "Уральск": "2026-12-29",
+  "Оренбург": "2026-12-29",
+  "Астана": "2026-12-29",
+  "Ульяновск": "2026-12-29",
+  "Махачкала": "2026-12-29",
+  "Сучава": "2026-12-29",
+  "Бакэу": "2026-12-29"
  }
 }
