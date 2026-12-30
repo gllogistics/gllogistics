@@ -3760,6 +3760,459 @@
    "s": "https://carrier.kz/contacts/",
    "added": "2026-12-29",
    "note": "official Carrier Kazakhstan office list; only short number 7210; building named on OSM"
+  },
+  {
+   "n": "Menke Nutzfahrzeuge",
+   "c": "Германия",
+   "w": "Зольтау, Carl-Benz-Straße 5",
+   "a": 52.97814,
+   "o": 9.85273,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 5191 3697",
+   "s": "https://www.dasoertliche.de/Themen/LKW--Reparaturen-Seite-3.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Rieger & Moser (Abschleppdienst LKW)",
+   "c": "Германия",
+   "w": "Ульм, Hans-Lorenser-Straße 26",
+   "a": 48.36006,
+   "o": 9.94983,
+   "k": "help",
+   "sv": [
+    "tow"
+   ],
+   "ph": "+49 731 44006",
+   "s": "https://www.dasoertliche.de/Themen/Abschleppdienst/Ulm.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Die LKW Werkstatt Stephan Hampel",
+   "c": "Германия",
+   "w": "Луккенвальде, Rudolf-Breitscheid-Straße 77",
+   "a": 52.082,
+   "o": 13.15051,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 3371 620001",
+   "s": "https://www.dasoertliche.de/Themen/LKW--Reparaturen-Seite-2.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "IVECO Stefan Ebert",
+   "c": "Германия",
+   "w": "Хюнфельд, Zum Wolfsgraben 1",
+   "a": 50.69141,
+   "o": 9.7522,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+49 6652 966670",
+   "s": "https://www.dasoertliche.de/Themen/LKW--Reparaturen-Seite-2.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Bremsendienst Richter",
+   "c": "Германия",
+   "w": "Дортмунд, Lindenhorster Straße 186",
+   "a": 51.54788,
+   "o": 7.4474,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 231 851850",
+   "s": "https://www.dasoertliche.de/Themen/LKW--Reparaturen-Seite-2.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Kerber PKW- und LKW-Werkstatt",
+   "c": "Германия",
+   "w": "Альценау, Carl-Zeiss-Straße 7",
+   "a": 50.09088,
+   "o": 9.04271,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 6023 993448",
+   "s": "https://www.dasoertliche.de/Themen/LKW--Reparaturen-Seite-2.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Dammann Truck & Van Service",
+   "c": "Германия",
+   "w": "Клоппенбург, Neuendamm 8",
+   "a": 52.82895,
+   "o": 7.99999,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 4471 91880",
+   "s": "https://www.dasoertliche.de/Themen/LKW--Reparaturen-Seite-2.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Nord-Ostsee Trucks (Iveco)",
+   "c": "Германия",
+   "w": "Нортхайм, Robert-Bosch-Straße 2",
+   "a": 51.68833,
+   "o": 9.98283,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+49 5551 97980",
+   "s": "https://www.dasoertliche.de/Themen/Trucks.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Nord-Ostsee Trucks (Iveco)",
+   "c": "Германия",
+   "w": "Хильдесхайм, Junkersstraße 8",
+   "a": 52.1766,
+   "o": 9.94667,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+49 5121 70650",
+   "s": "https://www.dasoertliche.de/Themen/Trucks.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Nord-Ostsee Trucks",
+   "c": "Германия",
+   "w": "Гослар, Vor dem Nordhees 4",
+   "a": 51.95426,
+   "o": 10.39341,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 5321 3882100",
+   "s": "https://www.dasoertliche.de/Themen/Trucks.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "WNS Wittstocker Nutzfahrzeuge",
+   "c": "Германия",
+   "w": "Хайлигенграбе (A24), MEGA-Allee 3",
+   "a": 53.14969,
+   "o": 12.39341,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 33962 7050",
+   "s": "https://www.dasoertliche.de/Themen/Trucks.html",
+   "note": "directory listing with address and phone; street pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Ziehl Trucks Service",
+   "c": "Германия",
+   "w": "Шпайер, Industriestraße 17",
+   "a": 49.30529,
+   "o": 8.44875,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 6232 13040",
+   "s": "https://www.dasoertliche.de/Themen/Trucks.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "AVG Trucks",
+   "c": "Германия",
+   "w": "Франкфурт-на-Майне, Gwinnerstraße 36",
+   "a": 50.13747,
+   "o": 8.73882,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 69 9421380",
+   "s": "https://www.dasoertliche.de/Themen/Trucks.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "DAF Trucks Frankfurt",
+   "c": "Германия",
+   "w": "Франкфурт-на-Майне, Josef-Eicher-Straße 6",
+   "a": 50.19342,
+   "o": 8.65109,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+49 69 5069860",
+   "s": "https://www.dasoertliche.de/Themen/Trucks.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Volvo Truck Center Köln",
+   "c": "Германия",
+   "w": "Кёльн, Emil-Hoffmann-Straße 40",
+   "a": 50.86881,
+   "o": 6.99054,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "dealer"
+   ],
+   "ph": "+49 2236 962900",
+   "s": "https://www.dasoertliche.de/Themen/Nutzfahrzeuge/Köln.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Allers Nutzfahrzeuge",
+   "c": "Германия",
+   "w": "Крефельд, Kimplerstraße 330",
+   "a": 51.30269,
+   "o": 6.56216,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 2151 55690",
+   "s": "https://www.dasoertliche.de/Themen/Nutzfahrzeuge-Service/Krefeld.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Kfz Balk",
+   "c": "Германия",
+   "w": "Вернберг-Кёблиц (A93), Klaus-Conrad-Straße 24",
+   "a": 49.53053,
+   "o": 12.14121,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 9604 909750",
+   "s": "https://www.dasoertliche.de/Themen/LKW--Reparaturen-Seite-2.html",
+   "note": "directory listing with address and phone; street pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Mainfranken Truck & Trailer",
+   "c": "Германия",
+   "w": "Обертульба (A7), Zielstraße 1",
+   "a": 50.19537,
+   "o": 9.93353,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 9736 7589940",
+   "s": "https://www.dasoertliche.de/Themen/LKW--Reparaturen-Seite-3.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Beckert Nutzfahrzeuge",
+   "c": "Германия",
+   "w": "Нюрнберг, Löffelholzstraße 29",
+   "a": 49.42572,
+   "o": 11.06965,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 911 65068805",
+   "s": "https://web2.cylex.de/suche/lkw-werkstatt/Nuernberg",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Reingruber Lkw-Instandsetzung",
+   "c": "Германия",
+   "w": "Нюрнберг, Fuggerstraße 22",
+   "a": 49.44473,
+   "o": 11.05036,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 911 266560",
+   "s": "https://web2.cylex.de/suche/lkw-werkstatt/Nuernberg",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Truck Service Wortmann & Schulte",
+   "c": "Германия",
+   "w": "Зундерн, Hüstener Straße 11",
+   "a": 51.34125,
+   "o": 7.99665,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+49 2933 780558",
+   "s": "https://www.dasoertliche.de/Themen/Truck--Service/Sundern-Sauerland.html",
+   "note": "directory listing with address and phone; address pin (Nominatim)",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Шинный центр (грузовой шиномонтаж)",
+   "c": "Россия",
+   "w": "Липецк, ул. Леонтия Кривенкова 6 стр. 1",
+   "a": 52.58206,
+   "o": 39.49499,
+   "k": "tyre",
+   "sv": [
+    "tyre",
+    "24"
+   ],
+   "h": "24/7",
+   "ph": "+7 903 864-17-39",
+   "s": "https://lipetsk.spravker.ru/vyezdnoi-gruzovoi-shinomontazh/",
+   "note": "spravker list of mobile truck tyre service, round the clock; address pin",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "ТСЦ Брянск (Петромастер), грузовой шиномонтаж",
+   "c": "Россия",
+   "w": "Свень (Брянск), ул. Соборная 21",
+   "a": 53.21592,
+   "o": 34.45533,
+   "k": "tyre",
+   "sv": [
+    "tyre",
+    "24"
+   ],
+   "h": "24/7",
+   "ph": "+7 4832 73-72-75",
+   "s": "https://nerudas.ru/karernaya-tekhnika-i-oborudovanie/gruzovoj-shinomontazh/16990-tsc-bransk",
+   "note": "own listing (2024): truck tyres round the clock, cafe; address pin",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "AGL, грузовой автосервис",
+   "c": "Россия",
+   "w": "Тюмень, ул. Энтузиастов 33",
+   "a": 57.15147,
+   "o": 65.66971,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 08:00-17:00",
+   "ph": "+7 3452 600-323",
+   "s": "https://agl-servis.ru/",
+   "note": "own site: trucks of all makes, parts; address pin",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "G-STO72, ремонт грузовиков",
+   "c": "Россия",
+   "w": "Тюмень, ул. Ямская 105 к. 3",
+   "a": 57.15827,
+   "o": 65.47572,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 09:00-18:00",
+   "ph": "+7 922 480-88-01",
+   "s": "https://g-sto72.ru/",
+   "note": "own site: truck maintenance, gearbox, fuel system; address pin",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "СервисАвтоРейс, грузовое СТО",
+   "c": "Беларусь",
+   "w": "Гомель, ул. Владимирова 12",
+   "a": 52.43113,
+   "o": 30.94296,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 09:00-17:30",
+   "ph": "+375 29 627-37-32",
+   "s": "https://sto-gomel.netlify.app/kontakty",
+   "note": "own site: trucks and trailers MAN, Scania, DAF, Volvo...; address pin",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Снабавто, СТО грузовых МАЗ/КАМАЗ",
+   "c": "Беларусь",
+   "w": "Гомель, ул. Текстильная 10",
+   "a": 52.46115,
+   "o": 30.9473,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 08:00-17:00",
+   "ph": "+375 44 540-02-05",
+   "s": "https://www.snabavto.by/contacts/g-gomel-sto-ul-tekstilnaya-10/",
+   "note": "own site: truck, trailer repair, MAZ warranty; address pin",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "CTP Service Autocamioane",
+   "c": "Румыния",
+   "w": "Плоешти, Str. Sferei 5B (Parc Industrial)",
+   "a": 44.93932,
+   "o": 25.93628,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "tyre",
+    "tow"
+   ],
+   "h": "Mo-Fr 07:00-22:00",
+   "ph": "+40 743 019 929",
+   "s": "https://ctpservice.ro/",
+   "note": "own site: truck repair, tachograph, tyres, towing, mobile workshop; street pin",
+   "added": "2026-12-30"
+  },
+  {
+   "n": "Edirne Oto Yol Yardım (çekici, tır)",
+   "c": "Турция",
+   "w": "Эдирне, Sanayi Sitesi 9. Sokak 2/12",
+   "a": 41.66178,
+   "o": 26.5774,
+   "k": "help",
+   "sv": [
+    "tow",
+    "24"
+   ],
+   "h": "24/7",
+   "ph": "+90 546 583 85 53",
+   "s": "https://www.edirneotoyolyardim.com.tr/",
+   "note": "own site: towing incl. trucks, 24/7; street pin",
+   "added": "2026-12-30"
   }
  ],
  "searched": {
@@ -3872,6 +4325,21 @@
   "Ульяновск": "2026-12-29",
   "Махачкала": "2026-12-29",
   "Сучава": "2026-12-29",
-  "Бакэу": "2026-12-29"
+  "Бакэу": "2026-12-29",
+  "Липецк": "2026-12-30",
+  "Брянск": "2026-12-30",
+  "Тюмень": "2026-12-30",
+  "Тольятти": "2026-12-30",
+  "Гомель": "2026-12-30",
+  "Гродно": "2026-12-30",
+  "Плоешти": "2026-12-30",
+  "Эдирне": "2026-12-30",
+  "Эрзурум": "2026-12-30",
+  "Сольнок": "2026-12-30",
+  "Бекешчаба": "2026-12-30",
+  "Нюрнберг": "2026-12-30",
+  "Кёльн": "2026-12-30",
+  "Крефельд": "2026-12-30",
+  "Ульм": "2026-12-30"
  }
 }
