@@ -4213,6 +4213,356 @@
    "s": "https://www.edirneotoyolyardim.com.tr/",
    "note": "own site: towing incl. trucks, 24/7; street pin",
    "added": "2026-12-30"
+  },
+  {
+   "n": "Регион 61 ТермоКинг",
+   "c": "Россия",
+   "w": "Аксай (Ростов-на-Дону), Западная ул. 33Е",
+   "q": "Западная улица 33Е, Аксай, Ростовская область",
+   "a": 47.26705,
+   "o": 39.84925,
+   "k": "repair",
+   "sv": [
+    "reefer"
+   ],
+   "h": "Mo-Su 09:00-18:00",
+   "ph": "+7 800 222-32-61",
+   "s": "https://aksai.spravker.ru/remont-gruzovykh-avtomobilei/",
+   "note": "found on the page in s; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "ЕвроТракСервис",
+   "c": "Россия",
+   "w": "Аксай (Ростов-на-Дону), Новочеркасское ш. 2А",
+   "q": "Новочеркасское шоссе 2А, Аксай, Ростовская область",
+   "a": 47.26744,
+   "o": 39.84227,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Su 09:00-21:00",
+   "ph": "+7 863 322-20-34",
+   "s": "https://aksai.spravker.ru/remont-gruzovykh-avtomobilei/",
+   "note": "found on the page in s; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "Renault Trucks Аксай",
+   "c": "Россия",
+   "w": "Аксай (Ростов-на-Дону), Промышленная ул. 3",
+   "q": "Промышленная улица 3, Аксай, Ростовская область",
+   "a": 47.27769,
+   "o": 39.85471,
+   "k": "repair",
+   "sv": [
+    "dealer"
+   ],
+   "h": "Mo-Sa 09:00-18:00",
+   "ph": "+7 905 425-37-99",
+   "s": "https://aksai.spravker.ru/remont-gruzovykh-avtomobilei/",
+   "note": "found on the page in s; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "Мир больших колёс",
+   "c": "Россия",
+   "w": "Аксай (Ростов-на-Дону), Западная ул. 33",
+   "q": "Западная улица 33, Аксай, Ростовская область",
+   "a": 47.26712,
+   "o": 39.85148,
+   "k": "tyre",
+   "sv": [
+    "tyre"
+   ],
+   "h": "Mo-Su 08:00-20:00",
+   "ph": "+7 863 320-54-02",
+   "s": "https://aksai.spravker.ru/remont-gruzovykh-avtomobilei/",
+   "note": "found on the page in s; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "ГрузРемСервис",
+   "c": "Россия",
+   "w": "Ногинск (М7), 1-й Кардолентный пр. 5",
+   "q": "1-й Кардолентный проезд 5, Ногинск",
+   "a": 55.84222,
+   "o": 38.38809,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "ph": "+7 916 188-27-54",
+   "s": "https://noginsk.big-book-avto.ru/gruzovoy-shinomontazh/",
+   "note": "found on the page in s; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "Грузовой автосервис",
+   "c": "Россия",
+   "w": "Калуга, ул. Киёвка 26Б",
+   "q": "улица Киёвка 26Б, Калуга",
+   "a": 54.51417,
+   "o": 36.30533,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Su 09:00-18:00",
+   "ph": "+7 953 333-01-33",
+   "s": "https://kaluga.spravker.ru/tekhnicheskoe-obsluzhivanie-gruzovykh-avtomobilei/",
+   "note": "found on the page in s; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "Грузовые подковы",
+   "c": "Россия",
+   "w": "Краснодар, Аэропортовская ул. 2/1",
+   "q": "Аэропортовская улица 2/1, Краснодар",
+   "a": 45.02285,
+   "o": 39.1268,
+   "k": "tyre",
+   "sv": [
+    "tyre"
+   ],
+   "ph": "+7 861 212-19-63",
+   "s": "https://krasnodar.big-book-avto.ru/gruzovoy-shinomontazh/",
+   "note": "pin is the neighbouring house 2/3",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "Грузовой шиномонтаж",
+   "c": "Россия",
+   "w": "Ярославль, ул. Пожарского 68",
+   "q": "улица Пожарского 68, Ярославль",
+   "a": 57.56254,
+   "o": 39.89832,
+   "k": "tyre",
+   "sv": [
+    "tyre"
+   ],
+   "ph": "+7 4852 58-67-67",
+   "s": "https://yaroslavl.big-book-avto.ru/gruzovoy-shinomontazh/",
+   "note": "found on the page in s; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "Грузовой шинный центр",
+   "c": "Россия",
+   "w": "Ярославль, Московский просп. 122А",
+   "q": "Московский проспект 122А, Ярославль",
+   "a": 57.56127,
+   "o": 39.82067,
+   "k": "tyre",
+   "sv": [
+    "tyre"
+   ],
+   "ph": "+7 4852 59-44-18",
+   "s": "https://yaroslavl.big-book-avto.ru/gruzovoy-shinomontazh/",
+   "note": "found on the page in s; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "ПетроМастер, грузовой шиномонтаж",
+   "c": "Россия",
+   "w": "Вологда, Железнодорожная ул. 44А",
+   "q": "Железнодорожная улица 44А, Вологда",
+   "a": 59.26072,
+   "o": 39.8969,
+   "k": "tyre",
+   "sv": [
+    "tyre"
+   ],
+   "ph": "+7 911 520-79-55",
+   "s": "https://vologda.big-book-avto.ru/gruzovoy-shinomontazh/",
+   "note": "found on the page in s; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "Грузовой шиномонтаж",
+   "c": "Россия",
+   "w": "Волгоград, Моторная ул. 11Г",
+   "q": "Моторная улица 11Г, Волгоград",
+   "a": 48.76341,
+   "o": 44.40817,
+   "k": "tyre",
+   "sv": [
+    "tyre"
+   ],
+   "ph": "+7 8442 43-00-56",
+   "s": "https://volgograd.big-book-avto.ru/gruzovoy-shinomontazh/",
+   "note": "found on the page in s; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "Мир больших колёс",
+   "c": "Россия",
+   "w": "Волгоград, ул. Довженко 30",
+   "q": "улица Довженко 30, Волгоград",
+   "a": 48.49085,
+   "o": 44.58284,
+   "k": "tyre",
+   "sv": [
+    "tyre"
+   ],
+   "ph": "+7 8442 29-88-20",
+   "s": "https://volgograd.big-book-avto.ru/gruzovoy-shinomontazh/",
+   "note": "found on the page in s; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "Грузовой шиномонтаж",
+   "c": "Россия",
+   "w": "Курск, просп. Ленинского Комсомола 2",
+   "q": "проспект Ленинского Комсомола 2, Курск",
+   "a": 51.66037,
+   "o": 36.13112,
+   "k": "tyre",
+   "sv": [
+    "tyre"
+   ],
+   "ph": "+7 920 264-82-16",
+   "s": "https://kursk.big-book-avto.ru/gruzovoy-shinomontazh/",
+   "note": "found on the page in s; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "Груз-запаска",
+   "c": "Россия",
+   "w": "Курск, просп. Кулакова 148В",
+   "q": "проспект Кулакова 148В, Курск",
+   "a": 51.65843,
+   "o": 36.13526,
+   "k": "tyre",
+   "sv": [
+    "tyre"
+   ],
+   "ph": "+7 915 510-02-00",
+   "s": "https://kursk.big-book-avto.ru/gruzovoy-shinomontazh/",
+   "note": "found on the page in s; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "Truck-servis Brno",
+   "c": "Чехия",
+   "w": "Брно, Hájecká 1068/14",
+   "q": "Hájecká 14, Brno, Czechia",
+   "a": 49.17145,
+   "o": 16.63939,
+   "k": "repair",
+   "sv": [
+    "repair"
+   ],
+   "h": "Mo-Fr 06:30-15:00",
+   "ph": "+420 608 018 340",
+   "s": "https://truckservis.cz/opravy/",
+   "note": "found on the page in s; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "Autoservis NONSTOP Brno",
+   "c": "Чехия",
+   "w": "Брно-Босоноги (D1), Bosonožské náměstí 54/41",
+   "q": "Bosonožské náměstí 54, Brno, Czechia",
+   "a": 49.17658,
+   "o": 16.52938,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "tow",
+    "24"
+   ],
+   "h": "Mo-Fr 06:30-15:30",
+   "ph": "+420 720 242 223",
+   "s": "https://www.autoservis-nonstop.cz/",
+   "note": "roadside help and towing by phone around the clock; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "KA-PNEU",
+   "c": "Чехия",
+   "w": "Усти-над-Орлици, Tvardkova 1191 (выезд по всей Чехии)",
+   "q": "Tvardkova 1191, Ústí nad Orlicí, Czechia",
+   "a": 49.97288,
+   "o": 16.40059,
+   "k": "tyre",
+   "sv": [
+    "tyre",
+    "24"
+   ],
+   "h": "24/7",
+   "ph": "+420 793 943 320",
+   "s": "https://ka-pneu.cz/",
+   "note": "mobile truck tyre service, nonstop; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "North Slovakia Camion (NSC)",
+   "c": "Словакия",
+   "w": "Дольный Кубин, Nábrežie Oravy 534",
+   "q": "Nábrežie Oravy 534, Dolný Kubín, Slovakia",
+   "a": 49.22814,
+   "o": 19.30612,
+   "k": "repair",
+   "sv": [
+    "repair",
+    "tyre"
+   ],
+   "h": "Mo-Fr 06:00-14:00",
+   "ph": "+421 903 554 022",
+   "s": "https://nsc.sk/servis-nakladnych-vozidiel/",
+   "note": "found on the page in s; house pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "MM Drive, ремонт рефрижераторов",
+   "c": "Словакия",
+   "w": "Нове-Место-над-Вагом (D1), Trenčianska cesta 1189",
+   "q": "Trenčianska 1189, Nové Mesto nad Váhom, Slovakia",
+   "a": 48.74589,
+   "o": 17.8382,
+   "k": "repair",
+   "sv": [
+    "reefer",
+    "repair"
+   ],
+   "ph": "+421 949 653 272",
+   "s": "https://www.mmdrive.sk/truck-pneu-servis/",
+   "note": "found on the page in s; street pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "Ford Trucks Русе",
+   "c": "Болгария",
+   "w": "Русе, бул. Гоце Делчев 93",
+   "q": "бул. Гоце Делчев 93, Русе, Bulgaria",
+   "a": 43.81773,
+   "o": 25.97497,
+   "k": "repair",
+   "sv": [
+    "dealer"
+   ],
+   "ph": "+359 888 954 123",
+   "s": "https://www.fordtrucks.bg/servizi-ford.html",
+   "note": "official Ford Trucks service list; street pin",
+   "added": "2026-12-31"
+  },
+  {
+   "n": "Ford Trucks Пловдив",
+   "c": "Болгария",
+   "w": "Пловдив, бул. Васил Априлов 166",
+   "q": "бул. Васил Априлов 166, Пловдив, Bulgaria",
+   "a": 42.17486,
+   "o": 24.71147,
+   "k": "repair",
+   "sv": [
+    "dealer"
+   ],
+   "ph": "+359 889 516 557",
+   "s": "https://www.fordtrucks.bg/servizi-ford.html",
+   "note": "official Ford Trucks service list; street pin",
+   "added": "2026-12-31"
   }
  ],
  "searched": {
@@ -4340,6 +4690,22 @@
   "Нюрнберг": "2026-12-30",
   "Кёльн": "2026-12-30",
   "Крефельд": "2026-12-30",
-  "Ульм": "2026-12-30"
+  "Ульм": "2026-12-30",
+  "Аксай": "2026-12-31",
+  "Калуга": "2026-12-31",
+  "Ярославль": "2026-12-31",
+  "Вологда": "2026-12-31",
+  "Курск": "2026-12-31",
+  "Краснодар (шины)": "2026-12-31",
+  "Дзержинск": "2026-12-31",
+  "Ногинск": "2026-12-31",
+  "Хасково": "2026-12-31",
+  "Велико-Тырново": "2026-12-31",
+  "Крайова": "2026-12-31",
+  "Дева": "2026-12-31",
+  "Адана": "2026-12-31",
+  "Брно": "2026-12-31",
+  "Жилина": "2026-12-31",
+  "Тренчин": "2026-12-31"
  }
 }
