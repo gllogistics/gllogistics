@@ -373,12 +373,12 @@ const store = {
   get(k,d){try{const v=localStorage.getItem("tc_"+k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem("tc_"+k,JSON.stringify(v))}catch(e){}}
 };
-// ===== Тарифы дорог 2026, € за км БЕЗ НДС =====
+// ===== Тарифы дорог 2027 (проверено 01.01.2027; курсы валют 31.12.2026), € за км БЕЗ НДС =====
 // Якорь: 40 т, 5+ осей, Евро 6, CO₂-класс 1. type: network — платная сеть (магистрали mwRe/флаг автомагистрали + нац. дороги natRe),
 // concession — платят только на участках с отметкой «toll» в OSM, all — все дороги, vignette — плата за сутки, none — бесплатно.
 // w — коэффициенты для 12 т / 7,5 т / 3,5 т, ax — для 40 т с 4/3/2 осями, eu — Евро 5/4/3, co2 — классы CO₂ 2–5 (5 = электро).
 // src: «оператор» — опубликованный тариф (сверено по RouteCalc, октябрь 2026), «оценка» — нужно сверить с оператором.
-const FX={CHF:1.0715,CZK:24.47,HUF:369.18,PLN:4.30,RON:5.09}; // € = 1 ед. CHF; иначе ед. за 1 €
+const FX={CHF:1.082,CZK:24.48,HUF:363.54,PLN:4.44,RON:5.35}; // € = 1 ед. CHF; иначе ед. за 1 €
 const DEF_W={40:1,12:.55,7.5:.45,3.5:.4},DEF_AX={5:1,4:.93,3:.87,2:.87},DEF_EU={6:1,5:1.1,4:1.2,3:1.3};
 const BEFORE_2027=new Date()<new Date("2027-01-01");
 const DEFAULT_TOLLS={
@@ -391,43 +391,43 @@ const DEFAULT_TOLLS={
   CZ:{sys:"Mýto CZ",type:"network",mwRe:"^D ?\\d",natRe:"^(I/)?\\d{1,2}$",mw:5.9644/FX.CZK,nat:3.6509/FX.CZK,
       w:{40:1,12:.5,7.5:.4},ax:{5:1,4:.93,3:.78,2:.78},eu:{6:1,5:1.082,4:1.15,3:1.25},co2:{1:1,2:.993,3:.985,4:.926,5:.792},src:"оператор"},
   PL:{sys:"e-TOLL",type:"network",mwRe:"^[AS] ?\\d",natRe:"^(DK ?)?\\d{1,2}$",mw:(BEFORE_2027?.56:.58)/FX.PLN,nat:(BEFORE_2027?.42:.44)/FX.PLN,
-      w:{40:1,12:.732,7.5:.732},wNat:{40:1,12:.81,7.5:.81},ax:{},eu:{6:1,5:1,4:1.339,3:1.66},src:"оператор"},
-  NL:{sys:"Vrachtwagenheffing",type:"network",mwRe:"^A ?\\d",mw:BEFORE_2027?.156:.206,w:{40:1,12:.6,7.5:.5},ax:{},co2:{1:1,2:.97,3:.94,4:.85,5:.19},
+      w:{40:1,12:.741,7.5:.741},wNat:{40:1,12:.795,7.5:.795},ax:{},eu:{6:1,5:1,4:1.345,3:1.655},src:"оператор"},
+  NL:{sys:"Vrachtwagenheffing",type:"network",mwRe:"^A ?\\d",mw:BEFORE_2027?.156:.206,w:{40:1,12:.563,7.5:.563},ax:{},eu:{6:1,5:1.175,4:1.481,3:1.733},co2:{1:1,2:.908,3:.82,4:.549,5:.194},
       src:BEFORE_2027?"оператор (скидка 22,3% до 31.12.2026)":"vrachtwagenheffing.nl, тарифы 2027"},
-  BE:{sys:"Viapass",type:"network",mwRe:"^[AR] ?\\d",mw:BEFORE_2027?.27:.2805,w:{40:1,12:.7,7.5:.5},ax:{},co2:{1:1,2:.986,3:.972,4:.86,5:.133},src:"оператор (среднее Фландрия/Валлония)"},
-  HU:{sys:"HU-GO",type:"network",mwRe:"^M ?\\d",natRe:"^\\d{1,2}$",mw:.465,nat:.44,w:{40:1,12:.45,7.5:.35},ax:{5:1,4:.934,3:.7,2:.55},src:"оператор"},
+  BE:{sys:"Viapass",type:"network",mwRe:"^[AR] ?\\d",mw:BEFORE_2027?.27:.2805,w:{40:1,12:.33,7.5:.33},ax:{},eu:{6:1,5:1.06,4:1.125,3:1.28},co2:{1:1,2:.99,3:.98,4:.91,5:.57},src:"оператор (среднее Фландрия/Валлония)"},
+  HU:{sys:"HU-GO",type:"network",mwRe:"^M ?\\d",natRe:"^\\d{1,2}$",mw:171.5/FX.HUF,nat:119.9/FX.HUF,w:{40:1,12:.45,7.5:.35},ax:{5:1,4:.934,3:.7,2:.55},src:"HU-GO, с 01.01.2027: J5 Евро 6 ≈ 171,5 / 119,9 Ft/км без НДС"},
   SK:{sys:"eMýto (NDS)",type:"network",mwRe:"^[DR] ?\\d",natRe:"^(I/)?\\d{1,2}$",mw:.2677,nat:.1942,
-      w:{40:1,12:.55,7.5:.45},ax:{5:1,4:1.121,3:.85,2:.75},co2:{1:1,2:.957,3:.957,4:.919,5:.5},src:"оператор"},
+      w:{40:1,12:.388,7.5:.388},wNat:{40:1,12:.474,7.5:.474},ax:{5:1,4:1.121,3:1.009,2:.717},co2:{1:1,2:.957,3:.957,4:.919,5:.904},src:"emyto.sk, 418/2024 Z. z. (в 2027 без изменений)"},
   SI:{sys:"DarsGo",type:"network",mwRe:"^[AH] ?\\d",mw:.30,w:{40:1,12:.53,7.5:.53},ax:{5:1,4:1,3:.53,2:.53},src:"оператор"},
-  RO:{sys:"TollRo (CNAIR)",type:"network",mwRe:"^A ?\\d",natRe:"^DN",mw:.48/1.21/FX.RON,nat:.24/1.21/FX.RON,
-      w:{40:1,12:.604,7.5:.354},wNat:{40:1,12:.583,7.5:.333},ax:{},eu:{6:1,5:1.146,4:1.146,3:1.29},src:"оператор (Приказ 1925/2025)"},
+  RO:{sys:"TollRo (CNAIR)",type:"network",mwRe:"^A ?\\d",natRe:"^DN",mw:.51/1.21/FX.RON,nat:.25/1.21/FX.RON,
+      w:{40:1,12:.608,7.5:.353},wNat:{40:1,12:.6,7.5:.32},ax:{},eu:{6:1,5:1.137,4:1.137,3:1.294},src:"TollRo, Приказ 1368/2026, с 01.01.2027 (0,51 / 0,25 лея с НДС)"},
   LT:BEFORE_2027?{sys:"Виньетка (до 31.12.2026)",type:"vignette",vig:11,vigW:30,src:"оценка"}
-    :{sys:"Via Toll",type:"network",mwRe:"^A ?\\d",mw:.118,ax:{5:1,4:.975,3:.94,2:.94},eu:{6:1,5:1.195,4:1.398,3:1.6},src:"оператор"},
+    :{sys:"Via Toll",type:"network",mwRe:"^A ?\\d",mw:.118,w:{40:1,12:.66,7.5:.63},ax:{5:1,4:.975,3:.94,2:.94},eu:{6:1,5:1.195,4:1.398,3:1.6},src:"оператор"},
   DK:{sys:"Vejafgift",type:"network",mw:.1475,w:BEFORE_2027?{40:1,12:0,7.5:0}:{40:1,12:.709,7.5:.709},co2:{1:1,2:.918,3:.827,4:.527,5:.118},
       src:BEFORE_2027?"vejafgifter.dk: свыше 32 т, CO₂ класс 1 — 1,10 DKK/км (до 12 т не платят)":"vejafgifter.dk: свыше 32 т, CO₂ класс 1 — 1,10 DKK/км; 3,5–12 т — 0,78 DKK/км с 05.01.2027"},
   FR:{sys:"Péage (концессии)",type:"concession",mw:.30,light:1,w:{40:1,12:.67,7.5:.67,3.5:.42},ax:{},src:"оператор (класс 4, среднее)"},
-  IT:{sys:"Pedaggio (концессии)",type:"concession",mw:.17,light:1,w:{40:1,12:.41,7.5:.41,3.5:.45},ax:{5:1,4:.82,3:.53,2:.41},src:"оператор (класс 5)"},
+  IT:{sys:"Pedaggio (концессии)",type:"concession",mw:.174,light:1,w:{40:1,12:.41,7.5:.41,3.5:.45},ax:{5:1,4:.82,3:.53,2:.41},src:"класс 5, среднее; +2,1% с 01.01.2027"},
   ES:{sys:"Peaje AP (концессии)",type:"concession",mw:.30,light:1,w:{40:1,12:.6,7.5:.6,3.5:.4},ax:{},src:"оценка (разные участки)"},
   PT:{sys:"Portagens",type:"concession",mw:.15,light:1,w:{40:1,12:.75,7.5:.75,3.5:.5},ax:{},src:"оценка"},
   HR:{sys:"Cestarina",type:"concession",mw:.14,light:1,w:{40:1,12:.6,7.5:.6,3.5:.4},ax:{},src:"оценка"},
   GR:{sys:"Διόδια",type:"concession",mw:.14,light:1,w:{40:1,12:.6,7.5:.6,3.5:.4},ax:{},src:"оценка"},
-  RS:{sys:"Putarina",type:"concession",mw:.08,light:1,w:{40:1,12:.6,7.5:.6,3.5:.4},ax:{},src:"оценка"},
-  MK:{sys:"Патарина",type:"concession",mw:.05,light:1,src:"оценка"},
-  BA:{sys:"Putarina",type:"concession",mw:.06,light:1,src:"оценка"},
+  RS:{sys:"Putarina",type:"concession",mw:.239,light:1,w:{40:1,12:.5,7.5:.5,3.5:.4},ax:{5:1,4:1,3:.5,2:.5},src:"Путеви Србије, с 01.01.2027: IV категория 33,639 дин/км с НДС"},
+  MK:{sys:"Патарина",type:"concession",mw:.126,light:1,w:{40:1,12:.675,7.5:.675,3.5:.4},ax:{5:1,4:1,3:.675,2:.675},src:"IV категория, Скопье — Гевгелия 1510 ден. с НДС"},
+  BA:{sys:"Putarina",type:"concession",mw:.24,light:1,w:{40:1,12:.75,7.5:.75,3.5:.5},ax:{5:1,4:1,3:.75,2:.75},src:"A1 (ФБиГ), IV категория, с 01.11.2026"},
   TR:{sys:"Otoyol",type:"concession",mw:.06,light:1,src:"оценка"},
   IE:{sys:"Toll roads",type:"concession",mw:.10,light:1,src:"оценка"},
   NO:{sys:"Bompenger",type:"concession",mw:.20,light:1,src:"оценка"},
   BG:{sys:"TOLL (BG Toll)",type:"network",mwRe:"^A ?\\d",natRe:"^(I-)?\\d$",mw:.21,nat:.19,w:{40:1,12:.381,7.5:.381},wNat:{40:1,12:.368,7.5:.368},
       ax:{5:1,4:1,3:.667,2:.667},co2:{1:1,2:.952,3:.952,4:.81,5:.667},src:"bgtoll.bg, ПМС № 64/26.05.2026, с 01.06.2026"},
   BY:{sys:"BelToll",type:"network",mwRe:"^[MМ] ?-?\\d",mw:.182,src:"BelToll 0,182 €/км (4+ оси), с 01.09.2026"},
-  RU:{sys:"Платон",type:"network",mwRe:"^[MМ] ?-?\\d",natRe:"^[PРAА] ?-?\\d",mw:.0575,nat:.0575,src:"Платон 5,19 ₽/км с 01.03.2026 (≈0,058 €/км), федеральные дороги"},
+  RU:{sys:"Платон",type:"network",mwRe:"^[MМ] ?-?\\d",natRe:"^[PРAА] ?-?\\d",mw:.0586,nat:.0586,w:{40:1,12:0,7.5:0},ax:{},eu:{},src:"Платон 5,19 ₽/км с 01.03.2026 (≈0,059 €/км), федеральные дороги, свыше 12 т"},
   GE:{sys:"Сбор за въезд",type:"vignette",vig:123,vigW:123,src:"сбор для иностранных грузовиков 350 ₾ за въезд (≈123 €); транзит может быть освобождён — уточняйте"},
   KZ:{sys:"KazAvtoZhol",type:"concession",mw:0,src:"платные участки по зонам (в МРП), ставка за км для фур не опубликована — не учтено"},
-  SE:{sys:"Eurovignette",type:"vignette",vig:12,vigW:37,src:"оценка"},
-  LU:{sys:"Eurovignette",type:"vignette",vig:12,vigW:37,src:"оценка"},
-  LV:{sys:"Виньетка",type:"vignette",vig:11,vigW:30,src:"оценка"},
-  EE:{sys:"Виньетка",type:"vignette",vig:12,vigW:32,src:"оценка"},
-  UK:{sys:"HGV Levy",type:"vignette",vig:10.4,vigW:34,src:"оценка"},
+  SE:{sys:"Eurovignette",type:"vignette",vig:13,vigW:45,src:"eurovignettes.eu: Евро 6, 4+ оси"},
+  LU:{sys:"Eurovignette",type:"vignette",vig:13,vigW:45,src:"eurovignettes.eu: Евро 6, 4+ оси"},
+  LV:{sys:"Виньетка",type:"vignette",vig:22,vigW:55,src:"свыше 12 т, 4+ оси, Евро 6"},
+  EE:{sys:"Виньетка",type:"vignette",vig:22,vigW:55,src:"transpordiamet.ee: свыше 12 т, 4+ оси, Евро 6"},
+  UK:{sys:"HGV Levy",type:"vignette",vig:11.6,vigW:37.1,src:"HGV levy с 01.04.2026: £9,67 / £30,95, свыше 38 т, Евро 6"},
   MD:{sys:"Виньетка",type:"vignette",vig:10,src:"оценка"},
   FI:{sys:"—",type:"none",src:""},UA:{sys:"—",type:"none",src:""},ME:{sys:"—",type:"none",src:""},AL:{sys:"—",type:"none",src:""},
   CY:{sys:"—",type:"none",src:""},MT:{sys:"—",type:"none",src:""}
@@ -436,7 +436,7 @@ const DEFAULT_TOLLS={
 const FIXED_TOLLS=[
   {name:"Дунайский мост Джурджу — Русе",cc:"RO",lat:43.8930,lon:25.9930,r:1.2,price:{40:37,12:25,7.5:18,3.5:6},src:"оценка — сверить с CNAIR / АПИ"},
   {name:"Мост Видин — Калафат",cc:"BG",lat:44.0090,lon:22.9030,r:2,price:{40:37,12:25,7.5:18,3.5:6},src:"оценка"},
-  {name:"Туннель Караванке (DarsGo)",cc:"SI",lat:46.4945,lon:14.0230,r:2.5,price:{40:10.76,12:7,7.5:7,3.5:0},src:"оператор"},
+  {name:"Туннель Караванке (DarsGo)",cc:"SI",lat:46.4945,lon:14.0230,r:2.5,price:{40:11.12,12:5.01,7.5:5.01,3.5:0},src:"оператор"},
   {name:"Мост Большой Бельт (Storebælt)",cc:"DK",lat:55.3330,lon:10.9660,r:3,price:{40:130,12:90,7.5:60,3.5:30},src:"оценка"},
   {name:"Эресуннский мост",cc:"DK",lat:55.5750,lon:12.8300,r:3,price:{40:190,12:110,7.5:80,3.5:45},src:"оценка"},
   {name:"Туннель Монблан",cc:"FR",lat:45.8650,lon:6.9300,r:3,price:{40:330,12:170,7.5:170,3.5:55},src:"оценка"},
